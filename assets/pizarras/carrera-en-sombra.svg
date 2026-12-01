@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="855" viewBox="0 0 1200 855" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Carrera en sombra (frena y acelera)</title><desc id="descripcion">Pizarra de media pista. Coordenadas de 0 a 100 desde la esquina superior izquierda de cada pista. 1. Andar, arrancar y cruzar: Bote por 36, 7 a 36, 43; Movimiento por 43, 7 a 43, 43; Bote por 36, 50 a 36, 100; Movimiento por 43, 55 a 43, 88; Atacante 1 en 36, 4; Balón en 31, 5; Defensor en 43, 4; Cono en 33, 97; Cono en 46, 97; Texto «Salida en el fondo» en 96, 10; Texto «1 m entre ambos» en 96, 16; Texto «Despacio, bote alto» en 96, 30; Texto «D copia el ritmo» en 96, 36; Texto «¡YA! 1 se baja» en 96, 50; Texto «y acelera» en 96, 56; Texto «Primer bote largo» en 96, 62; Texto «D reacciona tarde» en 96, 71; Texto «1 cruza primero: punto» en 96, 88; Texto «Puerta: 2 m» en 96, 95. 2. Cambian y vuelven al fondo: Pase por 60, 90 a 60, 8; Pase por 70, 90 a 70, 8; Atacante 1 en 60, 92; Defensor en 70, 92; Cono en 58.5, 97; Cono en 71.5, 97; Defensor en 60, 4; Atacante 1 en 70, 4; Balón en 75, 5; Texto «D, manos atrás;» en 4, 14; Texto «no toca el balón» en 4, 19; Texto «Gana quien cruza primero» en 4, 30; Texto «la puerta» en 4, 35; Texto «Tres botes lentos antes» en 4, 46; Texto «de poder arrancar» en 4, 51; Texto «Cambio de papeles» en 4, 62; Texto «en cada repetición» en 4, 67; Texto «1 → D; D → 1» en 4, 80; Texto «Vuelven al fondo» en 4, 86.</desc>
+  <defs>
+    <marker id="flecha-movimiento" viewBox="0 0 32 24" refX="29" refY="12" markerWidth="32" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2L29 12L2 22" fill="none" stroke="#1554a5" stroke-width="5" stroke-linejoin="round"/></marker><marker id="flecha-movimiento-leyenda" viewBox="0 0 32 24" refX="29" refY="12" markerWidth="11" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2L29 12L2 22" fill="none" stroke="#1554a5" stroke-width="5" stroke-linejoin="round"/></marker><marker id="flecha-bote" viewBox="0 0 32 24" refX="29" refY="12" markerWidth="32" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2L29 12L2 22" fill="none" stroke="#6b298c" stroke-width="5" stroke-linejoin="round"/></marker><marker id="flecha-bote-leyenda" viewBox="0 0 32 24" refX="29" refY="12" markerWidth="11" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2L29 12L2 22" fill="none" stroke="#6b298c" stroke-width="5" stroke-linejoin="round"/></marker><marker id="flecha-pase" viewBox="0 0 32 24" refX="29" refY="12" markerWidth="32" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2L29 12L2 22" fill="none" stroke="#a24a00" stroke-width="5" stroke-linejoin="round"/></marker><marker id="flecha-pase-leyenda" viewBox="0 0 32 24" refX="29" refY="12" markerWidth="11" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2L29 12L2 22" fill="none" stroke="#a24a00" stroke-width="5" stroke-linejoin="round"/></marker><marker id="flecha-tiro" viewBox="0 0 50 24" refX="47" refY="12" markerWidth="50" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2L21 12L2 22M23 2L47 12L23 22" fill="none" stroke="#aa2626" stroke-width="5" stroke-linejoin="round"/></marker><marker id="flecha-tiro-leyenda" viewBox="0 0 50 24" refX="47" refY="12" markerWidth="17" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2L21 12L2 22M23 2L47 12L23 22" fill="none" stroke="#aa2626" stroke-width="5" stroke-linejoin="round"/></marker>
+  </defs>
+  <style>text { font-family: Arial, Helvetica, sans-serif; } .titulo { fill:#17232c; font-size:36px; font-weight:700; } .panel-titulo { fill:#17232c; font-size:25px; font-weight:700; } .anotacion { fill:#17232c; stroke:#fff; stroke-width:10px; stroke-linejoin:round; paint-order:stroke; font-size:42px; font-weight:700; } .leyenda { fill:#17232c; font-size:18px; } .leyenda-titulo { fill:#17232c; font-size:23px; font-weight:700; }</style>
+  <rect width="100%" height="100%" fill="#f5f2eb"/>
+  <text class="titulo" x="52" y="54" text-anchor="start"><tspan x="52" dy="0">Carrera en sombra (frena y acelera)</tspan></text>
+  <g>
+      <rect x="52" y="104" width="538" height="557.3333333333333" rx="12" fill="#fff" stroke="#d8d1c6" stroke-width="2"/>
+      <text class="panel-titulo" x="76" y="150" text-anchor="start"><tspan x="76" dy="0">1. Andar, arrancar y cruzar</tspan></text>
+      <svg x="76" y="176" width="490" height="457.3333333333333" viewBox="0 0 1500 1400" overflow="visible">
+        <svg x="0" y="0" width="1500" height="1400" viewBox="0 0 1500 1400" overflow="hidden">
+    <rect x="0" y="0" width="1500" height="1400" fill="#f4e3c9"/>
+    <g fill="none" stroke="#756b5e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="1500" height="1400"/>
+      <path d="M505 0V580H995V0 M505 580H995"/>
+    <path d="M570 580A180 180 0 0 0 930 580"/>
+    <path d="M570 580A180 180 0 0 1 930 580" stroke-dasharray="18 12"/>
+    <path d="M90 0V299.01A675 675 0 0 0 1410 299.01V0"/>
+    <path d="M625 157.5A125 125 0 0 0 875 157.5"/>
+    <path d="M660 120H840" stroke-width="9"/>
+    <circle cx="750" cy="157.5" r="22.5" stroke-width="7"/>
+      
+      <path d="M0 1400H1500"/>
+      <circle cx="750" cy="1400" r="180"/>
+    </g></svg>
+        <path d="M540,98 Q515,119 540,140 Q565,161 540,182 Q515,203 540,224 Q565,245 540,266 Q515,287 540,308 Q565,329 540,350 Q515,371 540,392 Q565,413 540,434 Q515,455 540,476 Q565,497 540,518 Q515,539 540,560 Q565,581 540,602" fill="none" stroke="#6b298c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flecha-bote)"/>
+<polyline points="645,98 645,602" fill="none" stroke="#1554a5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flecha-movimiento)"/>
+<path d="M540,700 Q515,721.875 540,743.75 Q565,765.625 540,787.5 Q515,809.375 540,831.25 Q565,853.125 540,875 Q515,896.875 540,918.75 Q565,940.625 540,962.5 Q515,984.375 540,1006.25 Q565,1028.125 540,1050 Q515,1071.875 540,1093.75 Q565,1115.625 540,1137.5 Q515,1159.375 540,1181.25 Q565,1203.125 540,1225 Q515,1246.875 540,1268.75 Q565,1290.625 540,1312.5 Q515,1334.375 540,1356.25 Q565,1378.125 540,1400" fill="none" stroke="#6b298c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flecha-bote)"/>
+<polyline points="645,770 645,1232" fill="none" stroke="#1554a5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flecha-movimiento)"/>
+<g transform="translate(540 56)"><circle r="37" fill="#174e8c" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="42" font-weight="700">1</text></g>
+<g transform="translate(465 70)"><circle r="27" fill="#ef9a3b" stroke="#64300d" stroke-width="5"/><path d="M-27 0H27M0 -27V27M-19 -19C3 -10 10 -3 19 19M19 -19C-3 -10 -10 -3 -19 19" fill="none" stroke="#64300d" stroke-width="3"/></g>
+<g transform="translate(645 56)"><path d="M0 -43L43 0 0 43 -43 0Z" fill="#a52032" stroke="#fff" stroke-width="5"/><path d="M-16 -16L16 16M16 -16L-16 16" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+<g transform="translate(495 1358)"><path d="M0 -42L36 31H-36Z" fill="#dc6916" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M-25 34H25" stroke="#8c3d06" stroke-width="7" stroke-linecap="round"/></g>
+<g transform="translate(690 1358)"><path d="M0 -42L36 31H-36Z" fill="#dc6916" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M-25 34H25" stroke="#8c3d06" stroke-width="7" stroke-linecap="round"/></g>
+<text class="anotacion" x="1440" y="140" text-anchor="end"><tspan x="1440" dy="0">Salida en el fondo</tspan></text>
+<text class="anotacion" x="1440" y="224" text-anchor="end"><tspan x="1440" dy="0">1 m entre ambos</tspan></text>
+<text class="anotacion" x="1440" y="420" text-anchor="end"><tspan x="1440" dy="0">Despacio, bote alto</tspan></text>
+<text class="anotacion" x="1440" y="504" text-anchor="end"><tspan x="1440" dy="0">D copia el ritmo</tspan></text>
+<text class="anotacion" x="1440" y="700" text-anchor="end"><tspan x="1440" dy="0">¡YA! 1 se baja</tspan></text>
+<text class="anotacion" x="1440" y="784" text-anchor="end"><tspan x="1440" dy="0">y acelera</tspan></text>
+<text class="anotacion" x="1440" y="868" text-anchor="end"><tspan x="1440" dy="0">Primer bote largo</tspan></text>
+<text class="anotacion" x="1440" y="994" text-anchor="end"><tspan x="1440" dy="0">D reacciona tarde</tspan></text>
+<text class="anotacion" x="1440" y="1232" text-anchor="end"><tspan x="1440" dy="0">1 cruza primero: punto</tspan></text>
+<text class="anotacion" x="1440" y="1330" text-anchor="end"><tspan x="1440" dy="0">Puerta: 2 m</tspan></text>
+      </svg>
+    </g>
+<g>
+      <rect x="610" y="104" width="538" height="557.3333333333333" rx="12" fill="#fff" stroke="#d8d1c6" stroke-width="2"/>
+      <text class="panel-titulo" x="634" y="150" text-anchor="start"><tspan x="634" dy="0">2. Cambian y vuelven al fondo</tspan></text>
+      <svg x="634" y="176" width="490" height="457.3333333333333" viewBox="0 0 1500 1400" overflow="visible">
+        <svg x="0" y="0" width="1500" height="1400" viewBox="0 0 1500 1400" overflow="hidden">
+    <rect x="0" y="0" width="1500" height="1400" fill="#f4e3c9"/>
+    <g fill="none" stroke="#756b5e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="1500" height="1400"/>
+      <path d="M505 0V580H995V0 M505 580H995"/>
+    <path d="M570 580A180 180 0 0 0 930 580"/>
+    <path d="M570 580A180 180 0 0 1 930 580" stroke-dasharray="18 12"/>
+    <path d="M90 0V299.01A675 675 0 0 0 1410 299.01V0"/>
+    <path d="M625 157.5A125 125 0 0 0 875 157.5"/>
+    <path d="M660 120H840" stroke-width="9"/>
+    <circle cx="750" cy="157.5" r="22.5" stroke-width="7"/>
+      
+      <path d="M0 1400H1500"/>
+      <circle cx="750" cy="1400" r="180"/>
+    </g></svg>
+        <polyline points="900,1260 900,112" fill="none" stroke="#a24a00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 12" marker-end="url(#flecha-pase)"/>
+<polyline points="1050,1260 1050,112" fill="none" stroke="#a24a00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 12" marker-end="url(#flecha-pase)"/>
+<g transform="translate(900 1288)"><circle r="37" fill="#174e8c" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="42" font-weight="700">1</text></g>
+<g transform="translate(1050 1288)"><path d="M0 -43L43 0 0 43 -43 0Z" fill="#a52032" stroke="#fff" stroke-width="5"/><path d="M-16 -16L16 16M16 -16L-16 16" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+<g transform="translate(877.5 1358)"><path d="M0 -42L36 31H-36Z" fill="#dc6916" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M-25 34H25" stroke="#8c3d06" stroke-width="7" stroke-linecap="round"/></g>
+<g transform="translate(1072.5 1358)"><path d="M0 -42L36 31H-36Z" fill="#dc6916" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M-25 34H25" stroke="#8c3d06" stroke-width="7" stroke-linecap="round"/></g>
+<g transform="translate(900 56)"><path d="M0 -43L43 0 0 43 -43 0Z" fill="#a52032" stroke="#fff" stroke-width="5"/><path d="M-16 -16L16 16M16 -16L-16 16" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+<g transform="translate(1050 56)"><circle r="37" fill="#174e8c" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="42" font-weight="700">1</text></g>
+<g transform="translate(1125 70)"><circle r="27" fill="#ef9a3b" stroke="#64300d" stroke-width="5"/><path d="M-27 0H27M0 -27V27M-19 -19C3 -10 10 -3 19 19M19 -19C-3 -10 -10 -3 -19 19" fill="none" stroke="#64300d" stroke-width="3"/></g>
+<text class="anotacion" x="60" y="196" text-anchor="start"><tspan x="60" dy="0">D, manos atrás;</tspan></text>
+<text class="anotacion" x="60" y="266" text-anchor="start"><tspan x="60" dy="0">no toca el balón</tspan></text>
+<text class="anotacion" x="60" y="420" text-anchor="start"><tspan x="60" dy="0">Gana quien cruza primero</tspan></text>
+<text class="anotacion" x="60" y="490" text-anchor="start"><tspan x="60" dy="0">la puerta</tspan></text>
+<text class="anotacion" x="60" y="644" text-anchor="start"><tspan x="60" dy="0">Tres botes lentos antes</tspan></text>
+<text class="anotacion" x="60" y="714" text-anchor="start"><tspan x="60" dy="0">de poder arrancar</tspan></text>
+<text class="anotacion" x="60" y="868" text-anchor="start"><tspan x="60" dy="0">Cambio de papeles</tspan></text>
+<text class="anotacion" x="60" y="938" text-anchor="start"><tspan x="60" dy="0">en cada repetición</tspan></text>
+<text class="anotacion" x="60" y="1120" text-anchor="start"><tspan x="60" dy="0">1 → D; D → 1</tspan></text>
+<text class="anotacion" x="60" y="1204" text-anchor="start"><tspan x="60" dy="0">Vuelven al fondo</tspan></text>
+      </svg>
+    </g>
+  <text x="52" y="721.3333333333333" class="leyenda-titulo">Leyenda</text>
+  <g transform="translate(52 755.3333333333333)"><g transform="translate(19 0) scale(.31)"><g transform="translate(0 0)"><circle r="37" fill="#174e8c" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="42" font-weight="700">1</text></g></g><text x="52" y="6" class="leyenda">Atacante</text></g><g transform="translate(267 755.3333333333333)"><g transform="translate(19 0) scale(.31)"><g transform="translate(0 0)"><path d="M0 -43L43 0 0 43 -43 0Z" fill="#a52032" stroke="#fff" stroke-width="5"/><path d="M-16 -16L16 16M16 -16L-16 16" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g></g><text x="52" y="6" class="leyenda">Defensor</text></g><g transform="translate(482 755.3333333333333)"><g transform="translate(19 0) scale(.31)"><g transform="translate(0 0)"><rect x="-38" y="-38" width="76" height="76" rx="13" fill="#176553" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="44" font-weight="700">E</text></g></g><text x="52" y="6" class="leyenda">Entrenador</text></g><g transform="translate(697 755.3333333333333)"><g transform="translate(19 0) scale(.31)"><g transform="translate(0 0)"><path d="M0 -42L36 31H-36Z" fill="#dc6916" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M-25 34H25" stroke="#8c3d06" stroke-width="7" stroke-linecap="round"/></g></g><text x="52" y="6" class="leyenda">Cono</text></g><g transform="translate(912 755.3333333333333)"><g transform="translate(19 0) scale(.31)"><g transform="translate(0 0)"><circle r="27" fill="#ef9a3b" stroke="#64300d" stroke-width="5"/><path d="M-27 0H27M0 -27V27M-19 -19C3 -10 10 -3 19 19M19 -19C-3 -10 -10 -3 -19 19" fill="none" stroke="#64300d" stroke-width="3"/></g></g><text x="52" y="6" class="leyenda">Balón</text></g><g transform="translate(52 800.3333333333333)"><line x1="0" y1="0" x2="42" y2="0" stroke="#1554a5" stroke-width="3" marker-end="url(#flecha-movimiento-leyenda)"/><text x="52" y="6" class="leyenda">Movimiento</text></g><g transform="translate(267 800.3333333333333)"><path d="M0,0 Q3.5,4 7,0 Q10.5,-4 14,0 Q17.5,4 21,0 Q24.5,-4 28,0 Q31.5,4 35,0 Q38.5,-4 42,0" fill="none" stroke="#6b298c" stroke-width="3" marker-end="url(#flecha-bote-leyenda)"/><text x="52" y="6" class="leyenda">Bote</text></g><g transform="translate(482 800.3333333333333)"><line x1="0" y1="0" x2="42" y2="0" stroke="#a24a00" stroke-width="3" stroke-dasharray="2.6666666666666665 4" marker-end="url(#flecha-pase-leyenda)"/><text x="52" y="6" class="leyenda">Pase</text></g><g transform="translate(697 800.3333333333333)"><line x1="0" y1="0" x2="42" y2="0" stroke="#aa2626" stroke-width="3" marker-end="url(#flecha-tiro-leyenda)"/><text x="52" y="6" class="leyenda">Tiro</text></g><g transform="translate(912 800.3333333333333)"><line x1="0" y1="0" x2="42" y2="0" stroke="#303c42" stroke-width="3" stroke-dasharray="1.3333333333333333 4"/><text x="52" y="6" class="leyenda">Límite</text></g>
+</svg>

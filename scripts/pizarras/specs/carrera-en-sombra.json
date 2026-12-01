@@ -1,0 +1,55 @@
+{
+  "slug": "carrera-en-sombra",
+  "titulo": "Carrera en sombra (frena y acelera)",
+  "pista": "media",
+  "paneles": [
+    {
+      "titulo": "1. Andar, arrancar y cruzar",
+      "elementos": [
+        {"tipo":"linea","estilo":"bote","puntos":[[36,7],[36,43]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[43,7],[43,43]]},
+        {"tipo":"linea","estilo":"bote","puntos":[[36,50],[36,100]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[43,55],[43,88]]},
+        {"tipo":"ataque","x":36,"y":4,"numero":"1"},
+        {"tipo":"balon","x":31,"y":5},
+        {"tipo":"defensa","x":43,"y":4},
+        {"tipo":"cono","x":33,"y":97},
+        {"tipo":"cono","x":46,"y":97},
+        {"tipo":"texto","x":96,"y":10,"texto":"Salida en el fondo"},
+        {"tipo":"texto","x":96,"y":16,"texto":"1 m entre ambos"},
+        {"tipo":"texto","x":96,"y":30,"texto":"Despacio, bote alto"},
+        {"tipo":"texto","x":96,"y":36,"texto":"D copia el ritmo"},
+        {"tipo":"texto","x":96,"y":50,"texto":"¡YA! 1 se baja"},
+        {"tipo":"texto","x":96,"y":56,"texto":"y acelera"},
+        {"tipo":"texto","x":96,"y":62,"texto":"Primer bote largo"},
+        {"tipo":"texto","x":96,"y":71,"texto":"D reacciona tarde"},
+        {"tipo":"texto","x":96,"y":88,"texto":"1 cruza primero: punto"},
+        {"tipo":"texto","x":96,"y":95,"texto":"Puerta: 2 m"}
+      ]
+    },
+    {
+      "titulo": "2. Cambian y vuelven al fondo",
+      "elementos": [
+        {"tipo":"linea","estilo":"pase","puntos":[[60,90],[60,8]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[70,90],[70,8]]},
+        {"tipo":"ataque","x":60,"y":92,"numero":"1"},
+        {"tipo":"defensa","x":70,"y":92},
+        {"tipo":"cono","x":58.5,"y":97},
+        {"tipo":"cono","x":71.5,"y":97},
+        {"tipo":"defensa","x":60,"y":4},
+        {"tipo":"ataque","x":70,"y":4,"numero":"1"},
+        {"tipo":"balon","x":75,"y":5},
+        {"tipo":"texto","x":4,"y":14,"texto":"D, manos atrás;"},
+        {"tipo":"texto","x":4,"y":19,"texto":"no toca el balón"},
+        {"tipo":"texto","x":4,"y":30,"texto":"Gana quien cruza primero"},
+        {"tipo":"texto","x":4,"y":35,"texto":"la puerta"},
+        {"tipo":"texto","x":4,"y":46,"texto":"Tres botes lentos antes"},
+        {"tipo":"texto","x":4,"y":51,"texto":"de poder arrancar"},
+        {"tipo":"texto","x":4,"y":62,"texto":"Cambio de papeles"},
+        {"tipo":"texto","x":4,"y":67,"texto":"en cada repetición"},
+        {"tipo":"texto","x":4,"y":80,"texto":"1 → D; D → 1"},
+        {"tipo":"texto","x":4,"y":86,"texto":"Vuelven al fondo"}
+      ]
+    }
+  ]
+}

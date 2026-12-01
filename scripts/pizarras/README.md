@@ -52,5 +52,6 @@ El SVG tiene fondo opaco, título y descripción accesible que enumera posicione
 - Una `linea` requiere al menos dos puntos y un `estilo`: `movimiento` (continua), `bote` (ondulada), `pase` (discontinua), `tiro` o `limite`. Movimiento, bote y pase terminan en flecha; tiro lleva flecha doble; límite no lleva flecha. La leyenda se añade automáticamente.
 - En `toca-el-cono-y-sal` y `finaliza-ante-el-defensor-tardio`, las flechas discontinuas del panel de rotación indican el cambio de fila o papel, no un pase. En `get-open`, el tercer panel representa la entrega de balón en mano y el 1c1 posterior.
 - En `dos-balones-y-sal`, A es el ayudante; las líneas de límite dibujan sus brazos extendidos y resaltan el perímetro de la zona. La variante muestra un ejemplo de salida por el lado contrario a la llegada del defensor.
+- En `carrera-en-sombra`, se representa una pareja; el segundo panel muestra el cambio de papeles y las líneas discontinuas indican la vuelta al fondo, no pases.
 
 El generador indica el archivo y la posición del campo si un JSON es inválido. Puede probarse con `node --test tests/pizarras.test.mjs`.
