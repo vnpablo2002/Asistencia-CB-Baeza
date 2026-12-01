@@ -1624,6 +1624,17 @@ body:has(.operation-status.pending:not(.hidden)) #toast-container { bottom: calc
 .login-legal button { min-height: 36px; padding: 4px 6px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; touch-action: manipulation; }
 .login-legal button:hover { color: var(--on-accent); }
 .login-legal button:focus-visible { outline: 2px solid var(--on-accent); outline-offset: 2px; }
+.login-recovery {
+  display: block; width: 100%; min-height: 44px; margin-top: 6px; border: 0; border-radius: 8px;
+  background: none; color: var(--on-accent); font: inherit; font-size: .82rem; font-weight: 700;
+  text-align: center; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.login-recovery:focus-visible { outline: 2px solid var(--on-accent); outline-offset: 2px; }
+.recuperar-inicio-credencial { margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--borde); border-radius: 12px; background: var(--fondo); }
+.recuperar-inicio-credencial div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: .9rem; }
+.recuperar-inicio-credencial dt { color: var(--texto-sec); }
+.recuperar-inicio-credencial dd { margin: 0; min-width: 0; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+#recuperar-inicio-error { margin: 0 0 18px !important; overflow-wrap: anywhere; }
 
 /* ── 3c-2: Badge admin en lista de entrenadores ── */
 .badge-admin {

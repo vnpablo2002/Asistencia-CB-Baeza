@@ -665,6 +665,98 @@ function verificarCodigoRecuperacion(auth, codigo) {
   finally { if (lock && lock.hasLock()) lock.releaseLock(); }
 }
 
+function datosRecuperacionInicio_(tipo, email) {
+  if (tipo !== 'jugador' && tipo !== 'entrenador') {
+    return { error: 'Selecciona jugador o entrenador.' };
+  }
+  const correo = typeof email === 'string' ? email.trim().toLowerCase() : '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+    return { error: 'Introduce un correo electrónico válido.' };
+  }
+  return { tipo, email: correo };
+}
+
+function claveRecuperacionInicio_(email) {
+  return 'recuperacion-inicio:' + SUPABASE_ENV + ':' + Auth.hashRecuperacion_(email, 'correo');
+}
+
+function solicitarCodigoRecuperacionInicio(tipo, email) {
+  const datos = datosRecuperacionInicio_(tipo, email);
+  if (datos.error) return { success: false, error: datos.error };
+  let lock;
+  try {
+    lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    const cache = CacheService.getScriptCache();
+    const claveCorreo = claveRecuperacionInicio_(datos.email);
+    const clave = claveCorreo + ':' + datos.tipo;
+    if (cache.get(claveCorreo + ':limite')) {
+      return { success: false, error: 'Espera un minuto antes de pedir otro código.' };
+    }
+    cache.put(claveCorreo + ':limite', '1', 60);
+    cache.remove(clave);
+    const cuentas = Auth.credencialesRecuperacionInicio_(datos.tipo, datos.email);
+    if (!cuentas.length) {
+      return { success: false, error: 'Ese correo no figura registrado. ' +
+        (datos.tipo === 'jugador' ? 'Contacta con tu entrenador para revisar los datos de tu familia.' :
+          'Contacta con el administrador del club.') };
+    }
+    // Rechazo uniforme para aprovechar los bits aleatorios del UUID sin sesgo por módulo.
+    const limite = 0x100000000 - 0x100000000 % 900000;
+    let aleatorio;
+    do { aleatorio = parseInt(Utilities.getUuid().replace(/-/g, '').slice(0, 8), 16); } while (aleatorio >= limite);
+    const codigo = String(100000 + aleatorio % 900000);
+    const desafio = {
+      hash: Auth.hashRecuperacion_(codigo, clave),
+      cuentas: cuentas.map(cuenta => ({ id: cuenta.id, origen: cuenta.origen })),
+      intentos: 0,
+      expira: Date.now() + 600000,
+    };
+    Notificaciones.enviarCodigoRecuperacion_(datos.email, codigo);
+    cache.put(clave, JSON.stringify(desafio), 600);
+    return { success: true, expiraEnMin: 10 };
+  } catch (e) {
+    return { success: false, error: 'No se pudo solicitar el código. Inténtalo más tarde.' };
+  } finally { if (lock && lock.hasLock()) lock.releaseLock(); }
+}
+
+function verificarCodigoRecuperacionInicio(tipo, email, codigo) {
+  const datos = datosRecuperacionInicio_(tipo, email);
+  if (datos.error) return { success: false, error: datos.error };
+  let lock;
+  try {
+    lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    const cache = CacheService.getScriptCache();
+    const clave = claveRecuperacionInicio_(datos.email) + ':' + datos.tipo;
+    const guardado = cache.get(clave);
+    const desafio = guardado ? JSON.parse(guardado) : null;
+    if (!desafio || desafio.expira <= Date.now()) {
+      cache.remove(clave);
+      return { success: false, error: 'El código ha caducado o no existe. Solicita uno nuevo.' };
+    }
+    const valor = typeof codigo === 'string' ? codigo.trim() : '';
+    if (!/^\d{6}$/.test(valor) || Auth.hashRecuperacion_(valor, clave) !== desafio.hash) {
+      desafio.intentos++;
+      if (desafio.intentos >= 5) {
+        cache.remove(clave);
+        return { success: false, error: 'Demasiados intentos. Solicita un código nuevo.' };
+      }
+      cache.put(clave, JSON.stringify(desafio), Math.max(1, Math.ceil((desafio.expira - Date.now()) / 1000)));
+      return { success: false, error: 'Código incorrecto.' };
+    }
+    const cuentas = Auth.credencialesRecuperacionInicio_(datos.tipo, datos.email)
+      .filter(cuenta => desafio.cuentas.some(anterior => anterior.id === cuenta.id && anterior.origen === cuenta.origen));
+    cache.remove(clave);
+    if (!cuentas.length) {
+      return { success: false, error: 'El correo ya no está vinculado a la cuenta. Solicita un código nuevo.' };
+    }
+    return { success: true, credenciales: cuentas.map(cuenta => cuenta.credencial) };
+  } catch (e) {
+    return { success: false, error: 'No se pudo verificar el código. Inténtalo más tarde.' };
+  } finally { if (lock && lock.hasLock()) lock.releaseLock(); }
+}
+
 // ── Entrenadores ──────────────────────────────────────────────────────────────
 
 function crearEntrenador(auth, datos) {

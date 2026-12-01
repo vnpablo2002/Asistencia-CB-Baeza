@@ -143,6 +143,7 @@
             <img class="login-submit-logo" alt="">
             <span id="login-submit-text">Entrar</span>
           </button>
+          <button type="button" class="login-recovery" id="login-recovery" onclick="App.recuperarPinInicio.abrir()">¿Has olvidado tu PIN?</button>
         </form>
         <p class="login-legal"><button type="button" onclick="App.navigate('politica-privacidad')">Privacidad</button><span aria-hidden="true">&middot;</span><button type="button" onclick="App.navigate('politica-cookies')">Cookies</button></p>
       </div>
@@ -753,6 +754,48 @@
         </section>
       </div>
     </div>
+    </div>
+  </div>
+
+  <div id="modal-recuperar-inicio" class="modal-justif-overlay wizard-cards hidden" onkeydown="App.recuperarPinInicio.teclado(event)">
+    <div class="wizard-fondo" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="wizard-deck">
+      <div class="modal-justif-sheet justif-wizard alta-wizard" role="dialog" aria-modal="true" aria-labelledby="recuperar-inicio-titulo">
+        <div class="modal-hdr justif-wizard-hdr">
+          <button type="button" id="recuperar-inicio-atras" class="justif-back" onclick="App.recuperarPinInicio.atras()" aria-label="Paso anterior">‹ Atrás</button>
+          <h3 id="recuperar-inicio-titulo">Recuperar PIN</h3>
+          <button type="button" class="modal-x" onclick="App.recuperarPinInicio.cerrar()" aria-label="Cerrar">&#x2715;</button>
+        </div>
+        <div class="justif-progress">
+          <div class="justif-progress-track" aria-hidden="true"><span id="recuperar-inicio-progreso" class="justif-progress-fill"></span></div>
+          <span id="recuperar-inicio-paso" class="justif-progress-text" aria-live="polite"></span>
+        </div>
+        <div class="modal-body justif-steps" id="recuperar-inicio-steps">
+          <section class="justif-step" data-step="email">
+            <h4 class="justif-question" tabindex="-1">Introduce tu correo registrado</h4>
+            <p class="justif-hint">Te enviaremos un código para recuperar el acceso.</p>
+            <form class="justif-form" onsubmit="event.preventDefault();App.recuperarPinInicio.solicitar()" novalidate>
+              <div class="form-group"><label for="recuperar-inicio-email">Correo registrado</label><input id="recuperar-inicio-email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="recuperar-inicio-error"></div>
+              <div class="justif-actions"><button type="submit" class="btn btn-primary btn-full recuperar-inicio-enviar">Enviar código</button></div>
+            </form>
+          </section>
+          <section class="justif-step" data-step="codigo" hidden>
+            <h4 class="justif-question" tabindex="-1">Introduce el código</h4>
+            <p class="justif-hint">Si el correo está registrado, recibirás un código de 6 dígitos. Caduca en 10 minutos.</p>
+            <form class="justif-form" onsubmit="event.preventDefault();App.recuperarPinInicio.verificar()" novalidate>
+              <div class="form-group"><label for="recuperar-inicio-codigo">Código de recuperación</label><input id="recuperar-inicio-codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" aria-describedby="recuperar-inicio-error"></div>
+              <div class="justif-actions"><button type="submit" class="btn btn-primary btn-full recuperar-inicio-enviar">Verificar código</button></div>
+            </form>
+          </section>
+          <section class="justif-step" data-step="credenciales" hidden>
+            <h4 class="justif-question" tabindex="-1">Credenciales recuperadas</h4>
+            <p class="justif-hint">Consérvalas en un lugar seguro y no las compartas.</p>
+            <div id="recuperar-inicio-credenciales"></div>
+            <div class="justif-actions"><button type="button" class="btn btn-primary btn-full" onclick="App.recuperarPinInicio.cerrar()">Volver al inicio de sesión</button></div>
+          </section>
+          <p id="recuperar-inicio-error" class="recovery-error" role="alert"></p>
+        </div>
+      </div>
     </div>
   </div>
 

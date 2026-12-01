@@ -124,6 +124,34 @@ const Auth = {
       codigo + ':' + clave, Utilities.Charset.UTF_8));
   },
 
+  credencialesRecuperacionInicio_(tipo, email) {
+    const normalizar = valor => String(valor || '').trim().toLowerCase();
+    if (tipo === 'jugador') {
+      return getSheetData(CONFIG.SHEETS.JUGADORES)
+        .filter(j => normalizar(j.EmailPadre1) === email || normalizar(j.EmailPadre2) === email)
+        .map(j => ({
+          id: j.ID, origen: 'jugador',
+          credencial: {
+            nombre: [j.Nombre, j.Apellidos].filter(Boolean).join(' ').trim(),
+            usuario: String(j.Usuario || '').trim(),
+            pin: String(j.PIN || '').trim(),
+          },
+        }));
+    }
+
+    // Login usa la ficha de entrenador con preferencia al registro de administrador.
+    const entrenador = getSheetData(CONFIG.SHEETS.ENTRENADORES)
+      .find(e => normalizar(e.Email) === email);
+    if (entrenador) {
+      if (entrenador.Activo === false || entrenador.Activo === 'FALSE') return [];
+      return [{ id: entrenador.ID, origen: 'entrenador', credencial: { email, pin: String(entrenador.PIN || '').trim() } }];
+    }
+    const administrador = getSheetData(CONFIG.SHEETS.ADMINISTRADORES)
+      .find(a => normalizar(a.Email) === email);
+    if (!administrador || (administrador.Activo !== true && administrador.Activo !== 'TRUE')) return [];
+    return [{ id: administrador.ID, origen: 'administrador', credencial: { email, pin: String(administrador.PIN || '').trim() } }];
+  },
+
   /** Devuelve el registro de Entrenadores del usuario o null si es jugador. */
   getEntrenadorActual(auth) {
     const tipo = String(auth && auth.tipo || 'entrenador').toLowerCase();
