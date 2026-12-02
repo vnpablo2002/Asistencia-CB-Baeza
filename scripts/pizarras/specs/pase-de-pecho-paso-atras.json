@@ -1,0 +1,68 @@
+{
+  "slug": "pase-de-pecho-paso-atras",
+  "titulo": "Pase de pecho: si llega limpio, un paso atrás",
+  "pista": "media",
+  "paneles": [
+    {
+      "titulo": "1. Pase y devolución",
+      "elementos": [
+        {"tipo":"linea","estilo":"pase","puntos":[[20,47],[20,60]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[48,47],[48,60]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[52,60],[52,47]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[80,47],[80,60]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[82,47],[84,48],[86,50],[87,53],[86,56],[84,58],[82,60]]},
+        {"tipo":"linea","estilo":"limite","puntos":[[84.5,50.5],[88,54.5]]},
+        {"tipo":"linea","estilo":"limite","puntos":[[88,50.5],[84.5,54.5]]},
+        {"tipo":"linea","estilo":"limite","puntos":[[17,60],[18.5,62]]},
+        {"tipo":"linea","estilo":"limite","puntos":[[23,60],[21.5,62]]},
+        {"tipo":"linea","estilo":"limite","puntos":[[47,60],[48.5,62]]},
+        {"tipo":"linea","estilo":"limite","puntos":[[53,60],[51.5,62]]},
+        {"tipo":"linea","estilo":"limite","puntos":[[77,60],[78.5,62]]},
+        {"tipo":"linea","estilo":"limite","puntos":[[83,60],[81.5,62]]},
+        {"tipo":"ataque","x":20,"y":43,"numero":"A"},
+        {"tipo":"ataque","x":50,"y":43,"numero":"A"},
+        {"tipo":"ataque","x":80,"y":43,"numero":"A"},
+        {"tipo":"balon","x":20,"y":47},
+        {"tipo":"balon","x":50,"y":47},
+        {"tipo":"balon","x":80,"y":47},
+        {"tipo":"ataque","x":20,"y":64,"numero":"B"},
+        {"tipo":"ataque","x":50,"y":64,"numero":"B"},
+        {"tipo":"ataque","x":80,"y":64,"numero":"B"},
+        {"tipo":"entrenador","x":50,"y":79},
+        {"tipo":"texto","x":4,"y":8,"texto":"Paso + pulgares abajo"},
+        {"tipo":"texto","x":4,"y":15,"texto":"B: manos al pecho;"},
+        {"tipo":"texto","x":4,"y":21,"texto":"recibe con dos manos"},
+        {"tipo":"texto","x":4,"y":27,"texto":"y devuelve igual."},
+        {"tipo":"texto","x":4,"y":88,"texto":"Pase recto; no globo."},
+        {"tipo":"texto","x":4,"y":95,"texto":"E camina detrás de la fila."}
+      ]
+    },
+    {
+      "titulo": "2. Ajustar la distancia",
+      "elementos": [
+        {"tipo":"linea","estilo":"limite","puntos":[[39,30],[57,30]]},
+        {"tipo":"linea","estilo":"limite","puntos":[[39,33.5],[57,33.5]]},
+        {"tipo":"linea","estilo":"limite","puntos":[[39,62],[57,62]]},
+        {"tipo":"linea","estilo":"limite","puntos":[[39,65.5],[57,65.5]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[62,37],[62,31]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[62,58.5],[62,64.5]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[72,37],[72,43]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[72,58.5],[72,52.5]]},
+        {"tipo":"ataque","x":48,"y":37,"numero":"A"},
+        {"tipo":"ataque","x":48,"y":58.5,"numero":"B"},
+        {"tipo":"texto","x":4,"y":8,"texto":"Solo pase de pecho."},
+        {"tipo":"texto","x":4,"y":16,"texto":"3 m → 4 m → 5 m"},
+        {"tipo":"texto","x":4,"y":30,"texto":"5 m"},
+        {"tipo":"texto","x":4,"y":34,"texto":"4 m"},
+        {"tipo":"texto","x":4,"y":38,"texto":"3 m"},
+        {"tipo":"texto","x":4,"y":23,"texto":"Cada uno da un paso"},
+        {"tipo":"texto","x":96,"y":36,"texto":"Atrás"},
+        {"tipo":"texto","x":96,"y":45,"texto":"Adelante"},
+        {"tipo":"texto","x":4,"y":75,"texto":"4 limpias → paso atrás;"},
+        {"tipo":"texto","x":4,"y":81,"texto":"fallo o globo → paso adelante."},
+        {"tipo":"texto","x":4,"y":91,"texto":"2 minutos: gana la pareja"},
+        {"tipo":"texto","x":4,"y":97,"texto":"más separada."}
+      ]
+    }
+  ]
+}

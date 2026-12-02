@@ -53,5 +53,6 @@ El SVG tiene fondo opaco, título y descripción accesible que enumera posicione
 - En `toca-el-cono-y-sal` y `finaliza-ante-el-defensor-tardio`, las flechas discontinuas del panel de rotación indican el cambio de fila o papel, no un pase. En `get-open`, el tercer panel representa la entrega de balón en mano y el 1c1 posterior.
 - En `dos-balones-y-sal`, A es el ayudante; las líneas de límite dibujan sus brazos extendidos y resaltan el perímetro de la zona. La variante muestra un ejemplo de salida por el lado contrario a la llegada del defensor.
 - En `carrera-en-sombra`, se representa una pareja; el segundo panel muestra el cambio de papeles y las líneas discontinuas indican la vuelta al fondo, no pases.
+- En `pase-de-pecho-paso-atras`, las líneas de límite dibujan las manos de B, el aspa del globo y las posiciones para 4 y 5 m; las posiciones iniciales de A y B corresponden a 3 m.
 
 El generador indica el archivo y la posición del campo si un JSON es inválido. Puede probarse con `node --test tests/pizarras.test.mjs`.

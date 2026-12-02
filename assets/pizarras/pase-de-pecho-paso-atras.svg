@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="855" viewBox="0 0 1200 855" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Pase de pecho: si llega limpio, un paso atrás</title><desc id="descripcion">Pizarra de media pista. Coordenadas de 0 a 100 desde la esquina superior izquierda de cada pista. 1. Pase y devolución: Pase por 20, 47 a 20, 60; Pase por 48, 47 a 48, 60; Pase por 52, 60 a 52, 47; Pase por 80, 47 a 80, 60; Pase por 82, 47 a 84, 48 a 86, 50 a 87, 53 a 86, 56 a 84, 58 a 82, 60; Límite por 84.5, 50.5 a 88, 54.5; Límite por 88, 50.5 a 84.5, 54.5; Límite por 17, 60 a 18.5, 62; Límite por 23, 60 a 21.5, 62; Límite por 47, 60 a 48.5, 62; Límite por 53, 60 a 51.5, 62; Límite por 77, 60 a 78.5, 62; Límite por 83, 60 a 81.5, 62; Atacante A en 20, 43; Atacante A en 50, 43; Atacante A en 80, 43; Balón en 20, 47; Balón en 50, 47; Balón en 80, 47; Atacante B en 20, 64; Atacante B en 50, 64; Atacante B en 80, 64; Entrenador en 50, 79; Texto «Paso + pulgares abajo» en 4, 8; Texto «B: manos al pecho;» en 4, 15; Texto «recibe con dos manos» en 4, 21; Texto «y devuelve igual.» en 4, 27; Texto «Pase recto; no globo.» en 4, 88; Texto «E camina detrás de la fila.» en 4, 95. 2. Ajustar la distancia: Límite por 39, 30 a 57, 30; Límite por 39, 33.5 a 57, 33.5; Límite por 39, 62 a 57, 62; Límite por 39, 65.5 a 57, 65.5; Movimiento por 62, 37 a 62, 31; Movimiento por 62, 58.5 a 62, 64.5; Movimiento por 72, 37 a 72, 43; Movimiento por 72, 58.5 a 72, 52.5; Atacante A en 48, 37; Atacante B en 48, 58.5; Texto «Solo pase de pecho.» en 4, 8; Texto «3 m → 4 m → 5 m» en 4, 16; Texto «5 m» en 4, 30; Texto «4 m» en 4, 34; Texto «3 m» en 4, 38; Texto «Cada uno da un paso» en 4, 23; Texto «Atrás» en 96, 36; Texto «Adelante» en 96, 45; Texto «4 limpias → paso atrás;» en 4, 75; Texto «fallo o globo → paso adelante.» en 4, 81; Texto «2 minutos: gana la pareja» en 4, 91; Texto «más separada.» en 4, 97.</desc>
+  <defs>
+    <marker id="flecha-movimiento" viewBox="0 0 32 24" refX="29" refY="12" markerWidth="32" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2L29 12L2 22" fill="none" stroke="#1554a5" stroke-width="5" stroke-linejoin="round"/></marker><marker id="flecha-movimiento-leyenda" viewBox="0 0 32 24" refX="29" refY="12" markerWidth="11" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2L29 12L2 22" fill="none" stroke="#1554a5" stroke-width="5" stroke-linejoin="round"/></marker><marker id="flecha-bote" viewBox="0 0 32 24" refX="29" refY="12" markerWidth="32" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2L29 12L2 22" fill="none" stroke="#6b298c" stroke-width="5" stroke-linejoin="round"/></marker><marker id="flecha-bote-leyenda" viewBox="0 0 32 24" refX="29" refY="12" markerWidth="11" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2L29 12L2 22" fill="none" stroke="#6b298c" stroke-width="5" stroke-linejoin="round"/></marker><marker id="flecha-pase" viewBox="0 0 32 24" refX="29" refY="12" markerWidth="32" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2L29 12L2 22" fill="none" stroke="#a24a00" stroke-width="5" stroke-linejoin="round"/></marker><marker id="flecha-pase-leyenda" viewBox="0 0 32 24" refX="29" refY="12" markerWidth="11" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2L29 12L2 22" fill="none" stroke="#a24a00" stroke-width="5" stroke-linejoin="round"/></marker><marker id="flecha-tiro" viewBox="0 0 50 24" refX="47" refY="12" markerWidth="50" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2L21 12L2 22M23 2L47 12L23 22" fill="none" stroke="#aa2626" stroke-width="5" stroke-linejoin="round"/></marker><marker id="flecha-tiro-leyenda" viewBox="0 0 50 24" refX="47" refY="12" markerWidth="17" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2L21 12L2 22M23 2L47 12L23 22" fill="none" stroke="#aa2626" stroke-width="5" stroke-linejoin="round"/></marker>
+  </defs>
+  <style>text { font-family: Arial, Helvetica, sans-serif; } .titulo { fill:#17232c; font-size:36px; font-weight:700; } .panel-titulo { fill:#17232c; font-size:25px; font-weight:700; } .anotacion { fill:#17232c; stroke:#fff; stroke-width:10px; stroke-linejoin:round; paint-order:stroke; font-size:42px; font-weight:700; } .leyenda { fill:#17232c; font-size:18px; } .leyenda-titulo { fill:#17232c; font-size:23px; font-weight:700; }</style>
+  <rect width="100%" height="100%" fill="#f5f2eb"/>
+  <text class="titulo" x="52" y="54" text-anchor="start"><tspan x="52" dy="0">Pase de pecho: si llega limpio, un paso atrás</tspan></text>
+  <g>
+      <rect x="52" y="104" width="538" height="557.3333333333333" rx="12" fill="#fff" stroke="#d8d1c6" stroke-width="2"/>
+      <text class="panel-titulo" x="76" y="150" text-anchor="start"><tspan x="76" dy="0">1. Pase y devolución</tspan></text>
+      <svg x="76" y="176" width="490" height="457.3333333333333" viewBox="0 0 1500 1400" overflow="visible">
+        <svg x="0" y="0" width="1500" height="1400" viewBox="0 0 1500 1400" overflow="hidden">
+    <rect x="0" y="0" width="1500" height="1400" fill="#f4e3c9"/>
+    <g fill="none" stroke="#756b5e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="1500" height="1400"/>
+      <path d="M505 0V580H995V0 M505 580H995"/>
+    <path d="M570 580A180 180 0 0 0 930 580"/>
+    <path d="M570 580A180 180 0 0 1 930 580" stroke-dasharray="18 12"/>
+    <path d="M90 0V299.01A675 675 0 0 0 1410 299.01V0"/>
+    <path d="M625 157.5A125 125 0 0 0 875 157.5"/>
+    <path d="M660 120H840" stroke-width="9"/>
+    <circle cx="750" cy="157.5" r="22.5" stroke-width="7"/>
+      
+      <path d="M0 1400H1500"/>
+      <circle cx="750" cy="1400" r="180"/>
+    </g></svg>
+        <polyline points="300,658 300,840" fill="none" stroke="#a24a00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 12" marker-end="url(#flecha-pase)"/>
+<polyline points="720,658 720,840" fill="none" stroke="#a24a00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 12" marker-end="url(#flecha-pase)"/>
+<polyline points="780,840 780,658" fill="none" stroke="#a24a00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 12" marker-end="url(#flecha-pase)"/>
+<polyline points="1200,658 1200,840" fill="none" stroke="#a24a00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 12" marker-end="url(#flecha-pase)"/>
+<polyline points="1230,658 1260,672 1290,700 1305,742 1290,784 1260,812 1230,840" fill="none" stroke="#a24a00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 12" marker-end="url(#flecha-pase)"/>
+<polyline points="1267.5,707 1320,763" fill="none" stroke="#303c42" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12"/>
+<polyline points="1320,707 1267.5,763" fill="none" stroke="#303c42" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12"/>
+<polyline points="255,840 277.5,868" fill="none" stroke="#303c42" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12"/>
+<polyline points="345,840 322.5,868" fill="none" stroke="#303c42" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12"/>
+<polyline points="705,840 727.5,868" fill="none" stroke="#303c42" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12"/>
+<polyline points="795,840 772.5,868" fill="none" stroke="#303c42" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12"/>
+<polyline points="1155,840 1177.5,868" fill="none" stroke="#303c42" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12"/>
+<polyline points="1245,840 1222.5,868" fill="none" stroke="#303c42" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12"/>
+<g transform="translate(300 602)"><circle r="37" fill="#174e8c" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="42" font-weight="700">A</text></g>
+<g transform="translate(750 602)"><circle r="37" fill="#174e8c" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="42" font-weight="700">A</text></g>
+<g transform="translate(1200 602)"><circle r="37" fill="#174e8c" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="42" font-weight="700">A</text></g>
+<g transform="translate(300 658)"><circle r="27" fill="#ef9a3b" stroke="#64300d" stroke-width="5"/><path d="M-27 0H27M0 -27V27M-19 -19C3 -10 10 -3 19 19M19 -19C-3 -10 -10 -3 -19 19" fill="none" stroke="#64300d" stroke-width="3"/></g>
+<g transform="translate(750 658)"><circle r="27" fill="#ef9a3b" stroke="#64300d" stroke-width="5"/><path d="M-27 0H27M0 -27V27M-19 -19C3 -10 10 -3 19 19M19 -19C-3 -10 -10 -3 -19 19" fill="none" stroke="#64300d" stroke-width="3"/></g>
+<g transform="translate(1200 658)"><circle r="27" fill="#ef9a3b" stroke="#64300d" stroke-width="5"/><path d="M-27 0H27M0 -27V27M-19 -19C3 -10 10 -3 19 19M19 -19C-3 -10 -10 -3 -19 19" fill="none" stroke="#64300d" stroke-width="3"/></g>
+<g transform="translate(300 896)"><circle r="37" fill="#174e8c" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="42" font-weight="700">B</text></g>
+<g transform="translate(750 896)"><circle r="37" fill="#174e8c" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="42" font-weight="700">B</text></g>
+<g transform="translate(1200 896)"><circle r="37" fill="#174e8c" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="42" font-weight="700">B</text></g>
+<g transform="translate(750 1106)"><rect x="-38" y="-38" width="76" height="76" rx="13" fill="#176553" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="44" font-weight="700">E</text></g>
+<text class="anotacion" x="60" y="112" text-anchor="start"><tspan x="60" dy="0">Paso + pulgares abajo</tspan></text>
+<text class="anotacion" x="60" y="210" text-anchor="start"><tspan x="60" dy="0">B: manos al pecho;</tspan></text>
+<text class="anotacion" x="60" y="294" text-anchor="start"><tspan x="60" dy="0">recibe con dos manos</tspan></text>
+<text class="anotacion" x="60" y="378" text-anchor="start"><tspan x="60" dy="0">y devuelve igual.</tspan></text>
+<text class="anotacion" x="60" y="1232" text-anchor="start"><tspan x="60" dy="0">Pase recto; no globo.</tspan></text>
+<text class="anotacion" x="60" y="1330" text-anchor="start"><tspan x="60" dy="0">E camina detrás de la fila.</tspan></text>
+      </svg>
+    </g>
+<g>
+      <rect x="610" y="104" width="538" height="557.3333333333333" rx="12" fill="#fff" stroke="#d8d1c6" stroke-width="2"/>
+      <text class="panel-titulo" x="634" y="150" text-anchor="start"><tspan x="634" dy="0">2. Ajustar la distancia</tspan></text>
+      <svg x="634" y="176" width="490" height="457.3333333333333" viewBox="0 0 1500 1400" overflow="visible">
+        <svg x="0" y="0" width="1500" height="1400" viewBox="0 0 1500 1400" overflow="hidden">
+    <rect x="0" y="0" width="1500" height="1400" fill="#f4e3c9"/>
+    <g fill="none" stroke="#756b5e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="1500" height="1400"/>
+      <path d="M505 0V580H995V0 M505 580H995"/>
+    <path d="M570 580A180 180 0 0 0 930 580"/>
+    <path d="M570 580A180 180 0 0 1 930 580" stroke-dasharray="18 12"/>
+    <path d="M90 0V299.01A675 675 0 0 0 1410 299.01V0"/>
+    <path d="M625 157.5A125 125 0 0 0 875 157.5"/>
+    <path d="M660 120H840" stroke-width="9"/>
+    <circle cx="750" cy="157.5" r="22.5" stroke-width="7"/>
+      
+      <path d="M0 1400H1500"/>
+      <circle cx="750" cy="1400" r="180"/>
+    </g></svg>
+        <polyline points="585,420 855,420" fill="none" stroke="#303c42" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12"/>
+<polyline points="585,469 855,469" fill="none" stroke="#303c42" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12"/>
+<polyline points="585,868 855,868" fill="none" stroke="#303c42" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12"/>
+<polyline points="585,917 855,917" fill="none" stroke="#303c42" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12"/>
+<polyline points="930,518 930,434" fill="none" stroke="#1554a5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flecha-movimiento)"/>
+<polyline points="930,819 930,903" fill="none" stroke="#1554a5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flecha-movimiento)"/>
+<polyline points="1080,518 1080,602" fill="none" stroke="#1554a5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flecha-movimiento)"/>
+<polyline points="1080,819 1080,735" fill="none" stroke="#1554a5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flecha-movimiento)"/>
+<g transform="translate(720 518)"><circle r="37" fill="#174e8c" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="42" font-weight="700">A</text></g>
+<g transform="translate(720 819)"><circle r="37" fill="#174e8c" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="42" font-weight="700">B</text></g>
+<text class="anotacion" x="60" y="112" text-anchor="start"><tspan x="60" dy="0">Solo pase de pecho.</tspan></text>
+<text class="anotacion" x="60" y="224" text-anchor="start"><tspan x="60" dy="0">3 m → 4 m → 5 m</tspan></text>
+<text class="anotacion" x="60" y="420" text-anchor="start"><tspan x="60" dy="0">5 m</tspan></text>
+<text class="anotacion" x="60" y="476" text-anchor="start"><tspan x="60" dy="0">4 m</tspan></text>
+<text class="anotacion" x="60" y="532" text-anchor="start"><tspan x="60" dy="0">3 m</tspan></text>
+<text class="anotacion" x="60" y="322" text-anchor="start"><tspan x="60" dy="0">Cada uno da un paso</tspan></text>
+<text class="anotacion" x="1440" y="504" text-anchor="end"><tspan x="1440" dy="0">Atrás</tspan></text>
+<text class="anotacion" x="1440" y="630" text-anchor="end"><tspan x="1440" dy="0">Adelante</tspan></text>
+<text class="anotacion" x="60" y="1050" text-anchor="start"><tspan x="60" dy="0">4 limpias → paso atrás;</tspan></text>
+<text class="anotacion" x="60" y="1134" text-anchor="start"><tspan x="60" dy="0">fallo o globo → paso</tspan><tspan x="60" dy="49">adelante.</tspan></text>
+<text class="anotacion" x="60" y="1274" text-anchor="start"><tspan x="60" dy="0">2 minutos: gana la pareja</tspan></text>
+<text class="anotacion" x="60" y="1358" text-anchor="start"><tspan x="60" dy="0">más separada.</tspan></text>
+      </svg>
+    </g>
+  <text x="52" y="721.3333333333333" class="leyenda-titulo">Leyenda</text>
+  <g transform="translate(52 755.3333333333333)"><g transform="translate(19 0) scale(.31)"><g transform="translate(0 0)"><circle r="37" fill="#174e8c" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="42" font-weight="700">1</text></g></g><text x="52" y="6" class="leyenda">Atacante</text></g><g transform="translate(267 755.3333333333333)"><g transform="translate(19 0) scale(.31)"><g transform="translate(0 0)"><path d="M0 -43L43 0 0 43 -43 0Z" fill="#a52032" stroke="#fff" stroke-width="5"/><path d="M-16 -16L16 16M16 -16L-16 16" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g></g><text x="52" y="6" class="leyenda">Defensor</text></g><g transform="translate(482 755.3333333333333)"><g transform="translate(19 0) scale(.31)"><g transform="translate(0 0)"><rect x="-38" y="-38" width="76" height="76" rx="13" fill="#176553" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="44" font-weight="700">E</text></g></g><text x="52" y="6" class="leyenda">Entrenador</text></g><g transform="translate(697 755.3333333333333)"><g transform="translate(19 0) scale(.31)"><g transform="translate(0 0)"><path d="M0 -42L36 31H-36Z" fill="#dc6916" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M-25 34H25" stroke="#8c3d06" stroke-width="7" stroke-linecap="round"/></g></g><text x="52" y="6" class="leyenda">Cono</text></g><g transform="translate(912 755.3333333333333)"><g transform="translate(19 0) scale(.31)"><g transform="translate(0 0)"><circle r="27" fill="#ef9a3b" stroke="#64300d" stroke-width="5"/><path d="M-27 0H27M0 -27V27M-19 -19C3 -10 10 -3 19 19M19 -19C-3 -10 -10 -3 -19 19" fill="none" stroke="#64300d" stroke-width="3"/></g></g><text x="52" y="6" class="leyenda">Balón</text></g><g transform="translate(52 800.3333333333333)"><line x1="0" y1="0" x2="42" y2="0" stroke="#1554a5" stroke-width="3" marker-end="url(#flecha-movimiento-leyenda)"/><text x="52" y="6" class="leyenda">Movimiento</text></g><g transform="translate(267 800.3333333333333)"><path d="M0,0 Q3.5,4 7,0 Q10.5,-4 14,0 Q17.5,4 21,0 Q24.5,-4 28,0 Q31.5,4 35,0 Q38.5,-4 42,0" fill="none" stroke="#6b298c" stroke-width="3" marker-end="url(#flecha-bote-leyenda)"/><text x="52" y="6" class="leyenda">Bote</text></g><g transform="translate(482 800.3333333333333)"><line x1="0" y1="0" x2="42" y2="0" stroke="#a24a00" stroke-width="3" stroke-dasharray="2.6666666666666665 4" marker-end="url(#flecha-pase-leyenda)"/><text x="52" y="6" class="leyenda">Pase</text></g><g transform="translate(697 800.3333333333333)"><line x1="0" y1="0" x2="42" y2="0" stroke="#aa2626" stroke-width="3" marker-end="url(#flecha-tiro-leyenda)"/><text x="52" y="6" class="leyenda">Tiro</text></g><g transform="translate(912 800.3333333333333)"><line x1="0" y1="0" x2="42" y2="0" stroke="#303c42" stroke-width="3" stroke-dasharray="1.3333333333333333 4"/><text x="52" y="6" class="leyenda">Límite</text></g>
+</svg>
