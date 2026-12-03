@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { validarSpec, parsearArgumentos } from '../scripts/pizarras/generar.mjs';
+import { validarSpec, parsearArgumentos, renderizarSvg } from '../scripts/pizarras/generar.mjs';
 
 function ficha() {
   return {
@@ -32,6 +32,26 @@ test('valida contrato, coordenadas, tipos, trayectorias y nombre del archivo', (
   assert.throws(() => validarSpec({ ...spec, paneles: [{ titulo: '1', elementos: [{ tipo: 'linea', estilo: 'pase', puntos: [[1, 2]] }] }] }), /al menos dos puntos/);
   assert.throws(() => validarSpec({ ...spec, paneles: [{ titulo: '1', elementos: [{ tipo: 'linea', estilo: 'otro', puntos: [[0, 0], [1, 1]] }] }] }), /línea desconocido/);
   assert.throws(() => validarSpec({ ...spec, titulo: 'Texto\u0000inválido' }), /XML/);
+});
+
+test('dibuja pista sin canasta, bocadillo y trayectorias con trazo y color elegidos', () => {
+  const spec = ficha();
+  spec.pista = 'sin-canasta';
+  spec.paneles[0].elementos = [
+    { tipo: 'linea', estilo: 'pase', trazo: 'continuo', color: 'secundario', puntos: [[10, 20], [50, 30]] },
+    { tipo: 'linea', estilo: 'movimiento', trazo: 'discontinuo', color: 'principal', puntos: [[20, 40], [60, 50]] },
+    { tipo: 'bocadillo', x: 30, y: 30, texto: '¡Nombre!' }
+  ];
+  const { svg } = renderizarSvg(spec);
+  assert.doesNotMatch(svg, /M660 120H840/);
+  assert.match(svg, /stroke="#6b298c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url\(#flecha-pase-secundario\)"/);
+  assert.match(svg, /stroke="#1554a5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 12" marker-end="url\(#flecha-movimiento-principal\)"/);
+  assert.match(svg, /¡Nombre!/);
+  spec.paneles[0].elementos[0].trazo = 'punteado';
+  assert.throws(() => validarSpec(spec), /trazo/);
+  spec.paneles[0].elementos[0].trazo = 'continuo';
+  spec.paneles[0].elementos[0].color = 'otro';
+  assert.throws(() => validarSpec(spec), /color/);
 });
 
 test('interpreta --out y slugs y rechaza rutas y opciones incorrectas', () => {

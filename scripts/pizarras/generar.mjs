@@ -16,6 +16,8 @@ const ESTILOS = {
   tiro: { color: '#aa2626', dash: '', etiqueta: 'Tiro' },
   limite: { color: '#303c42', dash: '4 12', etiqueta: 'Límite' }
 };
+const COLOR_SECUNDARIO = '#6b298c';
+
 
 function objeto(valor, contexto) {
   if (!valor || typeof valor !== 'object' || Array.isArray(valor)) throw new Error(`${contexto}: se esperaba un objeto.`);
@@ -43,7 +45,7 @@ export function validarSpec(spec, nombreArchivo) {
   if (typeof spec.slug !== 'string' || !SLUG.test(spec.slug)) throw new Error('slug: use letras minúsculas, números y guiones entre palabras.');
   if (nombreArchivo && spec.slug !== nombreArchivo) throw new Error(`slug: ${spec.slug} no coincide con el nombre del archivo ${nombreArchivo}.json.`);
   texto(spec.titulo, 'titulo');
-  if (!['media', 'completa'].includes(spec.pista)) throw new Error('pista: debe ser media o completa.');
+  if (!['media', 'completa', 'sin-canasta'].includes(spec.pista)) throw new Error('pista: debe ser media, completa o sin-canasta.');
   if (!Array.isArray(spec.paneles) || spec.paneles.length < 1 || spec.paneles.length > 3) throw new Error('paneles: se requieren de uno a tres paneles.');
   spec.paneles.forEach((panel, i) => {
     const contexto = `paneles[${i}]`;
@@ -55,6 +57,8 @@ export function validarSpec(spec, nombreArchivo) {
       objeto(elemento, lugar);
       if (elemento.tipo === 'linea') {
         if (!Object.hasOwn(ESTILOS, elemento.estilo)) throw new Error(`${lugar}.estilo: tipo de línea desconocido.`);
+        if (elemento.trazo !== undefined && !['continuo', 'discontinuo'].includes(elemento.trazo)) throw new Error(`${lugar}.trazo: debe ser continuo o discontinuo.`);
+        if (elemento.color !== undefined && !['principal', 'secundario'].includes(elemento.color)) throw new Error(`${lugar}.color: debe ser principal o secundario.`);
         if (!Array.isArray(elemento.puntos) || elemento.puntos.length < 2) throw new Error(`${lugar}.puntos: se necesitan al menos dos puntos.`);
         elemento.puntos.forEach((punto, k) => {
           if (!Array.isArray(punto) || punto.length !== 2) throw new Error(`${lugar}.puntos[${k}]: se esperaba [x, y].`);
@@ -65,11 +69,11 @@ export function validarSpec(spec, nombreArchivo) {
           throw new Error(`${lugar}.puntos: la línea necesita al menos dos posiciones distintas.`);
         }
       } else {
-        if (!['ataque', 'defensa', 'entrenador', 'cono', 'balon', 'texto'].includes(elemento.tipo)) throw new Error(`${lugar}.tipo: elemento desconocido.`);
+        if (!['ataque', 'defensa', 'entrenador', 'cono', 'balon', 'texto', 'bocadillo'].includes(elemento.tipo)) throw new Error(`${lugar}.tipo: elemento desconocido.`);
         coordenada(elemento.x, `${lugar}.x`);
         coordenada(elemento.y, `${lugar}.y`);
         if (elemento.tipo === 'ataque') texto(elemento.numero, `${lugar}.numero`);
-        if (elemento.tipo === 'texto') texto(elemento.texto, `${lugar}.texto`);
+        if (elemento.tipo === 'texto' || elemento.tipo === 'bocadillo') texto(elemento.texto, `${lugar}.texto`);
       }
     });
   });
@@ -115,9 +119,9 @@ function marcasCanasta() {
     <circle cx="750" cy="157.5" r="22.5" stroke-width="7"/>`;
 }
 
-function pista(completa) {
+function pista(completa, sinCanasta) {
   const alto = completa ? 2800 : 1400;
-  const marcas = marcasCanasta();
+  const marcas = sinCanasta ? '' : marcasCanasta();
   return `<svg x="0" y="0" width="1500" height="${alto}" viewBox="0 0 1500 ${alto}" overflow="hidden">
     <rect x="0" y="0" width="1500" height="${alto}" fill="#f4e3c9"/>
     <g fill="none" stroke="#756b5e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
@@ -168,17 +172,23 @@ function onda(puntos, amplitud, paso) {
 function linea(elemento, anchoPista, altoPista) {
   const estilo = ESTILOS[elemento.estilo];
   const puntos = elemento.puntos.map(([x, y]) => [x * anchoPista / 100, y * altoPista / 100]);
-  const flecha = elemento.estilo === 'limite' ? '' : ` marker-end="url(#flecha-${elemento.estilo})"`;
+  const flecha = elemento.estilo === 'limite' ? '' : ` marker-end="url(#flecha-${elemento.estilo}${elemento.color ? '-' + elemento.color : ''})"`;
   const figura = elemento.estilo === 'bote'
     ? `<path d="${onda(puntos, 25, 45)}"`
     : `<polyline points="${puntos.map(p => p.join(',')).join(' ')}"`;
-  return `${figura} fill="none" stroke="${estilo.color}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"${estilo.dash ? ` stroke-dasharray="${estilo.dash}"` : ''}${flecha}/>`;
+  const dash = elemento.trazo === 'continuo' ? '' : elemento.trazo === 'discontinuo' ? '8 12' : estilo.dash;
+  const color = elemento.color === 'secundario' ? COLOR_SECUNDARIO : elemento.color === 'principal' ? ESTILOS.movimiento.color : estilo.color;
+  return `${figura} fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}${flecha}/>`;
 }
 
 function elementoSvg(elemento, altoPista) {
   if (elemento.tipo === 'linea') return linea(elemento, 1500, altoPista);
   const x = elemento.x * 15;
   const y = elemento.y * altoPista / 100;
+  if (elemento.tipo === 'bocadillo') {
+    const ancho = Math.max(130, Array.from(elemento.texto).length * 27 + 28);
+    return `<g transform="translate(${x} ${y})"><path d="M-25 34L-6 55L0 34" fill="#fff" stroke="#17232c" stroke-width="5"/><rect x="${-ancho / 2}" y="-35" width="${ancho}" height="70" rx="20" fill="#fff" stroke="#17232c" stroke-width="5"/>${textoLineas([elemento.texto], 0, 15, 'anotacion', 49, 'middle')}</g>`;
+  }
   if (elemento.tipo !== 'texto') return simbolo(elemento.tipo, x, y, elemento.numero);
   const ancla = elemento.x < 25 ? 'start' : elemento.x > 75 ? 'end' : 'middle';
   const lineas = partir(elemento.texto, 28);
@@ -211,8 +221,8 @@ function describirElemento(elemento) {
     const puntos = elemento.puntos.map(([x, y]) => `${x}, ${y}`).join(' a ');
     return `${ESTILOS[elemento.estilo].etiqueta} por ${puntos}`;
   }
-  const nombres = { ataque: 'Atacante', defensa: 'Defensor', entrenador: 'Entrenador', cono: 'Cono', balon: 'Balón', texto: 'Texto' };
-  const contenido = elemento.tipo === 'ataque' ? ` ${elemento.numero}` : elemento.tipo === 'texto' ? ` «${elemento.texto}»` : '';
+  const nombres = { ataque: 'Atacante', defensa: 'Defensor', entrenador: 'Entrenador', cono: 'Cono', balon: 'Balón', texto: 'Texto', bocadillo: 'Bocadillo' };
+  const contenido = elemento.tipo === 'ataque' ? ` ${elemento.numero}` : (elemento.tipo === 'texto' || elemento.tipo === 'bocadillo') ? ` «${elemento.texto}»` : '';
   return `${nombres[elemento.tipo]}${contenido} en ${elemento.x}, ${elemento.y}`;
 }
 
@@ -234,7 +244,7 @@ export function renderizarSvg(spec) {
   const filas = Math.ceil(spec.paneles.length / columnas);
   const inicioLeyenda = inicioPaneles + filas * altoPanel + (filas - 1) * separacion + 60;
   const alto = Math.ceil(inicioLeyenda + 133);
-  const descripcion = `Pizarra de ${spec.pista === 'media' ? 'media pista' : 'pista completa'}. Coordenadas de 0 a 100 desde la esquina superior izquierda de cada pista. ${spec.paneles.map(p => `${p.titulo}: ${p.elementos.map(describirElemento).join('; ')}.`).join(' ')}`;
+  const descripcion = `Pizarra de ${spec.pista === 'sin-canasta' ? 'pista sin canasta' : spec.pista === 'media' ? 'media pista' : 'pista completa'}. Coordenadas de 0 a 100 desde la esquina superior izquierda de cada pista. ${spec.paneles.map(p => `${p.titulo}: ${p.elementos.map(describirElemento).join('; ')}.`).join(' ')}`;
   const paneles = spec.paneles.map((panel, i) => {
     const fila = Math.floor(i / columnas);
     // Si sobra un único panel en la última fila, se centra.
@@ -245,7 +255,7 @@ export function renderizarSvg(spec) {
       <rect x="${x}" y="${y}" width="${anchoPanel}" height="${altoPanel}" rx="12" fill="#fff" stroke="#d8d1c6" stroke-width="2"/>
       ${textoLineas(titulosPanel[i], x + 24, y + 46, 'panel-titulo', 30)}
       <svg x="${x + 24}" y="${yPista}" width="${anchoPista}" height="${altoPistaPx}" viewBox="0 0 1500 ${altoPista}" overflow="visible">
-        ${pista(completa)}
+        ${pista(completa, spec.pista === 'sin-canasta')}
         ${panel.elementos.map(e => elementoSvg(e, altoPista)).join('\n')}
       </svg>
     </g>`;
@@ -258,7 +268,7 @@ export function renderizarSvg(spec) {
       const ancho = doble ? 50 : 32;
       const ref = doble ? 47 : 29;
       const dibujo = doble ? 'M2 2L21 12L2 22M23 2L47 12L23 22' : 'M2 2L29 12L2 22';
-      return ['', '-leyenda'].map(sufijo => `<marker id="flecha-${tipo}${sufijo}" viewBox="0 0 ${ancho} 24" refX="${ref}" refY="12" markerWidth="${sufijo ? (doble ? 17 : 11) : ancho}" markerHeight="${sufijo ? 8 : 24}" markerUnits="userSpaceOnUse" orient="auto"><path d="${dibujo}" fill="none" stroke="${ESTILOS[tipo].color}" stroke-width="5" stroke-linejoin="round"/></marker>`).join('');
+      return ['', '-leyenda', '-principal', '-secundario'].map(sufijo => `<marker id="flecha-${tipo}${sufijo}" viewBox="0 0 ${ancho} 24" refX="${ref}" refY="12" markerWidth="${sufijo === '-leyenda' ? (doble ? 17 : 11) : ancho}" markerHeight="${sufijo === '-leyenda' ? 8 : 24}" markerUnits="userSpaceOnUse" orient="auto"><path d="${dibujo}" fill="none" stroke="${sufijo === '-secundario' ? COLOR_SECUNDARIO : sufijo === '-principal' ? ESTILOS.movimiento.color : ESTILOS[tipo].color}" stroke-width="5" stroke-linejoin="round"/></marker>`).join('');
     }).join('')}
   </defs>
   <style>text { font-family: Arial, Helvetica, sans-serif; } .titulo { fill:#17232c; font-size:36px; font-weight:700; } .panel-titulo { fill:#17232c; font-size:25px; font-weight:700; } .anotacion { fill:#17232c; stroke:#fff; stroke-width:10px; stroke-linejoin:round; paint-order:stroke; font-size:42px; font-weight:700; } .leyenda { fill:#17232c; font-size:18px; } .leyenda-titulo { fill:#17232c; font-size:23px; font-weight:700; }</style>

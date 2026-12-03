@@ -45,14 +45,16 @@ El SVG tiene fondo opaco, título y descripción accesible que enumera posicione
 ```
 
 - El nombre del archivo y `slug` deben coincidir: solo letras minúsculas sin acentos, números y guiones entre palabras.
-- `pista` es `media` o `completa`. La media pista tiene la canasta centrada arriba; la completa también tiene una canasta centrada abajo. Las marcas representan una pista FIBA de 15 × 28 m, sin sustituir un plano reglamentario acotado.
+- `pista` es `media`, `completa` o `sin-canasta`. La media pista tiene la canasta centrada arriba; la completa también tiene una canasta centrada abajo; `sin-canasta` conserva el fondo de media pista sin aro ni marcas de canasta. Las marcas representan una pista FIBA de 15 × 28 m, sin sustituir un plano reglamentario acotado.
 - Cada pizarra tiene de uno a tres paneles. Cada panel tiene título y su propia pista; numere los pasos en el título. Los elementos se dibujan en el orden del JSON, de atrás hacia delante.
 - Las coordenadas `x`, `y` y los pares de `puntos` son números entre 0 y 100 relativos al rectángulo de la pista: `(0, 0)` es la esquina superior izquierda y `(100, 100)` la inferior derecha. En pista completa, el eje vertical abarca toda la pista.
-- Los tipos puntuales son `ataque` (requiere `numero` como texto), `defensa`, `entrenador`, `cono`, `balon` y `texto` (requiere `texto`). Cada uno requiere `x` e `y`.
-- Una `linea` requiere al menos dos puntos y un `estilo`: `movimiento` (continua), `bote` (ondulada), `pase` (discontinua), `tiro` o `limite`. Movimiento, bote y pase terminan en flecha; tiro lleva flecha doble; límite no lleva flecha. La leyenda se añade automáticamente.
+- Los tipos puntuales son `ataque` (requiere `numero` como texto), `defensa`, `entrenador`, `cono`, `balon`, `texto` y `bocadillo` (ambos requieren `texto`). Cada uno requiere `x` e `y`.
+- Una `linea` requiere al menos dos puntos y un `estilo`: `movimiento` (continua), `bote` (ondulada), `pase` (discontinua), `tiro` o `limite`. Movimiento, bote y pase terminan en flecha; tiro lleva flecha doble; límite no lleva flecha. Opcionalmente `trazo` cambia la línea a `continuo` o `discontinuo` y `color` a `principal` (azul) o `secundario` (morado), incluidas las flechas. La leyenda general muestra los estilos predeterminados; cuando se cambian, la pizarra explica sus trazos y colores.
 - En `toca-el-cono-y-sal` y `finaliza-ante-el-defensor-tardio`, las flechas discontinuas del panel de rotación indican el cambio de fila o papel, no un pase. En `get-open`, el tercer panel representa la entrega de balón en mano y el 1c1 posterior.
 - En `dos-balones-y-sal`, A es el ayudante; las líneas de límite dibujan sus brazos extendidos y resaltan el perímetro de la zona. La variante muestra un ejemplo de salida por el lado contrario a la llegada del defensor.
 - En `carrera-en-sombra`, se representa una pareja; el segundo panel muestra el cambio de papeles y las líneas discontinuas indican la vuelta al fondo, no pases.
 - En `pase-de-pecho-paso-atras`, las líneas de límite dibujan las manos de B, el aspa del globo y las posiciones para 4 y 5 m; las posiciones iniciales de A y B corresponden a 3 m.
+- En `pase-en-estrella`, las líneas continuas son pases y las discontinuas carreras por fuera; el segundo panel tacha el pase vecino y el cruce por el centro.
+- En `contraataque-con-pasadores-en-banda`, azul y morado distinguen las filas 1 y 2; las flechas discontinuas cortas junto a los aros indican la rotación tras el rebote.
 
 El generador indica el archivo y la posición del campo si un JSON es inválido. Puede probarse con `node --test tests/pizarras.test.mjs`.

@@ -1,0 +1,55 @@
+{
+  "slug": "pase-en-estrella",
+  "titulo": "Pase en estrella: pasa de pecho y sigue tu pase",
+  "pista": "sin-canasta",
+  "paneles": [
+    {
+      "titulo": "1. Pasa y sigue por fuera",
+      "elementos": [
+        {"tipo":"linea","estilo":"pase","trazo":"continuo","puntos":[[51,27],[64,65]]},
+        {"tipo":"linea","estilo":"pase","trazo":"continuo","puntos":[[63,66],[27,40]]},
+        {"tipo":"linea","estilo":"pase","trazo":"continuo","puntos":[[27,39],[73,39]]},
+        {"tipo":"linea","estilo":"pase","trazo":"continuo","puntos":[[74,42],[37,66]]},
+        {"tipo":"linea","estilo":"pase","trazo":"continuo","puntos":[[35,65],[49,27]]},
+        {"tipo":"linea","estilo":"movimiento","trazo":"discontinuo","puntos":[[54,22],[63,18],[76,21],[88,30],[91,43],[88,57],[81,72],[74,79]]},
+        {"tipo":"linea","estilo":"movimiento","trazo":"discontinuo","puntos":[[63,72],[56,82],[44,85],[30,82],[18,72],[10,56],[9,44],[13,36]]},
+        {"tipo":"cono","x":50,"y":26},{"tipo":"cono","x":76,"y":41},{"tipo":"cono","x":66,"y":70},{"tipo":"cono","x":34,"y":70},{"tipo":"cono","x":24,"y":41},
+        {"tipo":"ataque","x":50,"y":23,"numero":"1"},{"tipo":"ataque","x":76,"y":38,"numero":"2"},{"tipo":"ataque","x":66,"y":67,"numero":"3"},{"tipo":"ataque","x":34,"y":67,"numero":"4"},{"tipo":"ataque","x":24,"y":38,"numero":"5"},
+        {"tipo":"ataque","x":50,"y":13,"numero":"1"},{"tipo":"ataque","x":85,"y":34,"numero":"2"},{"tipo":"ataque","x":71,"y":77,"numero":"3"},{"tipo":"ataque","x":29,"y":77,"numero":"4"},{"tipo":"ataque","x":15,"y":34,"numero":"5"},
+        {"tipo":"balon","x":54,"y":24},
+        {"tipo":"entrenador","x":13,"y":87},
+        {"tipo":"bocadillo","x":24,"y":18,"texto":"¡Nombre!"},
+        {"tipo":"texto","x":61,"y":34,"texto":"①"},
+        {"tipo":"texto","x":48,"y":62,"texto":"②"},
+        {"tipo":"texto","x":50,"y":35,"texto":"③"},
+        {"tipo":"texto","x":65,"y":57,"texto":"④"},
+        {"tipo":"texto","x":39,"y":47,"texto":"⑤"},
+        {"tipo":"texto","x":96,"y":88,"texto":"3 recibe con dos manos"},
+        {"tipo":"texto","x":4,"y":96,"texto":"5 conos · 4–5 m · 1 balón"}
+      ]
+    },
+    {
+      "titulo": "2. Reglas y errores",
+      "elementos": [
+        {"tipo":"linea","estilo":"pase","trazo":"continuo","puntos":[[23,19],[70,19]]},
+        {"tipo":"linea","estilo":"movimiento","trazo":"discontinuo","puntos":[[23,36],[72,36]]},
+        {"tipo":"linea","estilo":"limite","puntos":[[45,14],[53,24]]},{"tipo":"linea","estilo":"limite","puntos":[[53,14],[45,24]]},
+        {"tipo":"linea","estilo":"limite","puntos":[[45,31],[53,41]]},{"tipo":"linea","estilo":"limite","puntos":[[53,31],[45,41]]},
+        {"tipo":"cono","x":20,"y":21},{"tipo":"cono","x":74,"y":21},
+        {"tipo":"ataque","x":20,"y":18,"numero":"1"},{"tipo":"ataque","x":74,"y":18,"numero":"2"},
+        {"tipo":"texto","x":4,"y":9,"texto":"No pases al cono vecino"},
+        {"tipo":"texto","x":4,"y":29,"texto":"No corras por el centro"},
+        {"tipo":"texto","x":4,"y":49,"texto":"Solo pase de pecho,"},
+        {"tipo":"texto","x":4,"y":54,"texto":"siempre a la segunda fila."},
+        {"tipo":"texto","x":4,"y":59,"texto":"Nombre → paso → pase →"},
+        {"tipo":"texto","x":4,"y":64,"texto":"corre por fuera a esa fila."},
+        {"tipo":"texto","x":4,"y":69,"texto":"1 minuto: pases seguidos;"},
+        {"tipo":"texto","x":4,"y":74,"texto":"si cae o va bombeado,"},
+        {"tipo":"texto","x":4,"y":79,"texto":"contador a 0."},
+        {"tipo":"texto","x":4,"y":84,"texto":"¡Al revés!: cambia sentido."},
+        {"tipo":"texto","x":4,"y":89,"texto":"Continua: pase;"},
+        {"tipo":"texto","x":4,"y":94,"texto":"discontinua: carrera."}
+      ]
+    }
+  ]
+}
