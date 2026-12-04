@@ -1,0 +1,53 @@
+{
+  "slug": "pases-en-carrera-por-parejas",
+  "titulo": "Pases en carrera por parejas hasta la canasta",
+  "pista": "completa",
+  "paneles": [
+    {
+      "titulo": "1. Ida, entrada y vuelta por carriles contrarios",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[36,85],[36,21],[46,10]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[63,85],[63,20],[56,12]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[36,79],[63,67]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[63,67],[36,55]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[36,55],[63,43]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[63,43],[36,31]]},
+        {"tipo":"linea","estilo":"tiro","puntos":[[46,10],[50,6]]},
+        {"tipo":"linea","estilo":"movimiento","color":"secundario","puntos":[[53,7],[76,14],[76,72],[63,84]]},
+        {"tipo":"linea","estilo":"movimiento","color":"secundario","puntos":[[47,7],[24,14],[24,72],[36,84]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[48,19.5],[52,22]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[52,19.5],[48,22]]},
+        {"tipo":"ataque","x":36,"y":87,"numero":"1"},{"tipo":"ataque","x":63,"y":87,"numero":"2"},
+        {"tipo":"ataque","x":36,"y":91,"numero":"1"},{"tipo":"ataque","x":63,"y":91,"numero":"2"},
+        {"tipo":"ataque","x":36,"y":95,"numero":"1"},{"tipo":"ataque","x":63,"y":95,"numero":"2"},
+        {"tipo":"balon","x":39,"y":86},
+        {"tipo":"entrenador","x":5,"y":50},
+        {"tipo":"texto","x":4,"y":5,"texto":"CANASTA B"},
+        {"tipo":"texto","x":4,"y":10,"texto":"Entrada"},
+        {"tipo":"texto","x":96,"y":10,"texto":"Rebote"},
+        {"tipo":"texto","x":96,"y":20,"texto":"X: sale"},
+        {"tipo":"texto","x":96,"y":23,"texto":"siguiente"},
+        {"tipo":"texto","x":96,"y":26,"texto":"pareja"},
+        {"tipo":"texto","x":63,"y":67,"texto":"•"},{"tipo":"texto","x":36,"y":55,"texto":"•"},
+        {"tipo":"texto","x":63,"y":43,"texto":"•"},{"tipo":"texto","x":36,"y":31,"texto":"•"},
+        {"tipo":"texto","x":4,"y":28,"texto":"Ida: azul"},
+        {"tipo":"texto","x":4,"y":31,"texto":"Vuelta:"},
+        {"tipo":"texto","x":4,"y":34,"texto":"morada"},
+        {"tipo":"texto","x":96,"y":31,"texto":"Recibe"},
+        {"tipo":"texto","x":96,"y":34,"texto":"delante •"},
+        {"tipo":"texto","x":96,"y":48,"texto":"Sin bote"},
+        {"tipo":"texto","x":96,"y":51,"texto":"Máx. 2"},
+        {"tipo":"texto","x":96,"y":54,"texto":"pasos"},
+        {"tipo":"texto","x":4,"y":61,"texto":"Pase tenso"},
+        {"tipo":"texto","x":4,"y":64,"texto":"al pecho"},
+        {"tipo":"texto","x":96,"y":64,"texto":"Primero"},
+        {"tipo":"texto","x":96,"y":67,"texto":"de pecho;"},
+        {"tipo":"texto","x":96,"y":70,"texto":"luego"},
+        {"tipo":"texto","x":96,"y":73,"texto":"picado"},
+        {"tipo":"texto","x":50,"y":82,"texto":"← unos 4 m →"},
+        {"tipo":"texto","x":4,"y":94,"texto":"Salida"},
+        {"tipo":"texto","x":4,"y":97,"texto":"CANASTA A"}
+      ]
+    }
+  ]
+}

@@ -56,5 +56,7 @@ El SVG tiene fondo opaco, título y descripción accesible que enumera posicione
 - En `pase-de-pecho-paso-atras`, las líneas de límite dibujan las manos de B, el aspa del globo y las posiciones para 4 y 5 m; las posiciones iniciales de A y B corresponden a 3 m.
 - En `pase-en-estrella`, las líneas continuas son pases y las discontinuas carreras por fuera; el segundo panel tacha el pase vecino y el cruce por el centro.
 - En `contraataque-con-pasadores-en-banda`, azul y morado distinguen las filas 1 y 2; las flechas discontinuas cortas junto a los aros indican la rotación tras el rebote.
+- En `diana-en-la-pared-pase-de-pecho`, los cuadrados sobre la línea representan dianas de cinta en la pared; el triángulo discontinuo es el cono desplazado a 4 m y las flechas opuestas indican el cambio de roles. El pase al centro es continuo y el rebote, discontinuo.
+- En `pases-en-carrera-por-parejas`, las carreras de ida son azules, los pases discontinuos y la vuelta por carriles contrarios morada; los puntos marcan recepciones adelantadas y la X el momento de salida de la siguiente pareja.
 
 El generador indica el archivo y la posición del campo si un JSON es inválido. Puede probarse con `node --test tests/pizarras.test.mjs`.
