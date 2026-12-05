@@ -1,0 +1,60 @@
+{
+  "slug": "apertura-pase-al-centro-y-carrera-por-banda",
+  "titulo": "Apertura, pase al centro y carrera por la banda",
+  "pista": "completa-horizontal",
+  "paneles": [
+    {
+      "titulo": "1–8. Las dos mitades trabajan a la vez · detalle de A",
+      "elementos": [
+        {"tipo":"linea","estilo":"pase","color":"principal","puntos":[[7,46],[19,8]]},
+        {"tipo":"linea","estilo":"movimiento","color":"principal","puntos":[[6,45],[8,14],[76,14]]},
+        {"tipo":"linea","estilo":"pase","color":"principal","puntos":[[21,9],[24,39]]},
+        {"tipo":"linea","estilo":"movimiento","color":"principal","puntos":[[21,46],[23,40]]},
+        {"tipo":"linea","estilo":"movimiento","color":"principal","trazo":"discontinuo","puntos":[[22,9],[28,22],[22,45]]},
+        {"tipo":"linea","estilo":"bote","color":"principal","zigzag":true,"puntos":[[25,42],[27,40],[29,44],[31,40],[33,44],[35,40],[37,44],[39,40],[41,44],[43,40],[45,44],[47,40],[49,44],[51,40],[53,44],[55,40],[57,44],[59,42]]},
+        {"tipo":"linea","estilo":"pase","color":"principal","puntos":[[60,39],[80,14]]},
+        {"tipo":"linea","estilo":"movimiento","color":"principal","puntos":[[80,14],[88,20],[93,43]]},
+        {"tipo":"linea","estilo":"tiro","color":"principal","puntos":[[93,43],[94,48]]},
+        {"tipo":"linea","estilo":"pase","trazo":"continuo","fino":true,"puntos":[[61,46],[73,55],[91,55]]},
+        {"tipo":"linea","estilo":"pase","trazo":"continuo","fino":true,"puntos":[[96,46],[98,38],[98,14],[84,8]]},
+        {"tipo":"linea","estilo":"pase","color":"secundario","puntos":[[93,54],[81,92]]},
+        {"tipo":"linea","estilo":"movimiento","color":"secundario","puntos":[[94,55],[92,86],[72,86]]},
+        {"tipo":"ataque","x":6,"y":50,"numero":"R"},
+        {"tipo":"balon","x":8,"y":52},
+        {"tipo":"ataque","x":20.7,"y":5,"numero":"W"},
+        {"tipo":"ataque","x":20.7,"y":50,"numero":"C"},
+        {"tipo":"ataque","x":24,"y":50,"numero":"C"},
+        {"tipo":"ataque","x":27.3,"y":50,"numero":"C"},
+        {"tipo":"ataque","x":94,"y":50,"numero":"R","color":"secundario"},
+        {"tipo":"balon","x":92,"y":48},
+        {"tipo":"ataque","x":79.3,"y":95,"numero":"W","color":"secundario"},
+        {"tipo":"ataque","x":79.3,"y":50,"numero":"C","color":"secundario"},
+        {"tipo":"ataque","x":76,"y":50,"numero":"C","color":"secundario"},
+        {"tipo":"ataque","x":72.7,"y":50,"numero":"C","color":"secundario"},
+        {"tipo":"texto","x":2,"y":6,"texto":"CANASTA A"},
+        {"tipo":"texto","x":98,"y":6,"texto":"CANASTA B"},
+        {"tipo":"texto","x":11,"y":27,"texto":"1"},
+        {"tipo":"texto","x":42,"y":10,"texto":"2"},
+        {"tipo":"texto","x":21,"y":30,"texto":"3"},
+        {"tipo":"texto","x":30,"y":26,"texto":"4"},
+        {"tipo":"texto","x":43,"y":39,"texto":"5"},
+        {"tipo":"texto","x":67,"y":24,"texto":"6"},
+        {"tipo":"texto","x":80,"y":14,"texto":"•"},
+        {"tipo":"texto","x":87,"y":20,"texto":"7"},
+        {"tipo":"texto","x":68,"y":62,"texto":"8 · C al rebote → R"},
+        {"tipo":"texto","x":67,"y":7,"texto":"8 · R → apertura"},
+        {"tipo":"texto","x":8,"y":73,"texto":"A: azul"},
+        {"tipo":"texto","x":52,"y":94,"texto":"B: morado · en espejo"}
+      ],
+      "reglas": [
+        "1 Apertura R → W. 2 Carrera. 3 Pase de pecho W → C; C da un paso hacia el balón.",
+        "4 W ocupa C. 5 C bota por el centro. 6 Pase adelantado tras medio campo. 7 Entrada en B.",
+        "8 Flechas finas naranjas: cambios tras la entrada.",
+        "R sale a correr justo después de la apertura.",
+        "W ocupa el sitio de C tras pasar.",
+        "Quien da el último pase coge el rebote; quien tira va a la apertura.",
+        "Pase adelantado: delante del corredor, nunca a su espalda."
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { Resvg } from '@resvg/resvg-js';
 import { validarSpec, parsearArgumentos, renderizarSvg } from '../scripts/pizarras/generar.mjs';
 
 function ficha() {
@@ -52,6 +53,53 @@ test('dibuja pista sin canasta, bocadillo y trayectorias con trazo y color elegi
   spec.paneles[0].elementos[0].trazo = 'continuo';
   spec.paneles[0].elementos[0].color = 'otro';
   assert.throws(() => validarSpec(spec), /color/);
+});
+
+test('pista horizontal sitúa canastas y jugadores a ambos extremos y reserva espacio para las reglas', () => {
+  const spec = ficha();
+  spec.pista = 'completa-horizontal';
+  spec.paneles[0].elementos = [
+    { tipo: 'ataque', x: 30, y: 30, numero: 'A' },
+    { tipo: 'ataque', x: 70, y: 70, numero: 'B', color: 'secundario' }
+  ];
+  const sinReglas = renderizarSvg(spec);
+  spec.paneles[0].reglas = ['Primera regla.', 'Segunda regla.'];
+  const dibujo = renderizarSvg(spec);
+  assert.ok(dibujo.alto > sinReglas.alto);
+  const { pixels, width } = new Resvg(dibujo.svg).render();
+  const pixel = (x, y) => [...pixels.subarray((y * width + x) * 4, (y * width + x) * 4 + 3)];
+  // Pista: (76, 176), 1048 × 561. Aros centrados a 157,5 cm de cada fondo.
+  const marcas = (cx, cy) => {
+    let n = 0;
+    for (let y = cy - 15; y <= cy + 15; y++) for (let x = cx - 15; x <= cx + 15; x++) {
+      const [r, g, b] = pixel(x, y);
+      if (r < 160 && g < 150 && b < 140) n++;
+    }
+    return n;
+  };
+  assert.ok(marcas(135, 457) > 20);
+  assert.ok(marcas(1065, 457) > 20);
+  assert.deepEqual(pixel(76 + Math.round(1048 * 0.3) + 7, 176 + Math.round(561 * 0.3)), [23, 78, 140]);
+  assert.deepEqual(pixel(76 + Math.round(1048 * 0.7) + 7, 176 + Math.round(561 * 0.7)), [107, 41, 140]);
+  spec.paneles[0].reglas = [''];
+  assert.throws(() => validarSpec(spec), /reglas/);
+  spec.paneles[0].reglas = [];
+  spec.paneles[0].elementos[0].color = 'otro';
+  assert.throws(() => validarSpec(spec), /color/);
+});
+
+test('bote en zigzag admite vértices explícitos y no cambia otros estilos', () => {
+  const spec = ficha();
+  spec.paneles[0].elementos = [{ tipo: 'linea', estilo: 'bote', zigzag: true, fino: true, puntos: [[10, 20], [20, 30], [30, 20]] }];
+  const dibujo = renderizarSvg(spec);
+  const { pixels, width } = new Resvg(dibujo.svg).render();
+  const pixel = (x, y) => [...pixels.subarray((y * width + x) * 4, (y * width + x) * 4 + 3)];
+  assert.deepEqual(pixel(286, 469), [107, 41, 140]);
+  spec.paneles[0].elementos[0].estilo = 'pase';
+  assert.throws(() => validarSpec(spec), /zigzag/);
+  spec.paneles[0].elementos[0].zigzag = undefined;
+  spec.paneles[0].elementos[0].fino = 'sí';
+  assert.throws(() => validarSpec(spec), /fino/);
 });
 
 test('interpreta --out y slugs y rechaza rutas y opciones incorrectas', () => {
