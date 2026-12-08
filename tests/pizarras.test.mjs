@@ -102,6 +102,34 @@ test('bote en zigzag admite vértices explícitos y no cambia otros estilos', ()
   assert.throws(() => validarSpec(spec), /fino/);
 });
 
+test('margen exterior y carril tenue se representan sin invadir la pista', () => {
+  const spec = ficha();
+  spec.pista = 'completa-horizontal';
+  spec.margenIzquierdo = true;
+  spec.paneles[0].elementos = [
+    { tipo: 'ataque', x: -8, y: 44, numero: 'A' },
+    { tipo: 'linea', estilo: 'limite', tenue: true, puntos: [[30, 25], [70, 25]] }
+  ];
+  const suave = new Resvg(renderizarSvg(spec).svg).render();
+  const pixel = (imagen, x, y) => [...imagen.pixels.subarray((y * imagen.width + x) * 4, (y * imagen.width + x) * 4 + 3)];
+  assert.deepEqual(pixel(suave, 102, 401), [23, 78, 140]);
+  spec.paneles[0].elementos[1].tenue = false;
+  const oscuro = new Resvg(renderizarSvg(spec).svg).render();
+  let diferencia = false;
+  for (let x = 500; x < 600; x++) {
+    if (pixel(suave, x, 304)[0] > pixel(oscuro, x, 304)[0] + 30) diferencia = true;
+  }
+  assert.ok(diferencia, 'el carril tenue debe ser más claro que un límite normal');
+  spec.margenIzquierdo = false;
+  assert.throws(() => validarSpec(spec), /entre 0 y 100/);
+  spec.margenIzquierdo = true;
+  spec.paneles[0].elementos[0].x = -11;
+  assert.throws(() => validarSpec(spec), /entre -10 y 100/);
+  spec.paneles[0].elementos[0].x = -8;
+  spec.paneles[0].elementos[1].estilo = 'pase';
+  assert.throws(() => validarSpec(spec), /tenue/);
+});
+
 test('interpreta --out y slugs y rechaza rutas y opciones incorrectas', () => {
   assert.deepEqual(parsearArgumentos(['primero', '--out', 'imagenes', 'segundo']).slugs, ['primero', 'segundo']);
   assert.match(parsearArgumentos(['--out', 'imagenes']).salida, /imagenes$/);

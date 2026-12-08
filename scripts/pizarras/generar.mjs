@@ -34,9 +34,9 @@ function texto(valor, contexto) {
   }
 }
 
-function coordenada(valor, contexto) {
-  if (typeof valor !== 'number' || !Number.isFinite(valor) || valor < 0 || valor > 100) {
-    throw new Error(`${contexto}: debe ser un número entre 0 y 100.`);
+function coordenada(valor, contexto, minimo = 0) {
+  if (typeof valor !== 'number' || !Number.isFinite(valor) || valor < minimo || valor > 100) {
+    throw new Error(`${contexto}: debe ser un número entre ${minimo} y 100.`);
   }
 }
 
@@ -46,6 +46,7 @@ export function validarSpec(spec, nombreArchivo) {
   if (nombreArchivo && spec.slug !== nombreArchivo) throw new Error(`slug: ${spec.slug} no coincide con el nombre del archivo ${nombreArchivo}.json.`);
   texto(spec.titulo, 'titulo');
   if (!['media', 'completa', 'completa-horizontal', 'sin-canasta'].includes(spec.pista)) throw new Error('pista: debe ser media, completa, completa-horizontal o sin-canasta.');
+  if (spec.margenIzquierdo !== undefined && (typeof spec.margenIzquierdo !== 'boolean' || (spec.margenIzquierdo && spec.pista !== 'completa-horizontal'))) throw new Error('margenIzquierdo: solo se admite como booleano en pista completa horizontal.');
   if (!Array.isArray(spec.paneles) || spec.paneles.length < 1 || spec.paneles.length > 3) throw new Error('paneles: se requieren de uno a tres paneles.');
   spec.paneles.forEach((panel, i) => {
     const contexto = `paneles[${i}]`;
@@ -64,6 +65,7 @@ export function validarSpec(spec, nombreArchivo) {
         if (elemento.trazo !== undefined && !['continuo', 'discontinuo'].includes(elemento.trazo)) throw new Error(`${lugar}.trazo: debe ser continuo o discontinuo.`);
         if (elemento.color !== undefined && !['principal', 'secundario'].includes(elemento.color)) throw new Error(`${lugar}.color: debe ser principal o secundario.`);
         if (elemento.fino !== undefined && typeof elemento.fino !== 'boolean') throw new Error(`${lugar}.fino: debe ser booleano.`);
+        if (elemento.tenue !== undefined && (elemento.estilo !== 'limite' || typeof elemento.tenue !== 'boolean')) throw new Error(`${lugar}.tenue: debe ser booleano y solo se admite en límite.`);
         if (elemento.zigzag !== undefined && (elemento.estilo !== 'bote' || typeof elemento.zigzag !== 'boolean')) throw new Error(`${lugar}.zigzag: debe ser booleano y solo se admite en bote.`);
         if (!Array.isArray(elemento.puntos) || elemento.puntos.length < 2) throw new Error(`${lugar}.puntos: se necesitan al menos dos puntos.`);
         elemento.puntos.forEach((punto, k) => {
@@ -76,7 +78,7 @@ export function validarSpec(spec, nombreArchivo) {
         }
       } else {
         if (!['ataque', 'defensa', 'entrenador', 'cono', 'balon', 'texto', 'bocadillo'].includes(elemento.tipo)) throw new Error(`${lugar}.tipo: elemento desconocido.`);
-        coordenada(elemento.x, `${lugar}.x`);
+        coordenada(elemento.x, `${lugar}.x`, spec.margenIzquierdo ? -10 : 0);
         coordenada(elemento.y, `${lugar}.y`);
         if (elemento.tipo === 'ataque') texto(elemento.numero, `${lugar}.numero`);
         if (elemento.tipo === 'ataque' && elemento.color !== undefined && !['principal', 'secundario'].includes(elemento.color)) throw new Error(`${lugar}.color: debe ser principal o secundario.`);
@@ -187,7 +189,7 @@ function linea(elemento, anchoPista, altoPista) {
     : `<polyline points="${puntos.map(p => p.join(',')).join(' ')}"`;
   const dash = elemento.trazo === 'continuo' ? '' : elemento.trazo === 'discontinuo' ? '8 12' : estilo.dash;
   const color = elemento.color === 'secundario' ? COLOR_SECUNDARIO : elemento.color === 'principal' ? ESTILOS.movimiento.color : estilo.color;
-  return `${figura} fill="none" stroke="${color}" stroke-width="${elemento.fino ? 5 : 9}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}${flecha}/>`;
+  return `${figura} fill="none" stroke="${color}" stroke-width="${elemento.fino ? 5 : 9}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}${elemento.tenue ? ' opacity="0.3"' : ''}${flecha}/>`;
 }
 
 function elementoSvg(elemento, anchoPista, altoPista) {
@@ -241,12 +243,13 @@ export function renderizarSvg(spec) {
   const completa = spec.pista === 'completa' || horizontal;
   const anchoCoordenadas = horizontal ? 2800 : 1500;
   const altoPista = horizontal ? 1500 : completa ? 2800 : 1400;
+  const margenIzquierdo = spec.margenIzquierdo ? 280 : 0;
   const columnas = spec.paneles.length === 1 ? 1 : 2;
   const margen = 52;
   const separacion = 20;
   const anchoPanel = (ANCHO - margen * 2 - separacion * (columnas - 1)) / columnas;
   const anchoPista = anchoPanel - 48;
-  const altoPistaPx = anchoPista * altoPista / anchoCoordenadas;
+  const altoPistaPx = anchoPista * altoPista / (anchoCoordenadas + margenIzquierdo);
   const titulo = partir(spec.titulo, 54);
   const titulosPanel = spec.paneles.map(panel => partir(panel.titulo, Math.floor((anchoPanel - 48) / 15)));
   const altoTituloPanel = Math.max(...titulosPanel.map(lineas => lineas.length)) * 30;
@@ -257,7 +260,7 @@ export function renderizarSvg(spec) {
   const filas = Math.ceil(spec.paneles.length / columnas);
   const inicioLeyenda = inicioPaneles + filas * altoPanel + (filas - 1) * separacion + 60;
   const alto = Math.ceil(inicioLeyenda + 133);
-  const descripcion = `Pizarra de ${spec.pista === 'sin-canasta' ? 'pista sin canasta' : spec.pista === 'media' ? 'media pista' : horizontal ? 'pista completa horizontal' : 'pista completa'}. Coordenadas de 0 a 100 desde la esquina superior izquierda de cada pista. ${spec.paneles.map(p => `${p.titulo}: ${p.elementos.map(describirElemento).join('; ')}. ${(p.reglas || []).join(' ')}`).join(' ')}`;
+  const descripcion = `Pizarra de ${spec.pista === 'sin-canasta' ? 'pista sin canasta' : spec.pista === 'media' ? 'media pista' : horizontal ? 'pista completa horizontal' : 'pista completa'}. Coordenadas de 0 a 100 desde la esquina superior izquierda de cada pista${margenIzquierdo ? ', con margen izquierdo hasta -10' : ''}. ${spec.paneles.map(p => `${p.titulo}: ${p.elementos.map(describirElemento).join('; ')}. ${(p.reglas || []).join(' ')}`).join(' ')}`;
   const paneles = spec.paneles.map((panel, i) => {
     const fila = Math.floor(i / columnas);
     // Si sobra un único panel en la última fila, se centra.
@@ -267,7 +270,7 @@ export function renderizarSvg(spec) {
     return `<g>
       <rect x="${x}" y="${y}" width="${anchoPanel}" height="${altoPanel}" rx="12" fill="#fff" stroke="#d8d1c6" stroke-width="2"/>
       ${textoLineas(titulosPanel[i], x + 24, y + 46, 'panel-titulo', 30)}
-      <svg x="${x + 24}" y="${yPista}" width="${anchoPista}" height="${altoPistaPx}" viewBox="0 0 ${anchoCoordenadas} ${altoPista}" overflow="visible">
+      <svg x="${x + 24}" y="${yPista}" width="${anchoPista}" height="${altoPistaPx}" viewBox="${-margenIzquierdo} 0 ${anchoCoordenadas + margenIzquierdo} ${altoPista}" overflow="visible">
         ${pista(completa, spec.pista === 'sin-canasta', horizontal)}
         ${panel.elementos.map(e => elementoSvg(e, anchoCoordenadas, altoPista)).join('\n')}
       </svg>

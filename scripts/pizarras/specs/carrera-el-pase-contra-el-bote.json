@@ -1,0 +1,57 @@
+{
+  "slug": "carrera-el-pase-contra-el-bote",
+  "titulo": "Carrera: el pase contra el bote",
+  "pista": "completa-horizontal",
+  "margenIzquierdo": true,
+  "paneles": [
+    {
+      "titulo": "1–6. Salida simultánea: A bota · B pasa",
+      "elementos": [
+        {"tipo":"linea","estilo":"limite","tenue":true,"puntos":[[2,8],[96,8]]},
+        {"tipo":"linea","estilo":"limite","tenue":true,"puntos":[[2,50],[96,50]]},
+        {"tipo":"linea","estilo":"limite","tenue":true,"puntos":[[2,92],[96,92]]},
+        {"tipo":"linea","estilo":"movimiento","color":"secundario","puntos":[[2,8],[24,8],[79,8],[89,34]]},
+        {"tipo":"linea","estilo":"movimiento","color":"secundario","puntos":[[2,58],[27,58],[77,58],[82,50]]},
+        {"tipo":"linea","estilo":"movimiento","color":"secundario","puntos":[[2,92],[60,92],[82,92],[89,67]]},
+        {"tipo":"linea","estilo":"bote","color":"principal","zigzag":true,"puntos":[[2,43],[4,41],[6,45],[8,41],[10,45],[12,41],[14,45],[16,41],[18,45],[20,41],[22,45],[24,41],[26,45],[28,41],[30,45],[32,41],[34,45],[36,41],[38,45],[40,41],[42,45],[44,41],[46,45],[48,41],[50,45],[52,41],[54,45],[56,41],[58,45],[60,41],[62,45],[64,41],[66,45],[68,41],[70,45],[72,41],[74,45],[76,41],[78,45],[80,41],[82,45],[84,41],[86,45],[89,43]]},
+        {"tipo":"linea","estilo":"tiro","color":"principal","puntos":[[90,43],[94.4,49]]},
+        {"tipo":"linea","estilo":"pase","color":"secundario","puntos":[[2,55],[24,8]]},
+        {"tipo":"linea","estilo":"pase","color":"secundario","puntos":[[24,8],[60,92]]},
+        {"tipo":"linea","estilo":"pase","color":"secundario","puntos":[[60,92],[82,50]]},
+        {"tipo":"linea","estilo":"tiro","color":"secundario","puntos":[[83,50],[94.4,51]]},
+        {"tipo":"ataque","x":0,"y":0,"numero":"B2","color":"secundario"},
+        {"tipo":"ataque","x":-4,"y":0,"numero":"B","color":"secundario"},
+        {"tipo":"ataque","x":-8,"y":0,"numero":"B","color":"secundario"},
+        {"tipo":"ataque","x":0,"y":44,"numero":"D"},
+        {"tipo":"ataque","x":-4,"y":44,"numero":"A"},
+        {"tipo":"ataque","x":-8,"y":44,"numero":"A"},
+        {"tipo":"ataque","x":0,"y":56,"numero":"B1","color":"secundario"},
+        {"tipo":"ataque","x":-4,"y":56,"numero":"B","color":"secundario"},
+        {"tipo":"ataque","x":-8,"y":56,"numero":"B","color":"secundario"},
+        {"tipo":"ataque","x":0,"y":100,"numero":"B3","color":"secundario"},
+        {"tipo":"ataque","x":-4,"y":100,"numero":"B","color":"secundario"},
+        {"tipo":"ataque","x":-8,"y":100,"numero":"B","color":"secundario"},
+        {"tipo":"balon","x":2.5,"y":43},
+        {"tipo":"balon","x":2.5,"y":56},
+        {"tipo":"texto","x":3,"y":18,"texto":"Canasta A"},
+        {"tipo":"texto","x":98,"y":18,"texto":"Canasta B"},
+        {"tipo":"texto","x":11,"y":34,"texto":"3"},
+        {"tipo":"texto","x":50,"y":73,"texto":"4"},
+        {"tipo":"texto","x":71,"y":71,"texto":"5"},
+        {"tipo":"texto","x":48,"y":35,"texto":"2 · D bota"},
+        {"tipo":"texto","x":86,"y":27,"texto":"Rebote"},
+        {"tipo":"texto","x":86,"y":80,"texto":"Rebote"}
+      ],
+      "reglas": [
+        "1 Silbato: salen todos a la vez. A (azul): D bota; B (morado): corre y pasa.",
+        "2 D cruza por el centro y entra en B. 3 B1 pasa de pecho adelantado a B2.",
+        "4 B2 pasa largo y adelantado a B3. 5 Último pase al primero que llega a la zona: entrada; los otros dos, rebote.",
+        "6 Punto al primero que anota. Siguiente ronda: de B a A con los siguientes de cada fila.",
+        "El trío no bota: solo pases.",
+        "El botador no pasa.",
+        "Gana el punto quien anota primero.",
+        "Pase adelante, tenso y al pecho del que corre."
+      ]
+    }
+  ]
+}
