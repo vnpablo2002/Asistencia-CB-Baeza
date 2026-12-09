@@ -130,6 +130,22 @@ test('margen exterior y carril tenue se representan sin invadir la pista', () =>
   assert.throws(() => validarSpec(spec), /tenue/);
 });
 
+test('una flecha de movimiento tenue aclara también la punta', () => {
+  const spec = ficha();
+  spec.pista = 'sin-canasta';
+  spec.paneles[0].elementos = [
+    { tipo: 'linea', estilo: 'movimiento', tenue: true, puntos: [[20, 50], [80, 50]] }
+  ];
+  const suave = new Resvg(renderizarSvg(spec).svg).render();
+  spec.paneles[0].elementos[0].tenue = false;
+  const normal = new Resvg(renderizarSvg(spec).svg).render();
+  const rojo = (imagen, x, y) => imagen.pixels[(y * imagen.width + x) * 4];
+  assert.ok(rojo(suave, 600, 665) > rojo(normal, 600, 665) + 30);
+  assert.ok(rojo(suave, 899, 660) > rojo(normal, 899, 660) + 30);
+  spec.paneles[0].elementos[0].tenue = 'sí';
+  assert.throws(() => validarSpec(spec), /tenue/);
+});
+
 test('interpreta --out y slugs y rechaza rutas y opciones incorrectas', () => {
   assert.deepEqual(parsearArgumentos(['primero', '--out', 'imagenes', 'segundo']).slugs, ['primero', 'segundo']);
   assert.match(parsearArgumentos(['--out', 'imagenes']).salida, /imagenes$/);

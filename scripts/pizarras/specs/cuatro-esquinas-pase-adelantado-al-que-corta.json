@@ -1,0 +1,101 @@
+{
+  "slug": "cuatro-esquinas-pase-adelantado-al-que-corta",
+  "titulo": "Cuatro esquinas: pase de pecho y pase adelantado al que corta",
+  "pista": "sin-canasta",
+  "paneles": [
+    {
+      "titulo": "1. Salida y pases simultáneos",
+      "elementos": [
+        {"tipo":"linea","estilo":"pase","color":"principal","puntos":[[25,25],[74,75]]},
+        {"tipo":"linea","estilo":"pase","color":"secundario","puntos":[[25,75],[74,25]]},
+        {"tipo":"ataque","x":24,"y":24,"numero":"1"},
+        {"tipo":"ataque","x":17,"y":17,"numero":"A"},
+        {"tipo":"ataque","x":76,"y":24,"numero":"B"},
+        {"tipo":"ataque","x":83,"y":17,"numero":"B"},
+        {"tipo":"ataque","x":76,"y":76,"numero":"C"},
+        {"tipo":"ataque","x":83,"y":83,"numero":"C"},
+        {"tipo":"ataque","x":24,"y":76,"numero":"2","color":"secundario"},
+        {"tipo":"ataque","x":17,"y":83,"numero":"D"},
+        {"tipo":"balon","x":28,"y":24},
+        {"tipo":"balon","x":28,"y":76},
+        {"tipo":"texto","x":15,"y":10,"texto":"A"},
+        {"tipo":"texto","x":85,"y":10,"texto":"B"},
+        {"tipo":"texto","x":85,"y":93,"texto":"C"},
+        {"tipo":"texto","x":15,"y":93,"texto":"D"},
+        {"tipo":"texto","x":45,"y":34,"texto":"1"},
+        {"tipo":"texto","x":45,"y":69,"texto":"1"}
+      ],
+      "reglas": [
+        "1 A la vez: 1 → C y 2 → B, pase de pecho fuerte.",
+        "Salen a la vez A y D.",
+        "Azul: 1; morado: 2. Pases discontinuos; carreras continuas."
+      ]
+    },
+    {
+      "titulo": "2–3. Corta y recibe por delante",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","color":"principal","puntos":[[25,25],[44,34],[51,50],[34,65],[29,72]]},
+        {"tipo":"linea","estilo":"movimiento","color":"secundario","puntos":[[25,75],[44,66],[49,50],[34,35],[29,28]]},
+        {"tipo":"linea","estilo":"pase","color":"principal","puntos":[[73,76],[34,76]]},
+        {"tipo":"linea","estilo":"pase","color":"secundario","puntos":[[73,24],[34,24]]},
+        {"tipo":"ataque","x":24,"y":24,"numero":"1"},
+        {"tipo":"ataque","x":17,"y":17,"numero":"A"},
+        {"tipo":"ataque","x":76,"y":24,"numero":"B"},
+        {"tipo":"ataque","x":83,"y":17,"numero":"B"},
+        {"tipo":"ataque","x":76,"y":76,"numero":"C"},
+        {"tipo":"ataque","x":83,"y":83,"numero":"C"},
+        {"tipo":"ataque","x":24,"y":76,"numero":"2","color":"secundario"},
+        {"tipo":"ataque","x":17,"y":83,"numero":"D"},
+        {"tipo":"balon","x":72,"y":24},
+        {"tipo":"balon","x":72,"y":76},
+        {"tipo":"texto","x":15,"y":10,"texto":"A"},
+        {"tipo":"texto","x":85,"y":10,"texto":"B"},
+        {"tipo":"texto","x":85,"y":93,"texto":"C"},
+        {"tipo":"texto","x":15,"y":93,"texto":"D"},
+        {"tipo":"texto","x":36,"y":48,"texto":"2"},
+        {"tipo":"texto","x":54,"y":20,"texto":"3 → 2"},
+        {"tipo":"texto","x":54,"y":72,"texto":"3 → 1"}
+      ],
+      "reglas": [
+        "2 1 corta de A a D; 2, de D a A. Las carreras se cruzan.",
+        "3 C adelanta a 1 y B a 2: recepción sobre el hombro derecho.",
+        "Pasa y corta en diagonal enseguida.",
+        "Pase de vuelta por delante del que corre, a la altura del pecho."
+      ]
+    },
+    {
+      "titulo": "4–5. Entrega, rota y repite",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","tenue":true,"fino":true,"puntos":[[31,9],[20,10],[11,16],[7,27],[6,42],[6,58],[7,73],[11,84],[20,90],[32,92],[50,93],[68,92],[80,90],[89,84],[93,73],[94,58],[94,42],[93,27],[89,16],[80,10],[69,9]]},
+        {"tipo":"linea","estilo":"movimiento","color":"principal","trazo":"discontinuo","puntos":[[33,73],[65,35],[82,17]]},
+        {"tipo":"linea","estilo":"movimiento","color":"secundario","trazo":"discontinuo","puntos":[[33,27],[38,43],[38,57],[29,82]]},
+        {"tipo":"linea","estilo":"pase","color":"principal","fino":true,"puntos":[[31,71],[25,76]]},
+        {"tipo":"linea","estilo":"pase","color":"secundario","fino":true,"puntos":[[31,29],[25,24]]},
+        {"tipo":"ataque","x":24,"y":24,"numero":"A"},
+        {"tipo":"ataque","x":17,"y":17,"numero":"A"},
+        {"tipo":"ataque","x":76,"y":24,"numero":"B"},
+        {"tipo":"ataque","x":83,"y":17,"numero":"B"},
+        {"tipo":"ataque","x":76,"y":76,"numero":"C"},
+        {"tipo":"ataque","x":83,"y":83,"numero":"C"},
+        {"tipo":"ataque","x":24,"y":76,"numero":"D"},
+        {"tipo":"ataque","x":17,"y":83,"numero":"D"},
+        {"tipo":"ataque","x":32,"y":69,"numero":"1"},
+        {"tipo":"ataque","x":32,"y":31,"numero":"2","color":"secundario"},
+        {"tipo":"balon","x":28,"y":70},
+        {"tipo":"balon","x":28,"y":30},
+        {"tipo":"texto","x":15,"y":10,"texto":"A"},
+        {"tipo":"texto","x":85,"y":10,"texto":"B"},
+        {"tipo":"texto","x":85,"y":93,"texto":"C"},
+        {"tipo":"texto","x":15,"y":93,"texto":"D"},
+        {"tipo":"texto","x":50,"y":37,"texto":"4 · 1 a cola B"},
+        {"tipo":"texto","x":68,"y":64,"texto":"4 · 2 a cola D"}
+      ],
+      "reglas": [
+        "4 1 entrega en D y va a la cola de B; 2 entrega en A y va a la cola de D.",
+        "Flecha tenue: sentido antihorario A → D → C → B → A.",
+        "5 Repiten los nuevos primeros de A y D.",
+        "Tras recibir: entrega el balón y rota (sentido antihorario)."
+      ]
+    }
+  ]
+}

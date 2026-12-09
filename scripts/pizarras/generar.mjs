@@ -65,7 +65,7 @@ export function validarSpec(spec, nombreArchivo) {
         if (elemento.trazo !== undefined && !['continuo', 'discontinuo'].includes(elemento.trazo)) throw new Error(`${lugar}.trazo: debe ser continuo o discontinuo.`);
         if (elemento.color !== undefined && !['principal', 'secundario'].includes(elemento.color)) throw new Error(`${lugar}.color: debe ser principal o secundario.`);
         if (elemento.fino !== undefined && typeof elemento.fino !== 'boolean') throw new Error(`${lugar}.fino: debe ser booleano.`);
-        if (elemento.tenue !== undefined && (elemento.estilo !== 'limite' || typeof elemento.tenue !== 'boolean')) throw new Error(`${lugar}.tenue: debe ser booleano y solo se admite en límite.`);
+        if (elemento.tenue !== undefined && (!['limite', 'movimiento'].includes(elemento.estilo) || typeof elemento.tenue !== 'boolean')) throw new Error(`${lugar}.tenue: debe ser booleano y solo se admite en límite o movimiento.`);
         if (elemento.zigzag !== undefined && (elemento.estilo !== 'bote' || typeof elemento.zigzag !== 'boolean')) throw new Error(`${lugar}.zigzag: debe ser booleano y solo se admite en bote.`);
         if (!Array.isArray(elemento.puntos) || elemento.puntos.length < 2) throw new Error(`${lugar}.puntos: se necesitan al menos dos puntos.`);
         elemento.puntos.forEach((punto, k) => {
