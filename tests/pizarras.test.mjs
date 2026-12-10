@@ -88,6 +88,30 @@ test('pista horizontal sitúa canastas y jugadores a ambos extremos y reserva es
   assert.throws(() => validarSpec(spec), /color/);
 });
 
+test('paneles verticales dibujan chinos de dos metros y jugadores rojos sin reducir la pista', () => {
+  const spec = ficha();
+  spec.pista = 'completa-horizontal';
+  spec.panelesVerticales = true;
+  spec.paneles = [
+    { titulo: '1. Ejemplo', elementos: [
+      { tipo: 'circulo-chinos', x: 50, y: 50 },
+      { tipo: 'ataque', x: 30, y: 30, numero: 'A', color: 'rojo' }
+    ] },
+    { titulo: '2. Ejemplo', elementos: [] }
+  ];
+  const dibujo = renderizarSvg(spec);
+  const { pixels, width, height } = new Resvg(dibujo.svg).render();
+  const pixel = (x, y) => [...pixels.subarray((y * width + x) * 4, (y * width + x) * 4 + 3)];
+  assert.ok(height > 1500, 'las pistas deben ocupar filas separadas a ancho completo');
+  assert.deepEqual(pixel(397, 344), [165, 32, 50]);
+  // Un metro equivale a 1048 / 28 píxeles, en ambos ejes.
+  assert.deepEqual(pixel(637, 457), [220, 105, 22]);
+  assert.deepEqual(pixel(600, 419), [220, 105, 22]);
+  assert.match(dibujo.svg, /Círculo de chinos de 2 m/);
+  spec.panelesVerticales = 'sí';
+  assert.throws(() => validarSpec(spec), /panelesVerticales/);
+});
+
 test('bote en zigzag admite vértices explícitos y no cambia otros estilos', () => {
   const spec = ficha();
   spec.paneles[0].elementos = [{ tipo: 'linea', estilo: 'bote', zigzag: true, fino: true, puntos: [[10, 20], [20, 30], [30, 20]] }];

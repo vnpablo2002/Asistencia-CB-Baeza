@@ -47,6 +47,7 @@ export function validarSpec(spec, nombreArchivo) {
   texto(spec.titulo, 'titulo');
   if (!['media', 'completa', 'completa-horizontal', 'sin-canasta'].includes(spec.pista)) throw new Error('pista: debe ser media, completa, completa-horizontal o sin-canasta.');
   if (spec.margenIzquierdo !== undefined && (typeof spec.margenIzquierdo !== 'boolean' || (spec.margenIzquierdo && spec.pista !== 'completa-horizontal'))) throw new Error('margenIzquierdo: solo se admite como booleano en pista completa horizontal.');
+  if (spec.panelesVerticales !== undefined && typeof spec.panelesVerticales !== 'boolean') throw new Error('panelesVerticales: debe ser booleano.');
   if (!Array.isArray(spec.paneles) || spec.paneles.length < 1 || spec.paneles.length > 3) throw new Error('paneles: se requieren de uno a tres paneles.');
   spec.paneles.forEach((panel, i) => {
     const contexto = `paneles[${i}]`;
@@ -77,11 +78,11 @@ export function validarSpec(spec, nombreArchivo) {
           throw new Error(`${lugar}.puntos: la línea necesita al menos dos posiciones distintas.`);
         }
       } else {
-        if (!['ataque', 'defensa', 'entrenador', 'cono', 'balon', 'texto', 'bocadillo'].includes(elemento.tipo)) throw new Error(`${lugar}.tipo: elemento desconocido.`);
+        if (!['ataque', 'defensa', 'entrenador', 'cono', 'circulo-chinos', 'balon', 'texto', 'bocadillo'].includes(elemento.tipo)) throw new Error(`${lugar}.tipo: elemento desconocido.`);
         coordenada(elemento.x, `${lugar}.x`, spec.margenIzquierdo ? -10 : 0);
         coordenada(elemento.y, `${lugar}.y`);
         if (elemento.tipo === 'ataque') texto(elemento.numero, `${lugar}.numero`);
-        if (elemento.tipo === 'ataque' && elemento.color !== undefined && !['principal', 'secundario'].includes(elemento.color)) throw new Error(`${lugar}.color: debe ser principal o secundario.`);
+        if (elemento.tipo === 'ataque' && elemento.color !== undefined && !['principal', 'secundario', 'rojo'].includes(elemento.color)) throw new Error(`${lugar}.color: debe ser principal, secundario o rojo.`);
         if (elemento.tipo === 'texto' || elemento.tipo === 'bocadillo') texto(elemento.texto, `${lugar}.texto`);
       }
     });
@@ -148,13 +149,18 @@ function simbolo(tipo, x, y, numero = '', color) {
   let figura;
   if (tipo === 'ataque') {
     const tamano = Math.max(12, Math.min(42, 63 / Array.from(numero).length));
-    figura = `<circle r="37" fill="${color === 'secundario' ? COLOR_SECUNDARIO : '#174e8c'}" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="${tamano}" font-weight="700">${escapar(numero)}</text>`;
+    figura = `<circle r="37" fill="${color === 'rojo' ? '#a52032' : color === 'secundario' ? COLOR_SECUNDARIO : '#174e8c'}" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="${tamano}" font-weight="700">${escapar(numero)}</text>`;
   } else if (tipo === 'defensa') {
     figura = '<path d="M0 -43L43 0 0 43 -43 0Z" fill="#a52032" stroke="#fff" stroke-width="5"/><path d="M-16 -16L16 16M16 -16L-16 16" stroke="#fff" stroke-width="7" stroke-linecap="round"/>';
   } else if (tipo === 'entrenador') {
     figura = '<rect x="-38" y="-38" width="76" height="76" rx="13" fill="#176553" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="44" font-weight="700">E</text>';
   } else if (tipo === 'cono') {
     figura = '<path d="M0 -42L36 31H-36Z" fill="#dc6916" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M-25 34H25" stroke="#8c3d06" stroke-width="7" stroke-linecap="round"/>';
+  } else if (tipo === 'circulo-chinos') {
+    figura = Array.from({ length: 12 }, (_, i) => {
+      const angulo = i * Math.PI / 6;
+      return `<circle cx="${(100 * Math.cos(angulo)).toFixed(2)}" cy="${(100 * Math.sin(angulo)).toFixed(2)}" r="13" fill="#dc6916" stroke="#fff" stroke-width="4"/>`;
+    }).join('');
   } else {
     figura = '<circle r="27" fill="#ef9a3b" stroke="#64300d" stroke-width="5"/><path d="M-27 0H27M0 -27V27M-19 -19C3 -10 10 -3 19 19M19 -19C-3 -10 -10 -3 -19 19" fill="none" stroke="#64300d" stroke-width="3"/>';
   }
@@ -232,7 +238,7 @@ function describirElemento(elemento) {
     const puntos = elemento.puntos.map(([x, y]) => `${x}, ${y}`).join(' a ');
     return `${ESTILOS[elemento.estilo].etiqueta} por ${puntos}`;
   }
-  const nombres = { ataque: 'Atacante', defensa: 'Defensor', entrenador: 'Entrenador', cono: 'Cono', balon: 'Balón', texto: 'Texto', bocadillo: 'Bocadillo' };
+  const nombres = { ataque: 'Atacante', defensa: 'Defensor', entrenador: 'Entrenador', cono: 'Cono', 'circulo-chinos': 'Círculo de chinos de 2 m', balon: 'Balón', texto: 'Texto', bocadillo: 'Bocadillo' };
   const contenido = elemento.tipo === 'ataque' ? ` ${elemento.numero}` : (elemento.tipo === 'texto' || elemento.tipo === 'bocadillo') ? ` «${elemento.texto}»` : '';
   return `${nombres[elemento.tipo]}${contenido} en ${elemento.x}, ${elemento.y}`;
 }
@@ -244,13 +250,13 @@ export function renderizarSvg(spec) {
   const anchoCoordenadas = horizontal ? 2800 : 1500;
   const altoPista = horizontal ? 1500 : completa ? 2800 : 1400;
   const margenIzquierdo = spec.margenIzquierdo ? 280 : 0;
-  const columnas = spec.paneles.length === 1 ? 1 : 2;
+  const columnas = spec.paneles.length === 1 || spec.panelesVerticales ? 1 : 2;
   const margen = 52;
   const separacion = 20;
   const anchoPanel = (ANCHO - margen * 2 - separacion * (columnas - 1)) / columnas;
   const anchoPista = anchoPanel - 48;
   const altoPistaPx = anchoPista * altoPista / (anchoCoordenadas + margenIzquierdo);
-  const titulo = partir(spec.titulo, 54);
+  const titulo = partir(spec.titulo, 46);
   const titulosPanel = spec.paneles.map(panel => partir(panel.titulo, Math.floor((anchoPanel - 48) / 15)));
   const altoTituloPanel = Math.max(...titulosPanel.map(lineas => lineas.length)) * 30;
   const reglasPanel = spec.paneles.map(panel => (panel.reglas || []).flatMap(regla => partir('• ' + regla, Math.floor((anchoPanel - 48) / 14))));
@@ -264,7 +270,7 @@ export function renderizarSvg(spec) {
   const paneles = spec.paneles.map((panel, i) => {
     const fila = Math.floor(i / columnas);
     // Si sobra un único panel en la última fila, se centra.
-    const x = spec.paneles.length === 3 && i === 2 ? (ANCHO - anchoPanel) / 2 : margen + (i % columnas) * (anchoPanel + separacion);
+    const x = columnas === 2 && spec.paneles.length === 3 && i === 2 ? (ANCHO - anchoPanel) / 2 : margen + (i % columnas) * (anchoPanel + separacion);
     const y = inicioPaneles + fila * (altoPanel + separacion);
     const yPista = y + 24 + altoTituloPanel + 18;
     return `<g>

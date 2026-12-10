@@ -1,0 +1,71 @@
+{
+  "slug": "2c1-contraataque-pasa-al-que-corta",
+  "titulo": "2c1 en contraataque: ataca el aro y pasa al que corta",
+  "pista": "completa-horizontal",
+  "panelesVerticales": true,
+  "paneles": [
+    {
+      "titulo": "1–2. Dos carriles hacia la canasta derecha",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[52,25],[75,25]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[52,75],[75,75],[91,52]]},
+        {"tipo":"linea","estilo":"bote","puntos":[[75,25],[91,47]]},
+        {"tipo":"ataque","x":7,"y":50,"numero":"A","color":"rojo"},{"tipo":"ataque","x":94,"y":50,"numero":"D_B"},
+        {"tipo":"ataque","x":50,"y":25,"numero":"A1","color":"rojo"},{"tipo":"balon","x":48,"y":30},{"tipo":"ataque","x":50,"y":75,"numero":"A2","color":"rojo"},
+        {"tipo":"ataque","x":18,"y":5,"numero":"A","color":"rojo"},{"tipo":"ataque","x":22,"y":5,"numero":"A","color":"rojo"},{"tipo":"ataque","x":26,"y":5,"numero":"A","color":"rojo"},
+        {"tipo":"ataque","x":18,"y":95,"numero":"B"},{"tipo":"ataque","x":22,"y":95,"numero":"B"},{"tipo":"ataque","x":26,"y":95,"numero":"B"},
+        {"tipo":"texto","x":35,"y":8,"texto":"Fila A · rojos"},{"tipo":"texto","x":35,"y":99,"texto":"Fila B · azules"},
+        {"tipo":"texto","x":65,"y":17,"texto":"1 · A1 bota"},{"tipo":"texto","x":64,"y":94,"texto":"1 · A2 corre"},
+        {"tipo":"texto","x":82,"y":18,"texto":"2 · Ataca"},{"tipo":"texto","x":84,"y":85,"texto":"2 · Corta delante"}
+      ],
+      "reglas": [
+        "1 A1 bota por su carril y A2 corre por el otro.",
+        "2 En la prolongación del tiro libre, A1 ataca el aro botando y A2 corta fuerte un paso por delante.",
+        "Ataca el aro y deja que decida el defensor.",
+        "El que corta va al aro, no a la esquina."
+      ]
+    },
+    {
+      "titulo": "3–4. Dos decisiones del defensor",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[93,48],[83,31]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[79,24],[86,60]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[79,72],[88,57]]},
+        {"tipo":"linea","estilo":"tiro","puntos":[[88,57],[94,51]]},
+        {"tipo":"linea","estilo":"movimiento","color":"secundario","puntos":[[93,52],[87,67]]},
+        {"tipo":"linea","estilo":"bote","color":"secundario","puntos":[[79,24],[90,42]]},
+        {"tipo":"linea","estilo":"tiro","color":"secundario","puntos":[[90,42],[94,49]]},
+        {"tipo":"ataque","x":78,"y":23,"numero":"A1","color":"rojo"},{"tipo":"balon","x":76,"y":28},
+        {"tipo":"ataque","x":78,"y":75,"numero":"A2","color":"rojo"},{"tipo":"ataque","x":94,"y":50,"numero":"D_B"},
+        {"tipo":"texto","x":66,"y":38,"texto":"3 · Pase por delante"},{"tipo":"texto","x":68,"y":73,"texto":"3 · Dos pasos"},
+        {"tipo":"texto","x":97,"y":19,"texto":"4 · A1 entra"},{"tipo":"texto","x":58,"y":49,"texto":"3 azul: D_B sale a A1"},{"tipo":"texto","x":57,"y":60,"texto":"4 morado: D_B sigue a A2"}
+      ],
+      "reglas": [
+        "3 D_B sale a parar a A1: pase de pecho o picado por delante a A2, entrada en dos pasos.",
+        "4 D_B se queda con A2: A1 sigue y hace la entrada.",
+        "Defensor: primero el aro, luego finta."
+      ]
+    },
+    {
+      "titulo": "5. Recuperación y cambio de sentido",
+      "elementos": [
+        {"tipo":"linea","estilo":"bote","puntos":[[88,39],[39,39],[12,47]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[58,79],[37,75],[13,53]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[75,94],[93,56]]},
+        {"tipo":"linea","estilo":"movimiento","color":"secundario","tenue":true,"puntos":[[72,23],[52,8]]},
+        {"tipo":"linea","estilo":"movimiento","color":"secundario","tenue":true,"puntos":[[71,67],[46,8]]},
+        {"tipo":"ataque","x":7,"y":50,"numero":"A","color":"rojo"},{"tipo":"ataque","x":90,"y":39,"numero":"D_B"},{"tipo":"balon","x":88,"y":44},
+        {"tipo":"ataque","x":60,"y":79,"numero":"B1"},{"tipo":"ataque","x":75,"y":94,"numero":"B2"},{"tipo":"ataque","x":79,"y":94,"numero":"B"},
+        {"tipo":"ataque","x":72,"y":23,"numero":"A1","color":"rojo"},{"tipo":"ataque","x":71,"y":67,"numero":"A2","color":"rojo"},
+        {"tipo":"texto","x":40,"y":29,"texto":"5 · B ataca ←"},{"tipo":"texto","x":42,"y":89,"texto":"5 · B1 acompaña"},
+        {"tipo":"texto","x":94,"y":82,"texto":"5 · B2 defiende"},{"tipo":"texto","x":48,"y":16,"texto":"5 · A1 y A2 trotan"}
+      ],
+      "reglas": [
+        "5 Si D_B recupera el balón, él y el primero de B salen 2c1 hacia la canasta izquierda.",
+        "El siguiente de B entra debajo de la canasta derecha a defender; A1 y A2 trotan a su banda.",
+        "Turnos en orden en cada banda.",
+        "A rojo; B azul. Movimiento continuo; pase discontinuo; bote ondulado."
+      ]
+    }
+  ]
+}

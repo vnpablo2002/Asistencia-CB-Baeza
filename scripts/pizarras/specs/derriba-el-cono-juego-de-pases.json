@@ -1,0 +1,61 @@
+{
+  "slug": "derriba-el-cono-juego-de-pases",
+  "titulo": "Derriba el cono: juego de pases sin bote",
+  "pista": "completa-horizontal",
+  "panelesVerticales": true,
+  "paneles": [
+    {
+      "titulo": "1–2. Saque, desmarque y pivote",
+      "elementos": [
+        {"tipo":"circulo-chinos","x":10,"y":22},{"tipo":"circulo-chinos","x":10,"y":78},{"tipo":"circulo-chinos","x":90,"y":22},{"tipo":"circulo-chinos","x":90,"y":78},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[27,35],[35,20]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[5,47],[35,20]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[53,60],[59,77]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[35,20],[59,77]]},
+        {"tipo":"cono","x":10,"y":22},{"tipo":"cono","x":10,"y":78},{"tipo":"cono","x":90,"y":22},{"tipo":"cono","x":90,"y":78},
+        {"tipo":"ataque","x":3,"y":48,"numero":"A1","color":"rojo"},{"tipo":"balon","x":5,"y":52},
+        {"tipo":"ataque","x":27,"y":35,"numero":"A2","color":"rojo"},{"tipo":"ataque","x":53,"y":60,"numero":"A3","color":"rojo"},{"tipo":"ataque","x":77,"y":51,"numero":"A4","color":"rojo"},
+        {"tipo":"ataque","x":9,"y":51,"numero":"B1"},{"tipo":"ataque","x":30,"y":43,"numero":"B2"},{"tipo":"ataque","x":51,"y":49,"numero":"B3"},{"tipo":"ataque","x":76,"y":62,"numero":"B4"},
+        {"tipo":"texto","x":19,"y":25,"texto":"1 · Pase"},{"tipo":"texto","x":33,"y":11,"texto":"1 · Desmarque"},
+        {"tipo":"texto","x":45,"y":38,"texto":"2 · Pivota y pasa"},{"tipo":"texto","x":58,"y":89,"texto":"2 · Se abre"},
+        {"tipo":"texto","x":50,"y":6,"texto":"A rojo →    B azul ←"}
+      ],
+      "reglas": [
+        "A1 saca desde su fondo. Cada B marca a su A: B1–A1, B2–A2, B3–A3 y B4–A4.",
+        "Sin bote y sin andar con el balón; solo pivotar.",
+        "Nadie entra en el círculo de chinos."
+      ]
+    },
+    {
+      "titulo": "3–4. Finta, pase y punto",
+      "elementos": [
+        {"tipo":"circulo-chinos","x":10,"y":22},{"tipo":"circulo-chinos","x":10,"y":78},{"tipo":"circulo-chinos","x":90,"y":22},{"tipo":"circulo-chinos","x":90,"y":78},
+        {"tipo":"linea","estilo":"pase","puntos":[[59,77],[76,54]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[78,51],[89,24]]},
+        {"tipo":"cono","x":10,"y":22},{"tipo":"cono","x":10,"y":78},{"tipo":"cono","x":90,"y":22},{"tipo":"cono","x":90,"y":78},
+        {"tipo":"ataque","x":59,"y":77,"numero":"A3","color":"rojo"},{"tipo":"balon","x":61,"y":80},{"tipo":"ataque","x":77,"y":51,"numero":"A4","color":"rojo"},
+        {"tipo":"ataque","x":54,"y":69,"numero":"B3"},{"tipo":"ataque","x":72,"y":58,"numero":"B4"},
+        {"tipo":"texto","x":54,"y":95,"texto":"3 · Finta el pase"},{"tipo":"texto","x":67,"y":66,"texto":"3 · Pase a A4"},
+        {"tipo":"texto","x":82,"y":34,"texto":"4 · Pase tenso"},{"tipo":"texto","x":92,"y":10,"texto":"Cono derribado = punto"}
+      ],
+      "reglas": [
+        "4 A4 pasa de pecho, recto y desde fuera del círculo de chinos.",
+        "Defensa: solo intercepta o desvía pases, nunca quita el balón de las manos.",
+        "Tras punto, saca el otro equipo desde su fondo. Partidos de 4' o a 5 conos."
+      ]
+    },
+    {
+      "titulo": "5. Intercepción: cambio inmediato de ataque",
+      "elementos": [
+        {"tipo":"circulo-chinos","x":10,"y":22},{"tipo":"circulo-chinos","x":10,"y":78},{"tipo":"circulo-chinos","x":90,"y":22},{"tipo":"circulo-chinos","x":90,"y":78},
+        {"tipo":"linea","estilo":"pase","puntos":[[61,67],[50,50]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[48,50],[28,50]]},
+        {"tipo":"cono","x":10,"y":22},{"tipo":"cono","x":10,"y":78},{"tipo":"cono","x":90,"y":22},{"tipo":"cono","x":90,"y":78},
+        {"tipo":"ataque","x":62,"y":69,"numero":"A3","color":"rojo"},{"tipo":"ataque","x":35,"y":33,"numero":"A2","color":"rojo"},
+        {"tipo":"ataque","x":49,"y":50,"numero":"B2"},{"tipo":"balon","x":46,"y":55},
+        {"tipo":"texto","x":58,"y":58,"texto":"5 · Intercepta"},{"tipo":"texto","x":29,"y":40,"texto":"B ataca ←"}
+      ],
+      "reglas": ["5 B intercepta un pase y ataca inmediatamente hacia el fondo izquierdo.","Equipo A: rojo; equipo B: azul. Pase discontinuo; carrera continua."]
+    }
+  ]
+}
