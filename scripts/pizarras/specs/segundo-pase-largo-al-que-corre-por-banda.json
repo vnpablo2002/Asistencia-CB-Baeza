@@ -1,0 +1,44 @@
+{
+  "slug": "segundo-pase-largo-al-que-corre-por-banda",
+  "titulo": "Segundo pase de contraataque: pase largo al que corre por banda",
+  "pista": "completa-horizontal",
+  "soloCanastaAtaque": true,
+  "carreraDiscontinua": true,
+  "paneles": [
+    {
+      "titulo": "1–5. Pase adelantado y entrada",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[5,94],[59,94]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[23,80],[61,87]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[64,92],[86,79]]},
+        {"tipo":"linea","estilo":"tiro","puntos":[[88,75],[94,52]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[21,78],[30,46],[83,46],[93,50]]},
+        {"tipo":"ataque","x":3,"y":80,"numero":"C"},
+        {"tipo":"ataque","x":3,"y":87,"numero":"C"},
+        {"tipo":"ataque","x":3,"y":94,"numero":"C"},
+        {"tipo":"ataque","x":13,"y":83,"numero":"P"},
+        {"tipo":"ataque","x":17,"y":83,"numero":"P"},
+        {"tipo":"ataque","x":21,"y":83,"numero":"P"},
+        {"tipo":"balon","x":14.3,"y":88},
+        {"tipo":"balon","x":18.3,"y":88},
+        {"tipo":"balon","x":22.3,"y":88},
+        {"tipo":"texto","x":3,"y":68,"texto":"Fila C · sin balón"},
+        {"tipo":"texto","x":34,"y":73,"texto":"Fila P · con balón"},
+        {"tipo":"texto","x":40,"y":90,"texto":"1 · C esprinta"},
+        {"tipo":"texto","x":43,"y":78,"texto":"2 · Pase por delante"},
+        {"tipo":"texto","x":77,"y":75,"texto":"3 · Recibe y entra"},
+        {"tipo":"texto","x":57,"y":42,"texto":"4 · P va al rebote"}
+      ],
+      "reglas": [
+        "1 C esprinta pegado a la banda derecha.",
+        "2 Cuando C rebasa a P, P pasa largo y tenso por delante, a la altura del pecho.",
+        "3 C recibe en carrera sin frenar, sigue hacia la canasta de ataque (bote si lo necesita) y termina en entrada.",
+        "4 P corre tras el pase y coge el rebote; P cambia a la fila de corredores y C a la de pasadores.",
+        "5 Después de varias repeticiones, se cambia al lado izquierdo.",
+        "El corredor no puede pararse a esperar el balón (si frena, se repite).",
+        "El pase se da cuando el corredor ya ha pasado al pasador, nunca hacia atrás.",
+        "Variante difícil: tras el pase, P persigue a C hasta la canasta."
+      ]
+    }
+  ]
+}

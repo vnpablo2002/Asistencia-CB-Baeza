@@ -88,6 +88,38 @@ test('pista horizontal sitúa canastas y jugadores a ambos extremos y reserva es
   assert.throws(() => validarSpec(spec), /color/);
 });
 
+test('una canasta de ataque y trazos invertidos se reflejan en pista y leyenda', () => {
+  const spec = ficha();
+  spec.pista = 'completa-horizontal';
+  spec.paneles[0].elementos = [
+    { tipo: 'linea', estilo: 'movimiento', puntos: [[30, 25], [70, 25]] },
+    { tipo: 'linea', estilo: 'pase', puntos: [[30, 75], [70, 75]] }
+  ];
+  const normal = new Resvg(renderizarSvg(spec).svg).render();
+  spec.soloCanastaAtaque = true;
+  spec.carreraDiscontinua = true;
+  const { svg } = renderizarSvg(spec);
+  const elegido = new Resvg(svg).render();
+  const normalPixels = normal.pixels;
+  const elegidoPixels = elegido.pixels;
+  const diferencias = (cx, cy) => {
+    let n = 0;
+    for (let y = cy - 15; y <= cy + 15; y++) for (let x = cx - 15; x <= cx + 15; x++) {
+      const i = (y * elegido.width + x) * 4;
+      if (normalPixels[i] !== elegidoPixels[i] || normalPixels[i + 1] !== elegidoPixels[i + 1] || normalPixels[i + 2] !== elegidoPixels[i + 2]) n++;
+    }
+    return n;
+  };
+  assert.ok(diferencias(135, 457) > 20, 'desaparece la canasta propia');
+  assert.equal(diferencias(1065, 457), 0, 'se conserva la canasta de ataque');
+  assert.match(svg, /stroke="#1554a5" stroke-width="9"[^>]*stroke-dasharray="8 12"[^>]*flecha-movimiento/);
+  assert.match(svg, /stroke="#a24a00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" marker-end="url\(#flecha-pase\)"/);
+  assert.match(svg, /stroke="#1554a5" stroke-width="3" stroke-dasharray="[^"]+" marker-end="url\(#flecha-movimiento-leyenda\)"/);
+  assert.match(svg, /stroke="#a24a00" stroke-width="3" marker-end="url\(#flecha-pase-leyenda\)"/);
+  assert.throws(() => validarSpec({ ...spec, pista: 'media' }), /soloCanastaAtaque/);
+  assert.throws(() => validarSpec({ ...spec, carreraDiscontinua: 'sí' }), /carreraDiscontinua/);
+});
+
 test('paneles verticales dibujan chinos de dos metros y jugadores rojos sin reducir la pista', () => {
   const spec = ficha();
   spec.pista = 'completa-horizontal';
