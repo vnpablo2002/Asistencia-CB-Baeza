@@ -1,0 +1,75 @@
+{
+  "slug": "corta-sal-y-gira-el-balon-pases-en-1-minuto",
+  "titulo": "Corta, sal y gira el balón: récord de pases en 1 minuto",
+  "pista": "media",
+  "panelesVerticales": true,
+  "paneles": [
+    {
+      "titulo": "1–2. 1 corta, sale y recibe de 5",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[23,41.4],[40,31],[25,20]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[77,40],[29,20]]},
+        {"tipo":"ataque","x":8,"y":41.4,"numero":"4"},{"tipo":"ataque","x":14,"y":41.4,"numero":"3"},{"tipo":"ataque","x":20,"y":41.4,"numero":"1"},
+        {"tipo":"ataque","x":80,"y":41.4,"numero":"5"},{"tipo":"ataque","x":86,"y":41.4,"numero":"2"},{"tipo":"ataque","x":92,"y":41.4,"numero":"6"},
+        {"tipo":"balon","x":77,"y":41.4},
+        {"tipo":"texto","x":30,"y":35,"texto":"1 · Corta"},
+        {"tipo":"texto","x":41,"y":27,"texto":"Apoya"},
+        {"tipo":"texto","x":23,"y":16,"texto":"1 · Sale"},
+        {"tipo":"texto","x":57,"y":25,"texto":"2 · 5 pasa a 1"},
+        {"tipo":"texto","x":50,"y":55,"texto":"Filas en la prolongación"},
+        {"tipo":"texto","x":50,"y":61,"texto":"de la línea de tiros libres"}
+      ],
+      "reglas": [
+        "Tres jugadores por fila, uno a cada lado; 5 tiene el único balón. Sin tiro a canasta.",
+        "1 corta hacia la zona, apoya el pie y sale abierto a su ala; 5 le pasa de pecho al salir.",
+        "Al dominarlo: 60 s; todo el equipo cuenta en voz alta los pases recibidos y repite para batir el récord."
+      ]
+    },
+    {
+      "titulo": "3. 1 gira a 2 y va a la fila de enfrente",
+      "elementos": [
+        {"tipo":"linea","estilo":"pase","puntos":[[28,20],[76,40]]},
+        {"tipo":"linea","estilo":"movimiento","color":"secundario","puntos":[[23,17],[23,8],[91,8],[91,37]]},
+        {"tipo":"ataque","x":23,"y":20,"numero":"1"},
+        {"tipo":"ataque","x":14,"y":41.4,"numero":"4"},{"tipo":"ataque","x":20,"y":41.4,"numero":"3"},
+        {"tipo":"ataque","x":70,"y":41.4,"numero":"5"},
+        {"tipo":"ataque","x":80,"y":41.4,"numero":"2"},{"tipo":"ataque","x":86,"y":41.4,"numero":"6"},
+        {"tipo":"balon","x":26,"y":20},
+        {"tipo":"texto","x":49,"y":23,"texto":"3 · 1 gira a 2"},
+        {"tipo":"texto","x":50,"y":6,"texto":"4 · 1 a la cola de 2"},
+        {"tipo":"texto","x":70,"y":51,"texto":"5 empieza su corte"},
+        {"tipo":"texto","x":28,"y":52,"texto":"La fila avanza"}
+      ],
+      "reglas": [
+        "Tras recibir de 5, 1 gira enseguida el balón con un pase de pecho a 2, sin botar ni parar.",
+        "1 va al final de la fila a la que ha pasado; los demás avanzan un puesto. 5 corta nada más pasar.",
+        "Orden de filas tras pasar: confirmado solo por la narración del vídeo; ajusta si tu equipo lo hace distinto."
+      ]
+    },
+    {
+      "titulo": "5–7. 5 corta, recibe y gira al otro lado",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[71,41],[60,31],[75,20]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[82,38],[78,24]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[71,20],[24,40]]},
+        {"tipo":"linea","estilo":"movimiento","color":"secundario","puntos":[[77,17],[77,8],[9,8],[9,37]]},
+        {"tipo":"ataque","x":14,"y":41.4,"numero":"4"},{"tipo":"ataque","x":20,"y":41.4,"numero":"3"},
+        {"tipo":"ataque","x":82,"y":41.4,"numero":"2"},{"tipo":"ataque","x":88,"y":41.4,"numero":"6"},{"tipo":"ataque","x":94,"y":41.4,"numero":"1"},
+        {"tipo":"ataque","x":74,"y":41.4,"numero":"5"},
+        {"tipo":"balon","x":82,"y":38},
+        {"tipo":"texto","x":57,"y":43,"texto":"5 · Corta"},
+        {"tipo":"texto","x":60,"y":36,"texto":"Apoya"},
+        {"tipo":"texto","x":96,"y":19,"texto":"5 · Sale"},
+        {"tipo":"texto","x":98,"y":31,"texto":"6 · 2 pasa a 5"},
+        {"tipo":"texto","x":36,"y":37,"texto":"7 · 5 gira a 3"},
+        {"tipo":"texto","x":50,"y":6,"texto":"8 · 5 a la cola de 3"}
+      ],
+      "reglas": [
+        "5 corta hacia la zona, apoya y sale abierto; recibe de 2 y gira de pecho al lado contrario, sin botar ni parar.",
+        "5 va al final de la fila del receptor. Continuo: el que pasa corta, sale, recibe y gira.",
+        "Solo cuentan pases de pecho o picados que lleguen a las manos; el que recibe tiene que haber cortado y salido.",
+        "60 s: todo el equipo cuenta en voz alta los pases recibidos; repetir para batir el récord."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "slug": "pase-de-pecho-sentados",
+  "titulo": "Pase de pecho sentados: fuerza de brazos y muñecas",
+  "pista": "sin-canasta",
+  "panelesVerticales": true,
+  "paneles": [
+    {
+      "titulo": "1. Base: sentados frente a frente",
+      "elementos": [
+        {"tipo":"linea","estilo":"pase","puntos":[[29,26],[51,26]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[51,31],[29,31]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[29,63],[51,63]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[51,68],[29,68]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[52,25],[50,23]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[52,32],[50,34]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[52,62],[50,60]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[52,69],[50,71]]},
+        {"tipo":"ataque","x":25,"y":28.5,"numero":"A"},{"tipo":"ataque","x":55,"y":28.5,"numero":"B"},
+        {"tipo":"ataque","x":25,"y":65.5,"numero":"A"},{"tipo":"ataque","x":55,"y":65.5,"numero":"B"},
+        {"tipo":"balon","x":28,"y":28.5},{"tipo":"balon","x":28,"y":65.5},
+        {"tipo":"texto","x":40,"y":20,"texto":"1 · Pase de pecho"},
+        {"tipo":"texto","x":40,"y":39,"texto":"2 · B devuelve igual"},
+        {"tipo":"texto","x":40,"y":56,"texto":"1 · Pase de pecho"},
+        {"tipo":"texto","x":40,"y":76,"texto":"2 · B devuelve igual"},
+        {"tipo":"texto","x":40,"y":48,"texto":"Unos 3 m"},
+        {"tipo":"texto","x":96,"y":25,"texto":"B enseña las manos"},
+        {"tipo":"texto","x":96,"y":31,"texto":"a la altura del pecho"},
+        {"tipo":"texto","x":96,"y":65,"texto":"Ambos sentados"}
+      ],
+      "reglas": [
+        "A y B sentados en el suelo, frente a frente, a unos 3 m; un balón por pareja.",
+        "Codos cerca del cuerpo, extender brazos y pulgares hacia abajo al terminar.",
+        "Series de 30-45 s; el pase tiene que ir recto a las manos, no vale bombear."
+      ]
+    },
+    {
+      "titulo": "2. Progresión: sentados y de pie",
+      "elementos": [
+        {"tipo":"linea","estilo":"pase","puntos":[[29,26],[51,26]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[51,31],[29,31]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[29,63],[51,63]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[51,68],[29,68]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[19,33],[19,24]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[19,70],[19,61]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[27,31],[29,33]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[27,68],[29,70]]},
+        {"tipo":"ataque","x":25,"y":28.5,"numero":"A"},{"tipo":"ataque","x":55,"y":28.5,"numero":"B"},
+        {"tipo":"ataque","x":25,"y":65.5,"numero":"A"},{"tipo":"ataque","x":55,"y":65.5,"numero":"B"},
+        {"tipo":"balon","x":28,"y":28.5},{"tipo":"balon","x":28,"y":65.5},
+        {"tipo":"texto","x":40,"y":20,"texto":"1 · A pasa"},
+        {"tipo":"texto","x":40,"y":39,"texto":"4 · B pasa a la mano"},
+        {"tipo":"texto","x":40,"y":56,"texto":"1 · A pasa"},
+        {"tipo":"texto","x":40,"y":76,"texto":"4 · B pasa a la mano"},
+        {"tipo":"texto","x":5,"y":13,"texto":"2 · A se levanta"},
+        {"tipo":"texto","x":5,"y":50,"texto":"2 · A se levanta"},
+        {"tipo":"texto","x":96,"y":27,"texto":"3 · A se sienta"},
+        {"tipo":"texto","x":96,"y":33,"texto":"y levanta una mano"},
+        {"tipo":"texto","x":96,"y":64,"texto":"3 · A se sienta"},
+        {"tipo":"texto","x":96,"y":70,"texto":"y levanta una mano"}
+      ],
+      "reglas": [
+        "Empiezan sentados frente a frente, a unos 3 m, con un balón por pareja.",
+        "A pasa, se levanta, se vuelve a sentar y levanta una mano para pedir el balón; B pasa a esa mano.",
+        "Series de 30-45 s; progresión: 3 pases rápidos seguidos sin pausa. Pase recto a las manos, sin bombear."
+      ]
+    },
+    {
+      "titulo": "3. Cierre: de pie y paso hacia el pase",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[26,25],[33,25]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[35,29],[59,29]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[26,62],[33,62]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[35,66],[59,66]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[60,27],[58,25]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[60,31],[58,33]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[60,64],[58,62]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[60,68],[58,70]]},
+        {"tipo":"ataque","x":23,"y":29,"numero":"A"},{"tipo":"ataque","x":63,"y":29,"numero":"B"},
+        {"tipo":"ataque","x":23,"y":66,"numero":"A"},{"tipo":"ataque","x":63,"y":66,"numero":"B"},
+        {"tipo":"balon","x":26,"y":29},{"tipo":"balon","x":26,"y":66},
+        {"tipo":"texto","x":30,"y":19,"texto":"1 · Paso"},
+        {"tipo":"texto","x":48,"y":38,"texto":"2 · Pase de pecho"},
+        {"tipo":"texto","x":30,"y":56,"texto":"1 · Paso"},
+        {"tipo":"texto","x":48,"y":75,"texto":"2 · Pase de pecho"},
+        {"tipo":"texto","x":43,"y":47,"texto":"4 m entre A y B"},
+        {"tipo":"texto","x":95,"y":29,"texto":"Ambos de pie"},
+        {"tipo":"texto","x":95,"y":66,"texto":"Ambos de pie"}
+      ],
+      "reglas": [
+        "Los dos de pie a 4 m: A da un paso hacia B y pasa de pecho a sus manos.",
+        "Codos cerca del cuerpo, extender brazos y pulgares hacia abajo al terminar.",
+        "Series de 30-45 s; progresión: 3 pases rápidos seguidos sin pausa. Pase recto a las manos, sin bombear."
+      ]
+    }
+  ]
+}
