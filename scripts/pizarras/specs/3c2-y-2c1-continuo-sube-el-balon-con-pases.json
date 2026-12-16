@@ -69,8 +69,11 @@
       "titulo": "5–7. Vuelta a defender y 2c1",
       "elementos": [
         {"tipo":"linea","estilo":"movimiento","puntos":[[92,38],[88,10],[50,10],[18,30]]},
-        {"tipo":"linea","estilo":"bote","puntos":[[85,48],[55,48],[28,48]]},
+        {"tipo":"linea","estilo":"bote","puntos":[[85,48],[52,48]]},
         {"tipo":"linea","estilo":"movimiento","puntos":[[94,72],[60,72],[28,72]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[17,30],[38,44]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[52,48],[28,72]]},
+        {"tipo":"linea","estilo":"tiro","puntos":[[28,72],[14,65],[6,50]]},
         {"tipo":"ataque","x":92,"y":38,"numero":"A2"},
         {"tipo":"defensa","x":17,"y":30},
         {"tipo":"ataque","x":87,"y":48,"numero":"D1"},
@@ -80,12 +83,16 @@
         {"tipo":"espera","x":105,"y":42},{"tipo":"espera","x":105,"y":58},
         {"tipo":"texto","x":52,"y":6,"texto":"5 · A2 vuelve a defender"},
         {"tipo":"texto","x":17,"y":24,"texto":"A2 defiende"},
-        {"tipo":"texto","x":53,"y":41,"texto":"6 · D1 ataca"},
-        {"tipo":"texto","x":57,"y":83,"texto":"6 · D2 acompaña"}
+        {"tipo":"texto","x":68,"y":41,"texto":"6 · D1 ataca"},
+        {"tipo":"texto","x":57,"y":83,"texto":"6 · D2 acompaña"},
+        {"tipo":"texto","x":30,"y":33,"texto":"A2 sale a D1"},
+        {"tipo":"texto","x":44,"y":65,"texto":"7 · Pase a D2"},
+        {"tipo":"texto","x":14,"y":78,"texto":"Entrada de D2"}
       ],
       "reglas": [
         "Quien tira o pierde el balón vuelve a defender el 2c1; aquí vuelve A2.",
         "D1 y D2 cogen el balón, de rebote o de saque tras canasta, y atacan hacia la canasta B.",
+        "D1 ataca botando; si A2 le sale, pasa a D2",
         "Al acabar el 2c1, entra un nuevo grupo de 3 atacantes y 2 defensores desde las filas de fondo.",
         "Los símbolos indican el papel en cada momento: círculo azul ataca; rombo rojo defiende; círculo gris espera."
       ]
