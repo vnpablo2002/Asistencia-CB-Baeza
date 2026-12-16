@@ -158,6 +158,31 @@ test('bote en zigzag admite vértices explícitos y no cambia otros estilos', ()
   assert.throws(() => validarSpec(spec), /fino/);
 });
 
+test('filas de espera caben detrás de ambos fondos y aparecen en la leyenda', () => {
+  const spec = ficha();
+  spec.pista = 'completa-horizontal';
+  spec.margenIzquierdo = true;
+  spec.margenDerecho = true;
+  spec.paneles[0].elementos = [
+    { tipo: 'espera', x: -5, y: 50 },
+    { tipo: 'espera', x: 105, y: 50 }
+  ];
+  const dibujo = renderizarSvg(spec);
+  const imagen = new Resvg(dibujo.svg).render();
+  const pixel = (x, y) => [...imagen.pixels.subarray((y * imagen.width + x) * 4, (y * imagen.width + x) * 4 + 3)];
+  assert.deepEqual(pixel(120, 410), [119, 119, 119]);
+  assert.deepEqual(pixel(1080, 410), [119, 119, 119]);
+  assert.match(dibujo.svg, /En espera/);
+  assert.match(dibujo.svg, /Jugador en espera/);
+  spec.margenDerecho = false;
+  assert.throws(() => validarSpec(spec), /entre -10 y 100/);
+  spec.margenDerecho = true;
+  spec.paneles[0].elementos[1].x = 111;
+  assert.throws(() => validarSpec(spec), /entre -10 y 110/);
+  spec.pista = 'media';
+  assert.throws(() => validarSpec(spec), /margenIzquierdo/);
+});
+
 test('margen exterior y carril tenue se representan sin invadir la pista', () => {
   const spec = ficha();
   spec.pista = 'completa-horizontal';

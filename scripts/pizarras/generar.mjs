@@ -34,9 +34,9 @@ function texto(valor, contexto) {
   }
 }
 
-function coordenada(valor, contexto, minimo = 0) {
-  if (typeof valor !== 'number' || !Number.isFinite(valor) || valor < minimo || valor > 100) {
-    throw new Error(`${contexto}: debe ser un número entre ${minimo} y 100.`);
+function coordenada(valor, contexto, minimo = 0, maximo = 100) {
+  if (typeof valor !== 'number' || !Number.isFinite(valor) || valor < minimo || valor > maximo) {
+    throw new Error(`${contexto}: debe ser un número entre ${minimo} y ${maximo}.`);
   }
 }
 
@@ -47,6 +47,7 @@ export function validarSpec(spec, nombreArchivo) {
   texto(spec.titulo, 'titulo');
   if (!['media', 'completa', 'completa-horizontal', 'sin-canasta'].includes(spec.pista)) throw new Error('pista: debe ser media, completa, completa-horizontal o sin-canasta.');
   if (spec.margenIzquierdo !== undefined && (typeof spec.margenIzquierdo !== 'boolean' || (spec.margenIzquierdo && spec.pista !== 'completa-horizontal'))) throw new Error('margenIzquierdo: solo se admite como booleano en pista completa horizontal.');
+  if (spec.margenDerecho !== undefined && (typeof spec.margenDerecho !== 'boolean' || (spec.margenDerecho && spec.pista !== 'completa-horizontal'))) throw new Error('margenDerecho: solo se admite como booleano en pista completa horizontal.');
   if (spec.panelesVerticales !== undefined && typeof spec.panelesVerticales !== 'boolean') throw new Error('panelesVerticales: debe ser booleano.');
   if (spec.soloCanastaAtaque !== undefined && (typeof spec.soloCanastaAtaque !== 'boolean' || (spec.soloCanastaAtaque && spec.pista !== 'completa-horizontal'))) throw new Error('soloCanastaAtaque: solo se admite como booleano en pista completa horizontal.');
   if (spec.carreraDiscontinua !== undefined && typeof spec.carreraDiscontinua !== 'boolean') throw new Error('carreraDiscontinua: debe ser booleano.');
@@ -80,8 +81,8 @@ export function validarSpec(spec, nombreArchivo) {
           throw new Error(`${lugar}.puntos: la línea necesita al menos dos posiciones distintas.`);
         }
       } else {
-        if (!['ataque', 'defensa', 'entrenador', 'cono', 'circulo-chinos', 'balon', 'texto', 'bocadillo'].includes(elemento.tipo)) throw new Error(`${lugar}.tipo: elemento desconocido.`);
-        coordenada(elemento.x, `${lugar}.x`, spec.margenIzquierdo ? -10 : 0);
+        if (!['ataque', 'defensa', 'espera', 'entrenador', 'cono', 'circulo-chinos', 'balon', 'texto', 'bocadillo'].includes(elemento.tipo)) throw new Error(`${lugar}.tipo: elemento desconocido.`);
+        coordenada(elemento.x, `${lugar}.x`, spec.margenIzquierdo ? -10 : 0, spec.margenDerecho ? 110 : 100);
         coordenada(elemento.y, `${lugar}.y`);
         if (elemento.tipo === 'ataque') texto(elemento.numero, `${lugar}.numero`);
         if (elemento.tipo === 'ataque' && elemento.color !== undefined && !['principal', 'secundario', 'rojo'].includes(elemento.color)) throw new Error(`${lugar}.color: debe ser principal, secundario o rojo.`);
@@ -153,6 +154,8 @@ function simbolo(tipo, x, y, numero = '', color) {
     figura = `<circle r="37" fill="${color === 'rojo' ? '#a52032' : color === 'secundario' ? COLOR_SECUNDARIO : '#174e8c'}" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="${tamano}" font-weight="700">${escapar(numero)}</text>`;
   } else if (tipo === 'defensa') {
     figura = '<path d="M0 -43L43 0 0 43 -43 0Z" fill="#a52032" stroke="#fff" stroke-width="5"/><path d="M-16 -16L16 16M16 -16L-16 16" stroke="#fff" stroke-width="7" stroke-linecap="round"/>';
+  } else if (tipo === 'espera') {
+    figura = '<circle r="37" fill="#777" stroke="#fff" stroke-width="5"/>';
   } else if (tipo === 'entrenador') {
     figura = '<rect x="-38" y="-38" width="76" height="76" rx="13" fill="#176553" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="44" font-weight="700">E</text>';
   } else if (tipo === 'cono') {
@@ -215,13 +218,14 @@ function elementoSvg(elemento, anchoPista, altoPista, carreraDiscontinua) {
   return textoLineas(lineas, x, yTexto, 'anotacion', 49, ancla);
 }
 
-function leyenda(x, y, carreraDiscontinua) {
+function leyenda(x, y, carreraDiscontinua, hayEspera) {
   const simbolos = [
     ['ataque', 'Atacante', '1'], ['defensa', 'Defensor', ''], ['entrenador', 'Entrenador', ''],
     ['cono', 'Cono', ''], ['balon', 'Balón', '']
   ];
   const entradas = simbolos.map(([tipo, etiqueta, numero]) => ({ tipo, etiqueta, numero }))
     .concat(Object.keys(ESTILOS).map(tipo => ({ tipo, etiqueta: ESTILOS[tipo].etiqueta, esLinea: true })));
+  if (hayEspera) entradas.push({ tipo: 'espera', etiqueta: 'En espera' });
   return entradas.map((entrada, i) => {
     const px = x + (i % 5) * 215;
     const py = y + Math.floor(i / 5) * 45;
@@ -241,7 +245,7 @@ function describirElemento(elemento) {
     const puntos = elemento.puntos.map(([x, y]) => `${x}, ${y}`).join(' a ');
     return `${ESTILOS[elemento.estilo].etiqueta} por ${puntos}`;
   }
-  const nombres = { ataque: 'Atacante', defensa: 'Defensor', entrenador: 'Entrenador', cono: 'Cono', 'circulo-chinos': 'Círculo de chinos de 2 m', balon: 'Balón', texto: 'Texto', bocadillo: 'Bocadillo' };
+  const nombres = { ataque: 'Atacante', defensa: 'Defensor', espera: 'Jugador en espera', entrenador: 'Entrenador', cono: 'Cono', 'circulo-chinos': 'Círculo de chinos de 2 m', balon: 'Balón', texto: 'Texto', bocadillo: 'Bocadillo' };
   const contenido = elemento.tipo === 'ataque' ? ` ${elemento.numero}` : (elemento.tipo === 'texto' || elemento.tipo === 'bocadillo') ? ` «${elemento.texto}»` : '';
   return `${nombres[elemento.tipo]}${contenido} en ${elemento.x}, ${elemento.y}`;
 }
@@ -253,12 +257,14 @@ export function renderizarSvg(spec) {
   const anchoCoordenadas = horizontal ? 2800 : 1500;
   const altoPista = horizontal ? 1500 : completa ? 2800 : 1400;
   const margenIzquierdo = spec.margenIzquierdo ? 280 : 0;
+  const margenDerecho = spec.margenDerecho ? 280 : 0;
+  const hayEspera = spec.paneles.some(panel => panel.elementos.some(elemento => elemento.tipo === 'espera'));
   const columnas = spec.paneles.length === 1 || spec.panelesVerticales ? 1 : 2;
   const margen = 52;
   const separacion = 20;
   const anchoPanel = (ANCHO - margen * 2 - separacion * (columnas - 1)) / columnas;
   const anchoPista = anchoPanel - 48;
-  const altoPistaPx = anchoPista * altoPista / (anchoCoordenadas + margenIzquierdo);
+  const altoPistaPx = anchoPista * altoPista / (anchoCoordenadas + margenIzquierdo + margenDerecho);
   const titulo = partir(spec.titulo, 46);
   const titulosPanel = spec.paneles.map(panel => partir(panel.titulo, Math.floor((anchoPanel - 48) / 15)));
   const altoTituloPanel = Math.max(...titulosPanel.map(lineas => lineas.length)) * 30;
@@ -268,8 +274,8 @@ export function renderizarSvg(spec) {
   const inicioPaneles = 60 + titulo.length * 44;
   const filas = Math.ceil(spec.paneles.length / columnas);
   const inicioLeyenda = inicioPaneles + filas * altoPanel + (filas - 1) * separacion + 60;
-  const alto = Math.ceil(inicioLeyenda + 133);
-  const descripcion = `Pizarra de ${spec.pista === 'sin-canasta' ? 'pista sin canasta' : spec.pista === 'media' ? 'media pista' : horizontal ? 'pista completa horizontal' : 'pista completa'}${spec.soloCanastaAtaque ? ', con una sola canasta de ataque a la derecha' : ''}. Coordenadas de 0 a 100 desde la esquina superior izquierda de cada pista${margenIzquierdo ? ', con margen izquierdo hasta -10' : ''}. ${spec.paneles.map(p => `${p.titulo}: ${p.elementos.map(describirElemento).join('; ')}. ${(p.reglas || []).join(' ')}`).join(' ')}`;
+  const alto = Math.ceil(inicioLeyenda + 133 + (hayEspera ? 45 : 0));
+  const descripcion = `Pizarra de ${spec.pista === 'sin-canasta' ? 'pista sin canasta' : spec.pista === 'media' ? 'media pista' : horizontal ? 'pista completa horizontal' : 'pista completa'}${spec.soloCanastaAtaque ? ', con una sola canasta de ataque a la derecha' : ''}. Coordenadas de 0 a 100 desde la esquina superior izquierda de cada pista${margenIzquierdo ? ', con margen izquierdo hasta -10' : ''}${margenDerecho ? ', con margen derecho hasta 110' : ''}. ${spec.paneles.map(p => `${p.titulo}: ${p.elementos.map(describirElemento).join('; ')}. ${(p.reglas || []).join(' ')}`).join(' ')}`;
   const paneles = spec.paneles.map((panel, i) => {
     const fila = Math.floor(i / columnas);
     // Si sobra un único panel en la última fila, se centra.
@@ -279,7 +285,7 @@ export function renderizarSvg(spec) {
     return `<g>
       <rect x="${x}" y="${y}" width="${anchoPanel}" height="${altoPanel}" rx="12" fill="#fff" stroke="#d8d1c6" stroke-width="2"/>
       ${textoLineas(titulosPanel[i], x + 24, y + 46, 'panel-titulo', 30)}
-      <svg x="${x + 24}" y="${yPista}" width="${anchoPista}" height="${altoPistaPx}" viewBox="${-margenIzquierdo} 0 ${anchoCoordenadas + margenIzquierdo} ${altoPista}" overflow="visible">
+      <svg x="${x + 24}" y="${yPista}" width="${anchoPista}" height="${altoPistaPx}" viewBox="${-margenIzquierdo} 0 ${anchoCoordenadas + margenIzquierdo + margenDerecho} ${altoPista}" overflow="visible">
         ${pista(completa, spec.pista === 'sin-canasta', horizontal, spec.soloCanastaAtaque)}
         ${panel.elementos.map(e => elementoSvg(e, anchoCoordenadas, altoPista, spec.carreraDiscontinua)).join('\n')}
       </svg>
@@ -302,7 +308,7 @@ export function renderizarSvg(spec) {
   ${textoLineas(titulo, margen, 54, 'titulo', 44)}
   ${paneles}
   <text x="${margen}" y="${inicioLeyenda}" class="leyenda-titulo">Leyenda</text>
-  ${leyenda(margen, inicioLeyenda + 34, spec.carreraDiscontinua)}
+  ${leyenda(margen, inicioLeyenda + 34, spec.carreraDiscontinua, hayEspera)}
 </svg>\n` };
 }
 

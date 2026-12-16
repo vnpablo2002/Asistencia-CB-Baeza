@@ -1,0 +1,94 @@
+{
+  "slug": "3c2-y-2c1-continuo-sube-el-balon-con-pases",
+  "titulo": "3c2 y 2c1 continuo: sube el balón con pases y pasa cuando te salen",
+  "pista": "completa-horizontal",
+  "margenIzquierdo": true,
+  "margenDerecho": true,
+  "panelesVerticales": true,
+  "paneles": [
+    {
+      "titulo": "1–2. Salida y subida sin bote",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[10,15],[47,15]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[10,85],[47,85]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[10,50],[47,50]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[13,47],[25,23]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[30,22],[44,46]]},
+        {"tipo":"ataque","x":10,"y":15,"numero":"A2"},
+        {"tipo":"ataque","x":10,"y":50,"numero":"A1"},
+        {"tipo":"balon","x":12,"y":56},
+        {"tipo":"ataque","x":10,"y":85,"numero":"A3"},
+        {"tipo":"defensa","x":80,"y":50},
+        {"tipo":"defensa","x":94,"y":50},
+        {"tipo":"espera","x":-5,"y":35},{"tipo":"espera","x":-5,"y":50},{"tipo":"espera","x":-5,"y":65},
+        {"tipo":"espera","x":105,"y":42},{"tipo":"espera","x":105,"y":58},
+        {"tipo":"texto","x":30,"y":10,"texto":"1 · A2 esprinta"},
+        {"tipo":"texto","x":30,"y":96,"texto":"1 · A3 esprinta"},
+        {"tipo":"texto","x":19,"y":34,"texto":"2 · Pase"},
+        {"tipo":"texto","x":38,"y":32,"texto":"2 · Devolución"},
+        {"tipo":"texto","x":80,"y":42,"texto":"D1"},
+        {"tipo":"texto","x":94,"y":42,"texto":"D2"},
+        {"tipo":"texto","x":50,"y":66,"texto":"Medio campo"}
+      ],
+      "reglas": [
+        "Canasta B a la izquierda; canasta A a la derecha. Un balón y petos para distinguir equipos.",
+        "Al pitido, A2 y A3 esprintan por las bandas por delante del balón.",
+        "A1 pasa de pecho a A2 y recibe la devolución mientras corren; también puede pasar a A3.",
+        "No se bota hasta medio campo en el 3c2."
+      ]
+    },
+    {
+      "titulo": "3–4. Bote, lectura y entrada en el 3c2",
+      "elementos": [
+        {"tipo":"linea","estilo":"bote","zigzag":true,"puntos":[[52,50],[55,47],[58,53],[61,47],[64,53],[67,50]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[80,50],[71,50]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[67,46],[81,25]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[70,15],[84,22]]},
+        {"tipo":"linea","estilo":"tiro","puntos":[[84,22],[94,47]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[70,85],[87,75]]},
+        {"tipo":"ataque","x":52,"y":50,"numero":"A1"},
+        {"tipo":"balon","x":54,"y":56},
+        {"tipo":"ataque","x":70,"y":15,"numero":"A2"},
+        {"tipo":"ataque","x":70,"y":85,"numero":"A3"},
+        {"tipo":"defensa","x":80,"y":50},
+        {"tipo":"defensa","x":94,"y":50},
+        {"tipo":"texto","x":60,"y":39,"texto":"3 · Bote"},
+        {"tipo":"texto","x":76,"y":60,"texto":"4 · D1 sale"},
+        {"tipo":"texto","x":75,"y":33,"texto":"4 · Pase"},
+        {"tipo":"texto","x":89,"y":17,"texto":"Entrada"},
+        {"tipo":"texto","x":83,"y":88,"texto":"A3 acompaña"},
+        {"tipo":"texto","x":94,"y":60,"texto":"D2"}
+      ],
+      "reglas": [
+        "Desde medio campo, A1 bota por el centro hacia D1.",
+        "Si D1 sale a A1, este pasa al compañero libre de la banda para la entrada.",
+        "Si D2 sale al receptor, opción de pase extra al otro compañero."
+      ]
+    },
+    {
+      "titulo": "5–7. Vuelta a defender y 2c1",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[92,38],[88,10],[50,10],[18,30]]},
+        {"tipo":"linea","estilo":"bote","puntos":[[85,48],[55,48],[28,48]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[94,72],[60,72],[28,72]]},
+        {"tipo":"ataque","x":92,"y":38,"numero":"A2"},
+        {"tipo":"defensa","x":17,"y":30},
+        {"tipo":"ataque","x":87,"y":48,"numero":"D1"},
+        {"tipo":"balon","x":89,"y":54},
+        {"tipo":"ataque","x":96,"y":72,"numero":"D2"},
+        {"tipo":"espera","x":-5,"y":40},{"tipo":"espera","x":-5,"y":55},{"tipo":"espera","x":-5,"y":70},
+        {"tipo":"espera","x":105,"y":42},{"tipo":"espera","x":105,"y":58},
+        {"tipo":"texto","x":52,"y":6,"texto":"5 · A2 vuelve a defender"},
+        {"tipo":"texto","x":17,"y":24,"texto":"A2 defiende"},
+        {"tipo":"texto","x":53,"y":41,"texto":"6 · D1 ataca"},
+        {"tipo":"texto","x":57,"y":83,"texto":"6 · D2 acompaña"}
+      ],
+      "reglas": [
+        "Quien tira o pierde el balón vuelve a defender el 2c1; aquí vuelve A2.",
+        "D1 y D2 cogen el balón, de rebote o de saque tras canasta, y atacan hacia la canasta B.",
+        "Al acabar el 2c1, entra un nuevo grupo de 3 atacantes y 2 defensores desde las filas de fondo.",
+        "Los símbolos indican el papel en cada momento: círculo azul ataca; rombo rojo defiende; círculo gris espera."
+      ]
+    }
+  ]
+}
