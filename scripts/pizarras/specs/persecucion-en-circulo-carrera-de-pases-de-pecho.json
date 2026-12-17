@@ -1,0 +1,101 @@
+{
+  "slug": "persecucion-en-circulo-carrera-de-pases-de-pecho",
+  "titulo": "Persecución en círculo: carrera de pases de pecho",
+  "pista": "sin-canasta",
+  "panelesVerticales": true,
+  "leyendaMovimiento": "Giro / cambio",
+  "paneles": [
+    {
+      "titulo": "1. Salida: pases y devoluciones",
+      "elementos": [
+        {"tipo":"linea","estilo":"pase","puntos":[[48,43],[48,24]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[52,24],[52,43]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[52,57],[52,76]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[48,76],[48,57]]},
+        {"tipo":"ataque","x":50,"y":20,"numero":"3"},
+        {"tipo":"ataque","x":74.2,"y":35,"numero":"4"},
+        {"tipo":"ataque","x":74.2,"y":65,"numero":"5"},
+        {"tipo":"ataque","x":50,"y":80,"numero":"6"},
+        {"tipo":"ataque","x":25.8,"y":65,"numero":"7"},
+        {"tipo":"ataque","x":25.8,"y":35,"numero":"8"},
+        {"tipo":"ataque","x":50,"y":46,"numero":"1"},
+        {"tipo":"ataque","x":50,"y":54,"numero":"2"},
+        {"tipo":"balon","x":54,"y":46},
+        {"tipo":"balon","x":46,"y":54},
+        {"tipo":"texto","x":36,"y":30,"texto":"1 a 3"},
+        {"tipo":"texto","x":62,"y":30,"texto":"3 devuelve"},
+        {"tipo":"texto","x":64,"y":66,"texto":"2 a 6"},
+        {"tipo":"texto","x":36,"y":72,"texto":"6 devuelve"},
+        {"tipo":"texto","x":50,"y":10,"texto":"Círculo de unos 7 m"}
+      ],
+      "reglas": [
+        "En cualquier espacio de la pista, sin canasta: 2 balones por círculo; sin más material.",
+        "Seis jugadores miran hacia dentro; 1 y 2, en el centro, espalda con espalda, miran a 3 y 6.",
+        "A la señal, 1 pasa a 3 y 2 pasa a 6; ambos receptores devuelven de pecho.",
+        "Solo pase de pecho, tanto el pasador como los jugadores del círculo."
+      ]
+    },
+    {
+      "titulo": "2. Vuelta: pivota y pasa en orden",
+      "elementos": [
+        {"tipo":"linea","estilo":"pase","puntos":[[54,44],[70,34]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[71,38],[55,48]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[46,56],[30,66]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[29,62],[45,52]]},
+        {"tipo":"linea","estilo":"movimiento","fino":true,"puntos":[[45,44],[45,40],[47,38],[50,38],[52,40]]},
+        {"tipo":"linea","estilo":"movimiento","fino":true,"puntos":[[55,56],[55,60],[53,62],[50,62],[48,60]]},
+        {"tipo":"ataque","x":50,"y":20,"numero":"3"},
+        {"tipo":"ataque","x":74.2,"y":35,"numero":"4"},
+        {"tipo":"ataque","x":74.2,"y":65,"numero":"5"},
+        {"tipo":"ataque","x":50,"y":80,"numero":"6"},
+        {"tipo":"ataque","x":25.8,"y":65,"numero":"7"},
+        {"tipo":"ataque","x":25.8,"y":35,"numero":"8"},
+        {"tipo":"ataque","x":50,"y":45,"numero":"1"},
+        {"tipo":"ataque","x":50,"y":55,"numero":"2"},
+        {"tipo":"balon","x":54,"y":45},
+        {"tipo":"balon","x":46,"y":55},
+        {"tipo":"texto","x":64,"y":29,"texto":"1 a 4"},
+        {"tipo":"texto","x":78,"y":52,"texto":"4 devuelve"},
+        {"tipo":"texto","x":36,"y":73,"texto":"2 a 7"},
+        {"tipo":"texto","x":20,"y":50,"texto":"7 devuelve"},
+        {"tipo":"texto","x":50,"y":10,"texto":"Giro horario"}
+      ],
+      "reglas": [
+        "Los dos pasadores pivotan en el sentido de las agujas del reloj, sin botar ni dar pasos.",
+        "Tras cada recepción y devolución, 1 sigue con 5, 6, 7 y 8; 2 sigue con 8, 3, 4 y 5.",
+        "Pasan a todos en orden, sin saltarse a nadie. Pase bombeado, al suelo o fuera de las manos: se repite ese pase.",
+        "Flechas azules pequeñas: giro de cada pasador; flechas discontinuas naranjas: pases de pecho."
+      ]
+    },
+    {
+      "titulo": "3. Final: alcanza o completa y cambia",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[54,43],[54,25]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[46,25],[46,43]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[46,57],[46,75]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[54,75],[54,57]]},
+        {"tipo":"ataque","x":50,"y":20,"numero":"3"},
+        {"tipo":"ataque","x":74.2,"y":35,"numero":"4"},
+        {"tipo":"ataque","x":74.2,"y":65,"numero":"5"},
+        {"tipo":"ataque","x":50,"y":80,"numero":"6"},
+        {"tipo":"ataque","x":25.8,"y":65,"numero":"7"},
+        {"tipo":"ataque","x":25.8,"y":35,"numero":"8"},
+        {"tipo":"ataque","x":50,"y":46,"numero":"1"},
+        {"tipo":"ataque","x":50,"y":54,"numero":"2"},
+        {"tipo":"balon","x":54,"y":46},
+        {"tipo":"balon","x":46,"y":54},
+        {"tipo":"texto","x":65,"y":32,"texto":"Sale 1"},
+        {"tipo":"texto","x":36,"y":31,"texto":"Entra 3"},
+        {"tipo":"texto","x":37,"y":70,"texto":"Sale 2"},
+        {"tipo":"texto","x":65,"y":72,"texto":"Entra 6"},
+        {"tipo":"texto","x":50,"y":10,"texto":"Ejemplo de cambio"}
+      ],
+      "reglas": [
+        "Gana quien alcanza al otro pasando al mismo jugador que el rival, o quien completa antes la vuelta.",
+        "Entran dos pasadores nuevos: en este ejemplo 3 y 6 cambian sus puestos con 1 y 2. Flechas azules: cambio.",
+        "Primera ronda sin competir, diciendo el nombre del receptor; después, en carrera.",
+        "Paso al receptor, brazos extendidos, pulgares hacia abajo; receptores con las manos arriba como diana."
+      ]
+    }
+  ]
+}

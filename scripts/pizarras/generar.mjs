@@ -51,6 +51,10 @@ export function validarSpec(spec, nombreArchivo) {
   if (spec.panelesVerticales !== undefined && typeof spec.panelesVerticales !== 'boolean') throw new Error('panelesVerticales: debe ser booleano.');
   if (spec.soloCanastaAtaque !== undefined && (typeof spec.soloCanastaAtaque !== 'boolean' || (spec.soloCanastaAtaque && spec.pista !== 'completa-horizontal'))) throw new Error('soloCanastaAtaque: solo se admite como booleano en pista completa horizontal.');
   if (spec.carreraDiscontinua !== undefined && typeof spec.carreraDiscontinua !== 'boolean') throw new Error('carreraDiscontinua: debe ser booleano.');
+  if (spec.leyendaMovimiento !== undefined) {
+    texto(spec.leyendaMovimiento, 'leyendaMovimiento');
+    if (Array.from(spec.leyendaMovimiento).length > 16 || /[\r\n]/.test(spec.leyendaMovimiento)) throw new Error('leyendaMovimiento: máximo 16 caracteres en una línea.');
+  }
   if (!Array.isArray(spec.paneles) || spec.paneles.length < 1 || spec.paneles.length > 3) throw new Error('paneles: se requieren de uno a tres paneles.');
   spec.paneles.forEach((panel, i) => {
     const contexto = `paneles[${i}]`;
@@ -218,13 +222,13 @@ function elementoSvg(elemento, anchoPista, altoPista, carreraDiscontinua) {
   return textoLineas(lineas, x, yTexto, 'anotacion', 49, ancla);
 }
 
-function leyenda(x, y, carreraDiscontinua, hayEspera) {
+function leyenda(x, y, carreraDiscontinua, hayEspera, leyendaMovimiento) {
   const simbolos = [
     ['ataque', 'Atacante', '1'], ['defensa', 'Defensor', ''], ['entrenador', 'Entrenador', ''],
     ['cono', 'Cono', ''], ['balon', 'Balón', '']
   ];
   const entradas = simbolos.map(([tipo, etiqueta, numero]) => ({ tipo, etiqueta, numero }))
-    .concat(Object.keys(ESTILOS).map(tipo => ({ tipo, etiqueta: ESTILOS[tipo].etiqueta, esLinea: true })));
+    .concat(Object.keys(ESTILOS).map(tipo => ({ tipo, etiqueta: tipo === 'movimiento' && leyendaMovimiento ? leyendaMovimiento : ESTILOS[tipo].etiqueta, esLinea: true })));
   if (hayEspera) entradas.push({ tipo: 'espera', etiqueta: 'En espera' });
   return entradas.map((entrada, i) => {
     const px = x + (i % 5) * 215;
@@ -308,7 +312,7 @@ export function renderizarSvg(spec) {
   ${textoLineas(titulo, margen, 54, 'titulo', 44)}
   ${paneles}
   <text x="${margen}" y="${inicioLeyenda}" class="leyenda-titulo">Leyenda</text>
-  ${leyenda(margen, inicioLeyenda + 34, spec.carreraDiscontinua, hayEspera)}
+  ${leyenda(margen, inicioLeyenda + 34, spec.carreraDiscontinua, hayEspera, spec.leyendaMovimiento)}
 </svg>\n` };
 }
 

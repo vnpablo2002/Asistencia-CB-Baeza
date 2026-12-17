@@ -35,6 +35,15 @@ test('valida contrato, coordenadas, tipos, trayectorias y nombre del archivo', (
   assert.throws(() => validarSpec({ ...spec, titulo: 'Texto\u0000inválido' }), /XML/);
 });
 
+test('la leyenda identifica el movimiento elegido sin alterar su símbolo', () => {
+  const spec = { ...ficha(), leyendaMovimiento: 'Giro & cambio' };
+  const { svg } = renderizarSvg(spec);
+  assert.match(svg, /marker-end="url\(#flecha-movimiento-leyenda\)"\/><text[^>]*>Giro &amp; cambio<\/text>/);
+  assert.throws(() => validarSpec({ ...spec, leyendaMovimiento: '' }), /leyendaMovimiento/);
+  assert.throws(() => validarSpec({ ...spec, leyendaMovimiento: 'Demasiado largo para la leyenda' }), /leyendaMovimiento/);
+  assert.throws(() => validarSpec({ ...spec, leyendaMovimiento: 'Giro\nCambio' }), /leyendaMovimiento/);
+});
+
 test('dibuja pista sin canasta, bocadillo y trayectorias con trazo y color elegidos', () => {
   const spec = ficha();
   spec.pista = 'sin-canasta';
