@@ -1,0 +1,63 @@
+{
+  "slug": "parada-pivote-y-pase-de-pecho",
+  "titulo": "Parada, pivote y pase de pecho",
+  "pista": "sin-canasta",
+  "panelesVerticales": true,
+  "leyendaMovimiento": "Carrera / giro",
+  "paneles": [
+    {
+      "titulo": "1–2. Carrera, parada y pivote",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[35,72],[35,49]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[65,72],[65,49]]},
+        {"tipo":"linea","estilo":"movimiento","fino":true,"puntos":[[38,47],[40,44],[40,41],[38,39],[35,39],[33,41]]},
+        {"tipo":"linea","estilo":"movimiento","fino":true,"puntos":[[68,47],[70,44],[70,41],[68,39],[65,39],[63,41]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[33,47],[33,45]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[37,47],[37,45]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[63,47],[63,45]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[67,47],[67,45]]},
+        {"tipo":"ataque","x":35,"y":75,"numero":"1"},{"tipo":"ataque","x":35,"y":83,"numero":"2"},{"tipo":"ataque","x":35,"y":91,"numero":"3"},
+        {"tipo":"ataque","x":65,"y":75,"numero":"1"},{"tipo":"ataque","x":65,"y":83,"numero":"2"},{"tipo":"ataque","x":65,"y":91,"numero":"3"},
+        {"tipo":"balon","x":38,"y":75},{"tipo":"balon","x":68,"y":75},
+        {"tipo":"texto","x":25,"y":61,"texto":"1 · Corre"},
+        {"tipo":"texto","x":75,"y":61,"texto":"1 · Corre"},
+        {"tipo":"texto","x":50,"y":49,"texto":"2 · Parada"},
+        {"tipo":"texto","x":35,"y":34,"texto":"2 · Pivota"},
+        {"tipo":"texto","x":65,"y":34,"texto":"2 · Pivota"}
+      ],
+      "reglas": [
+        "Dos filas paralelas separadas unos 4–5 m; un balón por fila. El punto de parada está unos 3–4 m delante.",
+        "1 corre hasta la parada en un tiempo; los dos trazos indican el doble apoyo. El arco azul indica el giro sobre el pie de pivote hasta encarar a 2.",
+        "Orden de las rondas: 1) Pivote delantero der.; 2) Pivote delantero izq.; 3) Reverso der.; 4) Reverso izq."
+      ]
+    },
+    {
+      "titulo": "3–4. Pase de pecho y vuelta a la fila",
+      "elementos": [
+        {"tipo":"linea","estilo":"pase","puntos":[[35,50],[35,79]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[65,50],[65,79]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[32,46],[23,46],[23,95],[32,95]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[68,46],[77,46],[77,95],[68,95]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[33,78],[31,76]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[37,78],[39,76]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[63,78],[61,76]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[67,78],[69,76]]},
+        {"tipo":"ataque","x":35,"y":46,"numero":"1"},{"tipo":"balon","x":38,"y":46},
+        {"tipo":"ataque","x":65,"y":46,"numero":"1"},{"tipo":"balon","x":68,"y":46},
+        {"tipo":"ataque","x":35,"y":83,"numero":"2"},{"tipo":"ataque","x":35,"y":91,"numero":"3"},
+        {"tipo":"ataque","x":65,"y":83,"numero":"2"},{"tipo":"ataque","x":65,"y":91,"numero":"3"},
+        {"tipo":"texto","x":44,"y":58,"texto":"3 · Pase"},
+        {"tipo":"texto","x":56,"y":66,"texto":"3 · Pase"},
+        {"tipo":"texto","x":5,"y":65,"texto":"4 · Vuelve"},
+        {"tipo":"texto","x":95,"y":65,"texto":"4 · Vuelve"},
+        {"tipo":"texto","x":35,"y":72,"texto":"Manos"},
+        {"tipo":"texto","x":65,"y":72,"texto":"Manos"}
+      ],
+      "reglas": [
+        "Tras equilibrarse en la parada, 1 pasa de pecho fuerte y recto a 2, que pide con las manos preparadas; los trazos junto a 2 representan sus manos.",
+        "1 corre por fuera al final de su fila; 2 repite la secuencia.",
+        "Rondas: 1) Pivote delantero der.; 2) Pivote delantero izq.; 3) Reverso der.; 4) Reverso izq."
+      ]
+    }
+  ]
+}

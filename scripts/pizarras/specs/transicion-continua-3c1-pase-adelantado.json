@@ -1,0 +1,63 @@
+{
+  "slug": "transicion-continua-3c1-pase-adelantado",
+  "titulo": "Transición continua 3c1: pase adelantado y a anotar",
+  "pista": "completa-horizontal",
+  "panelesVerticales": true,
+  "leyendaMovimiento": "Carrera",
+  "paneles": [
+    {
+      "titulo": "1–3. Tres carriles, pase adelantado y entrada",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[10,12],[66,12],[82,24]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[10,88],[82,88]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[10,50],[26,50]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[26,50],[66,12]]},
+        {"tipo":"linea","estilo":"tiro","puntos":[[82,24],[94,50]]},
+        {"tipo":"ataque","x":8,"y":12,"numero":"O2"},
+        {"tipo":"ataque","x":8,"y":50,"numero":"O1"},{"tipo":"balon","x":10,"y":56},
+        {"tipo":"ataque","x":8,"y":88,"numero":"O3"},
+        {"tipo":"defensa","x":78,"y":50},
+        {"tipo":"ataque","x":97,"y":12,"numero":"A2"},
+        {"tipo":"ataque","x":97,"y":50,"numero":"A1"},
+        {"tipo":"ataque","x":97,"y":88,"numero":"A3"},
+        {"tipo":"texto","x":37,"y":8,"texto":"1 · O2 esprinta"},
+        {"tipo":"texto","x":37,"y":98,"texto":"1 · O3 esprinta"},
+        {"tipo":"texto","x":20,"y":61,"texto":"2 · O1 avanza"},
+        {"tipo":"texto","x":44,"y":20,"texto":"2 · Pase adelantado"},
+        {"tipo":"texto","x":71,"y":20,"texto":"3 · Recibe"},
+        {"tipo":"texto","x":90,"y":32,"texto":"3 · Entrada"},
+        {"tipo":"texto","x":78,"y":62,"texto":"X1"},
+        {"tipo":"texto","x":97,"y":75,"texto":"Esperan"}
+      ],
+      "reglas": [
+        "Un balón; O1 sale por el centro, O2 y O3 esprintan abiertos junto a las bandas. A1, A2 y A3 esperan en tres filas en el fondo contrario; X1 defiende.",
+        "O1 avanza sin bote o con un máximo de 1 bote y pasa pronto, fuerte y recto por delante de O2 u O3, según se incline X1.",
+        "O2 recibe en carrera sin frenar y entra; si X1 le cierra, puede dar un pase extra corto al otro lado. Un solo tiro por posesión."
+      ]
+    },
+    {
+      "titulo": "4. El lanzador vuelve y salen A1, A2 y A3",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[91,40],[86,27],[52,27],[18,40]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[94,12],[16,12]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[94,88],[16,88]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[94,55],[55,55]]},
+        {"tipo":"ataque","x":92,"y":40,"numero":"O2"},
+        {"tipo":"defensa","x":16,"y":40},
+        {"tipo":"ataque","x":96,"y":12,"numero":"A2"},
+        {"tipo":"ataque","x":96,"y":55,"numero":"A1"},{"tipo":"balon","x":94,"y":61},
+        {"tipo":"ataque","x":96,"y":88,"numero":"A3"},
+        {"tipo":"texto","x":52,"y":20,"texto":"4 · O2 vuelve a defender"},
+        {"tipo":"texto","x":16,"y":51,"texto":"O2 defiende"},
+        {"tipo":"texto","x":51,"y":8,"texto":"4 · A2 sale abierto"},
+        {"tipo":"texto","x":51,"y":67,"texto":"4 · A1 sale por el centro"},
+        {"tipo":"texto","x":51,"y":98,"texto":"4 · A3 sale abierto"}
+      ],
+      "reglas": [
+        "En cuanto O2 tira, o si hay pérdida, el lanzador esprinta de vuelta para defender el otro aro; aquí O2 pasa de círculo azul a rombo rojo.",
+        "A1, A2 y A3 recogen el balón y salen en 3c1 hacia la canasta contraria: centro y dos bandas abiertas.",
+        "Un solo tiro por posesión. Los círculos azules A1, A2 y A3 son quienes esperan y después atacan."
+      ]
+    }
+  ]
+}

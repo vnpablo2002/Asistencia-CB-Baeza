@@ -1,0 +1,75 @@
+{
+  "slug": "pasa-y-corta-en-v-y-pase-de-pecho",
+  "titulo": "Pasa y corta en V: pase de pecho y devolución al corte",
+  "pista": "media",
+  "panelesVerticales": true,
+  "leyendaMovimiento": "Carrera / giro",
+  "paneles": [
+    {
+      "titulo": "1–2. Desmarque en V y pase de pecho",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[20,45],[36,38],[10,36]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[49,71],[10,36]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[11,36],[14,34]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[10,35],[13,32]]},
+        {"tipo":"ataque","x":50,"y":75,"numero":"1"},{"tipo":"balon","x":53,"y":75},
+        {"tipo":"ataque","x":50,"y":83,"numero":"2"},{"tipo":"ataque","x":50,"y":91,"numero":"3"},
+        {"tipo":"ataque","x":18,"y":47,"numero":"4"},{"tipo":"ataque","x":12,"y":54,"numero":"5"},{"tipo":"ataque","x":8,"y":62,"numero":"6"},
+        {"tipo":"texto","x":27,"y":47,"texto":"1 · Entra"},
+        {"tipo":"texto","x":24,"y":33,"texto":"1 · Sale"},
+        {"tipo":"texto","x":55,"y":57,"texto":"2 · Pase de pecho"},
+        {"tipo":"texto","x":5,"y":29,"texto":"Manos"},
+        {"tipo":"texto","x":64,"y":89,"texto":"Fila 1"},
+        {"tipo":"texto","x":8,"y":72,"texto":"Fila 2"}
+      ],
+      "reglas": [
+        "Fila 1 en cabecera, con 1–2 balones; fila 2 en el alero izquierdo, fuera de la línea de 3. Sin conos.",
+        "4 entra uno o dos pasos hacia la zona y cambia de dirección para salir al alero: la carrera azul dibuja la V. Los trazos representan sus manos-blanco.",
+        "1 pasa de pecho fuerte y recto a 4; nada más pasar, corta al aro sin pararse. También se puede montar en espejo por el lado derecho."
+      ]
+    },
+    {
+      "titulo": "3–5. Corte inmediato, devolución y bandeja",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[50,72],[40,45],[40,25]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[13,36],[40,25]]},
+        {"tipo":"linea","estilo":"tiro","puntos":[[40,25],[50,11]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[10,33],[20,12],[43,10]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[38,26],[36,24]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[39,24],[37,22]]},
+        {"tipo":"ataque","x":50,"y":75,"numero":"1"},
+        {"tipo":"ataque","x":10,"y":36,"numero":"4"},{"tipo":"balon","x":13,"y":36},
+        {"tipo":"ataque","x":50,"y":83,"numero":"2"},{"tipo":"ataque","x":50,"y":91,"numero":"3"},
+        {"tipo":"ataque","x":12,"y":54,"numero":"5"},{"tipo":"ataque","x":8,"y":62,"numero":"6"},
+        {"tipo":"texto","x":53,"y":52,"texto":"3 · 1 corta"},
+        {"tipo":"texto","x":25,"y":40,"texto":"4 · Devolución"},
+        {"tipo":"texto","x":65,"y":21,"texto":"5 · Bandeja"},
+        {"tipo":"texto","x":25,"y":8,"texto":"5 · 4 al rebote"},
+        {"tipo":"texto","x":31,"y":44,"texto":"Manos"}
+      ],
+      "reglas": [
+        "Nada más pasar, 1 corta duro junto a la zona y enseña las manos-blanco; 4 devuelve un pase tenso y ligeramente adelantado a su carrera.",
+        "1 recibe en carrera y termina con bandeja por la izquierda; 4 sigue el pase para coger el rebote."
+      ]
+    },
+    {
+      "titulo": "6. Rotación por fuera de las filas",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[46,16],[18,16],[4,24],[4,70],[8,70]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[54,16],[80,16],[93,24],[93,94],[54,94]]},
+        {"tipo":"ataque","x":46,"y":16,"numero":"1"},
+        {"tipo":"ataque","x":54,"y":16,"numero":"4"},{"tipo":"balon","x":58,"y":16},
+        {"tipo":"ataque","x":50,"y":75,"numero":"2"},{"tipo":"ataque","x":50,"y":83,"numero":"3"},
+        {"tipo":"ataque","x":18,"y":47,"numero":"5"},{"tipo":"ataque","x":12,"y":54,"numero":"6"},
+        {"tipo":"texto","x":6,"y":48,"texto":"6 · 1 vuelve"},
+        {"tipo":"texto","x":12,"y":75,"texto":"Cola fila 2"},
+        {"tipo":"texto","x":90,"y":48,"texto":"6 · 4 lleva el balón"},
+        {"tipo":"texto","x":66,"y":89,"texto":"Cola fila 1"}
+      ],
+      "reglas": [
+        "Después de la bandeja y el rebote, 1 vuelve por fuera al final de la fila 2; 4 lleva el balón por fuera al final de la fila 1.",
+        "Los siguientes repiten. También se puede montar en espejo por el lado derecho."
+      ]
+    }
+  ]
+}
