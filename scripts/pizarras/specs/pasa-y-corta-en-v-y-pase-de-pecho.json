@@ -15,10 +15,10 @@
         {"tipo":"ataque","x":50,"y":75,"numero":"1"},{"tipo":"balon","x":53,"y":75},
         {"tipo":"ataque","x":50,"y":83,"numero":"2"},{"tipo":"ataque","x":50,"y":91,"numero":"3"},
         {"tipo":"ataque","x":18,"y":47,"numero":"4"},{"tipo":"ataque","x":12,"y":54,"numero":"5"},{"tipo":"ataque","x":8,"y":62,"numero":"6"},
-        {"tipo":"texto","x":27,"y":47,"texto":"1 · Entra"},
-        {"tipo":"texto","x":24,"y":33,"texto":"1 · Sale"},
-        {"tipo":"texto","x":55,"y":57,"texto":"2 · Pase de pecho"},
-        {"tipo":"texto","x":5,"y":29,"texto":"Manos"},
+        {"tipo":"texto","x":31,"y":47,"texto":"1 · Entra"},
+        {"tipo":"texto","x":18,"y":33,"texto":"1 · Sale"},
+        {"tipo":"texto","x":55,"y":63,"texto":"2 · Pase de pecho"},
+        {"tipo":"texto","x":10,"y":29,"texto":"Manos"},
         {"tipo":"texto","x":64,"y":89,"texto":"Fila 1"},
         {"tipo":"texto","x":8,"y":72,"texto":"Fila 2"}
       ],
@@ -41,11 +41,11 @@
         {"tipo":"ataque","x":10,"y":36,"numero":"4"},{"tipo":"balon","x":13,"y":36},
         {"tipo":"ataque","x":50,"y":83,"numero":"2"},{"tipo":"ataque","x":50,"y":91,"numero":"3"},
         {"tipo":"ataque","x":12,"y":54,"numero":"5"},{"tipo":"ataque","x":8,"y":62,"numero":"6"},
-        {"tipo":"texto","x":53,"y":52,"texto":"3 · 1 corta"},
-        {"tipo":"texto","x":25,"y":40,"texto":"4 · Devolución"},
+        {"tipo":"texto","x":51,"y":48,"texto":"3 · 1 corta"},
+        {"tipo":"texto","x":53,"y":26.5,"texto":"4 · Devolución"},
         {"tipo":"texto","x":65,"y":21,"texto":"5 · Bandeja"},
         {"tipo":"texto","x":25,"y":8,"texto":"5 · 4 al rebote"},
-        {"tipo":"texto","x":31,"y":44,"texto":"Manos"}
+        {"tipo":"texto","x":29,"y":25,"texto":"Manos"}
       ],
       "reglas": [
         "Nada más pasar, 1 corta duro junto a la zona y enseña las manos-blanco; 4 devuelve un pase tenso y ligeramente adelantado a su carrera.",
@@ -61,9 +61,9 @@
         {"tipo":"ataque","x":54,"y":16,"numero":"4"},{"tipo":"balon","x":58,"y":16},
         {"tipo":"ataque","x":50,"y":75,"numero":"2"},{"tipo":"ataque","x":50,"y":83,"numero":"3"},
         {"tipo":"ataque","x":18,"y":47,"numero":"5"},{"tipo":"ataque","x":12,"y":54,"numero":"6"},
-        {"tipo":"texto","x":6,"y":48,"texto":"6 · 1 vuelve"},
+        {"tipo":"texto","x":7,"y":66,"texto":"6 · 1 vuelve"},
         {"tipo":"texto","x":12,"y":75,"texto":"Cola fila 2"},
-        {"tipo":"texto","x":90,"y":48,"texto":"6 · 4 lleva el balón"},
+        {"tipo":"texto","x":75,"y":68,"texto":"6 · 4 lleva el balón"},
         {"tipo":"texto","x":66,"y":89,"texto":"Cola fila 1"}
       ],
       "reglas": [
