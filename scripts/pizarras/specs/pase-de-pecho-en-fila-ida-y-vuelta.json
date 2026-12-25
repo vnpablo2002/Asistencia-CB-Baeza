@@ -1,0 +1,89 @@
+{
+  "slug": "pase-de-pecho-en-fila-ida-y-vuelta",
+  "titulo": "Pase de pecho en fila ida y vuelta",
+  "pista": "sin-canasta",
+  "panelesVerticales": true,
+  "leyendaMovimiento": "Desplazamiento",
+  "paneles": [
+    {
+      "titulo": "1–3. Ida: pase y devolución con 1, 2, 3 y 4",
+      "elementos": [
+        {"tipo":"linea","estilo":"pase","puntos":[[20,64],[20,29]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[24,29],[24,64]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[26,70],[76,70]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[91,24],[91,70]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[89,24],[93,24]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[89,70],[93,70]]},
+        {"tipo":"ataque","x":22,"y":24,"numero":"1"},
+        {"tipo":"ataque","x":40,"y":24,"numero":"2"},
+        {"tipo":"ataque","x":58,"y":24,"numero":"3"},
+        {"tipo":"ataque","x":76,"y":24,"numero":"4"},
+        {"tipo":"ataque","x":22,"y":70,"numero":"5"},
+        {"tipo":"balon","x":25.5,"y":70},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[19,29],[17,31]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[25,29],[27,31]]},
+        {"tipo":"texto","x":4,"y":42,"texto":"1 · Pase"},
+        {"tipo":"texto","x":37,"y":53,"texto":"1 · Devuelve"},
+        {"tipo":"texto","x":51,"y":77,"texto":"2–3 · Desplazamiento lateral"},
+        {"tipo":"texto","x":80,"y":48,"texto":"3–4 m"},
+        {"tipo":"texto","x":50,"y":16,"texto":"Receptores · unos 2 m entre ellos"}
+      ],
+      "reglas": [
+        "Cuarto de pista: fila recta de 8–10 m, sin canasta ni conos; un balón por grupo de 5.",
+        "1–4 miran hacia dentro con manos-blanco; 5 comienza frente a 1. Los trazos negros continuos representan las manos y las marcas de distancia.",
+        "1 · 5 pasa de pecho fuerte y recto a 1 y recibe su devolución inmediata. Se dibuja ese intercambio como ejemplo.",
+        "2–3 · 5 se desplaza lateralmente, siempre a 3–4 m de la fila; repite pase y devolución con 2, 3 y 4 en ese orden."
+      ]
+    },
+    {
+      "titulo": "4. Vuelta: pase y devolución con 4, 3, 2 y 1",
+      "elementos": [
+        {"tipo":"linea","estilo":"pase","puntos":[[74,64],[74,29]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[78,29],[78,64]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[72,70],[22,70]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[91,24],[91,70]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[89,24],[93,24]]},
+        {"tipo":"linea","estilo":"limite","trazo":"continuo","puntos":[[89,70],[93,70]]},
+        {"tipo":"ataque","x":22,"y":24,"numero":"1"},
+        {"tipo":"ataque","x":40,"y":24,"numero":"2"},
+        {"tipo":"ataque","x":58,"y":24,"numero":"3"},
+        {"tipo":"ataque","x":76,"y":24,"numero":"4"},
+        {"tipo":"ataque","x":76,"y":70,"numero":"5"},
+        {"tipo":"balon","x":79.5,"y":70},
+        {"tipo":"texto","x":63,"y":42,"texto":"4 · Pase"},
+        {"tipo":"texto","x":63,"y":53,"texto":"4 devuelve"},
+        {"tipo":"texto","x":49,"y":77,"texto":"4 · Vuelta lateral"},
+        {"tipo":"texto","x":89,"y":43,"texto":"3–4 m"},
+        {"tipo":"texto","x":50,"y":16,"texto":"Receptores · unos 2 m entre ellos"}
+      ],
+      "reglas": [
+        "Desde 4, 5 vuelve en sentido contrario: pase de pecho y devolución con 4, 3, 2 y 1, sin cambiar la distancia de 3–4 m.",
+        "Se dibuja el intercambio con 4 como ejemplo. Ida y vuelta suman 8 intercambios: cada uno incluye un pase y su devolución.",
+        "Todos los pases son tensos y rectos, sin parábola; el pasador se desplaza paralelo a la fila."
+      ]
+    },
+    {
+      "titulo": "5. Rotación: entra 5 y sale el siguiente",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[22,65],[22,30]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[26,24],[36,24]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[44,24],[54,24]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[62,24],[72,24]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[80,24],[86,24],[86,70],[29,70]]},
+        {"tipo":"ataque","x":22,"y":24,"numero":"1"},
+        {"tipo":"ataque","x":40,"y":24,"numero":"2"},
+        {"tipo":"ataque","x":58,"y":24,"numero":"3"},
+        {"tipo":"ataque","x":76,"y":24,"numero":"4"},
+        {"tipo":"ataque","x":22,"y":70,"numero":"5"},
+        {"tipo":"balon","x":25.5,"y":70},
+        {"tipo":"texto","x":4,"y":48,"texto":"5 · Entra"},
+        {"tipo":"texto","x":50,"y":16,"texto":"5 · La fila corre un puesto"},
+        {"tipo":"texto","x":58,"y":77,"texto":"5 · Sale 4 con balón"}
+      ],
+      "reglas": [
+        "5 ocupa el puesto de 1; 1, 2 y 3 avanzan un puesto y 4 sale con el balón como nuevo pasador móvil. Las flechas muestran un ejemplo completo de rotación.",
+        "Con 10 o más jugadores se pueden montar dos grupos de 5 en paralelo."
+      ]
+    }
+  ]
+}

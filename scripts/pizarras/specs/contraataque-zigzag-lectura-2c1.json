@@ -1,0 +1,80 @@
+{
+  "slug": "contraataque-zigzag-lectura-2c1",
+  "titulo": "Contraataque en zigzag con lectura: ¿ataco o paso?",
+  "pista": "completa-horizontal",
+  "soloCanastaAtaque": true,
+  "panelesVerticales": true,
+  "leyendaMovimiento": "Carrera",
+  "paneles": [
+    {
+      "titulo": "1–2. Saque de fondo y cruce por detrás",
+      "elementos": [
+        {"tipo":"linea","estilo":"pase","puntos":[[3.5,30],[17,30]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[2.5,34],[9,48],[9,75],[23,75]]},
+        {"tipo":"ataque","x":1.5,"y":30,"numero":"1"},
+        {"tipo":"balon","x":3,"y":36},
+        {"tipo":"ataque","x":19,"y":30,"numero":"2"},
+        {"tipo":"defensa","x":81,"y":50},
+        {"tipo":"cono","x":30,"y":15},{"tipo":"cono","x":45,"y":35},{"tipo":"cono","x":60,"y":15},{"tipo":"cono","x":75,"y":35},
+        {"tipo":"cono","x":30,"y":65},{"tipo":"cono","x":45,"y":85},{"tipo":"cono","x":60,"y":65},{"tipo":"cono","x":75,"y":85},
+        {"tipo":"texto","x":12,"y":23,"texto":"1 · Saque"},
+        {"tipo":"texto","x":11,"y":72,"texto":"2 · Por detrás"},
+        {"tipo":"texto","x":88,"y":29,"texto":"X1"}
+      ],
+      "reglas": [
+        "Pista completa hacia la canasta derecha; un balón por pareja y ocho conos en dos carriles paralelos.",
+        "1 · 1 saca desde el fondo y pasa a 2, adelantado dentro de la pista. X1 espera cerca de la zona contraria.",
+        "2 · Nada más pasar, 1 cruza por detrás de 2 para cambiar de lado sin invadir su carril ni molestar al balón."
+      ]
+    },
+    {
+      "titulo": "3. Zigzag en velocidad por dos carriles",
+      "elementos": [
+        {"tipo":"linea","estilo":"bote","puntos":[[20,30],[30,30],[45,20],[60,30],[75,20]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[20,70],[30,80],[45,70],[60,80],[75,70]]},
+        {"tipo":"ataque","x":18,"y":30,"numero":"2"},
+        {"tipo":"balon","x":19,"y":36},
+        {"tipo":"ataque","x":18,"y":70,"numero":"1"},
+        {"tipo":"defensa","x":83,"y":50},
+        {"tipo":"cono","x":30,"y":15},{"tipo":"cono","x":45,"y":35},{"tipo":"cono","x":60,"y":15},{"tipo":"cono","x":75,"y":35},
+        {"tipo":"cono","x":30,"y":65},{"tipo":"cono","x":45,"y":85},{"tipo":"cono","x":60,"y":65},{"tipo":"cono","x":75,"y":85},
+        {"tipo":"texto","x":39,"y":18,"texto":"3 · 2 bota"},
+        {"tipo":"texto","x":37,"y":89,"texto":"3 · 1 corre"},
+        {"tipo":"texto","x":88,"y":29,"texto":"X1"}
+      ],
+      "reglas": [
+        "2 avanza botando en zigzag por los conos de su carril, con la cabeza levantada; 1 corre sin balón en zigzag por el carril opuesto.",
+        "Los dos carriles están separados: cuatro conos alternados por carril desde campo propio hasta tres cuartos de pista. X1 espera cerca de la zona."
+      ]
+    },
+    {
+      "titulo": "4–5. Lectura 2c1: pase o ataque directo",
+      "elementos": [
+        {"tipo":"linea","estilo":"bote","puntos":[[48,24],[62,24]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[80,40],[70,31]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[48,78],[72,78]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[62,24],[72,78]]},
+        {"tipo":"linea","estilo":"tiro","puntos":[[72,78],[86,70],[94,51]]},
+        {"tipo":"linea","estilo":"bote","puntos":[[62,24],[80,15],[90,30]]},
+        {"tipo":"linea","estilo":"tiro","puntos":[[90,30],[94,48]]},
+        {"tipo":"ataque","x":46,"y":24,"numero":"2"},
+        {"tipo":"balon","x":47,"y":30},
+        {"tipo":"ataque","x":46,"y":78,"numero":"1"},
+        {"tipo":"defensa","x":80,"y":40},
+        {"tipo":"texto","x":57,"y":16,"texto":"4 · 2 avanza"},
+        {"tipo":"texto","x":85,"y":26,"texto":"4 · X1 sale"},
+        {"tipo":"texto","x":59,"y":68,"texto":"5A · Pase tenso"},
+        {"tipo":"texto","x":61,"y":74,"texto":"y recto (sin bombear)"},
+        {"tipo":"texto","x":56,"y":85,"texto":"1 corre"},
+        {"tipo":"texto","x":94,"y":82,"texto":"5A · Bandeja"},
+        {"tipo":"texto","x":87,"y":10,"texto":"5B · Ataca"}
+      ],
+      "reglas": [
+        "4 · X1 sale a defender a 2 y se coloca entre el balón y el aro.",
+        "5A · Si X1 cierra el camino, 2 pasa a 1 en carrera y 1 finaliza con bandeja: pase tenso y recto (sin bombear).",
+        "5B · Si X1 no sale a 2 o se queda con 1, 2 ataca el aro directamente. A y B son alternativas, no movimientos simultáneos.",
+        "Progresión: empezar en 2c0 sin X1; si 1 adelanta a 2, pase; si no, finaliza 2."
+      ]
+    }
+  ]
+}

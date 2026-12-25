@@ -76,5 +76,7 @@ El SVG tiene fondo opaco, título y descripción accesible que enumera posicione
 - En `parada-pivote-y-pase-de-pecho`, dos pistas sin canasta separan la parada y el pivote del pase y la vuelta: dos filas paralelas, un balón por fila; los trazos indican el doble apoyo y las manos, y los arcos azules el pivote.
 - En `transicion-continua-3c1-pase-adelantado`, dos pistas completas horizontales separan el 3c1 de la vuelta: O1, O2 y O3 atacan, X1 defiende y A1, A2 y A3 esperan para salir en sentido contrario. La carrera azul de O2 termina en su posición como defensor.
 - En `pasa-y-corta-en-v-y-pase-de-pecho`, tres medias pistas muestran el desmarque en V y el pase de pecho, la devolución al corte y la rotación por fuera; los trazos junto a los receptores representan las manos-blanco.
+- En `pase-de-pecho-en-fila-ida-y-vuelta`, tres pistas sin canasta separan la ida, la vuelta y la rotación. Los pases de ida y devolución se muestran como ejemplos separados; las marcas negras indican manos y distancia constante de 3–4 m.
+- En `contraataque-zigzag-lectura-2c1`, tres pistas completas horizontales con una sola canasta muestran el saque y cruce por detrás, los dos carriles de conos y las decisiones alternativas del 2c1. El bote es morado, la carrera azul, el pase discontinuo y el tiro rojo.
 
 El generador indica el archivo y la posición del campo si un JSON es inválido. Puede probarse con `node --test tests/pizarras.test.mjs`.
