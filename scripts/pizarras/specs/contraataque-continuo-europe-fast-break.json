@@ -1,0 +1,85 @@
+{
+  "slug": "contraataque-continuo-europe-fast-break",
+  "titulo": "Contraataque continuo: pase en carrera y vuelta al cono (Europe Fast Break)",
+  "pista": "completa-horizontal",
+  "margenIzquierdo": true,
+  "margenDerecho": true,
+  "panelesVerticales": true,
+  "leyendaMovimiento": "Carrera",
+  "paneles": [
+    {
+      "titulo": "1–5. Ida: pase adelantado en carrera y bandeja",
+      "elementos": [
+        {"tipo":"linea","estilo":"bote","puntos":[[8,50],[10,65],[37,65]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[10,15],[57,15]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[37,65],[57,15]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[57,15],[89,15]]},
+        {"tipo":"linea","estilo":"tiro","puntos":[[89,15],[94,48]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[37,65],[58,78],[75,78],[82,68],[91,67],[92,59],[91,48],[88,39],[84,36],[80,39],[79,48],[80,56]]},
+        {"tipo":"ataque","x":8,"y":50,"numero":"J2"},
+        {"tipo":"balon","x":8,"y":43},
+        {"tipo":"ataque","x":37,"y":65,"numero":"J2"},
+        {"tipo":"ataque","x":10,"y":15,"numero":"J1"},
+        {"tipo":"ataque","x":57,"y":15,"numero":"J1"},
+        {"tipo":"ataque","x":89,"y":15,"numero":"J1"},
+        {"tipo":"ataque","x":97,"y":70,"numero":"J5"},
+        {"tipo":"espera","x":-5,"y":45},{"tipo":"espera","x":-5,"y":57},
+        {"tipo":"espera","x":105,"y":70},{"tipo":"espera","x":105,"y":82},
+        {"tipo":"cono","x":16,"y":43},{"tipo":"cono","x":84,"y":50},
+        {"tipo":"texto","x":14,"y":37.5,"texto":"Cono 2"},
+        {"tipo":"texto","x":90,"y":61,"texto":"Cono 1"},
+        {"tipo":"texto","x":-8,"y":35,"texto":"Fila A"},
+        {"tipo":"texto","x":108,"y":63,"texto":"Fila B"},
+        {"tipo":"texto","x":35,"y":10,"texto":"2 · J1 esprinta"},
+        {"tipo":"texto","x":33,"y":73,"texto":"1 · J2 bota"},
+        {"tipo":"texto","x":39,"y":30,"texto":"3 · Pase adelantado"},
+        {"tipo":"texto","x":89,"y":30,"texto":"4 · Bandeja"},
+        {"tipo":"texto","x":62,"y":83,"texto":"5 · J2 rodea el cono"}
+      ],
+      "reglas": [
+        "Fila A bajo la canasta sur (izquierda): J2 sale con el balón. J1 espera abierto; J5 encabeza la fila B en el fondo norte (derecha).",
+        "J2 bota por el centro; J1 esprinta por banda. Pase de pecho tenso y adelantado alrededor de medio campo para recibir en carrera sin frenarse.",
+        "J1 finaliza con bandeja. Nada más pasar, J2 esprinta y rodea el Cono 1 para cambiar de dirección.",
+        "Los círculos repetidos de J1 y J2 representan posiciones sucesivas, no jugadores adicionales. Un balón y dos conos."
+      ]
+    },
+    {
+      "titulo": "6–9. Vuelta continua: rebote, pase y rotación",
+      "elementos": [
+        {"tipo":"linea","estilo":"bote","puntos":[[92,50],[90,35],[63,35]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[90,85],[43,85]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[63,35],[43,85]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[43,85],[11,85]]},
+        {"tipo":"linea","estilo":"tiro","puntos":[[11,85],[6,52]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[63,35],[42,22],[25,22],[14,27],[8,33],[7,43],[8,54],[12,60],[18,60],[23,54],[24,44],[23,34],[20,29],[17,29]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[94,25],[98,12],[100,12]]},
+        {"tipo":"ataque","x":92,"y":50,"numero":"J5"},
+        {"tipo":"balon","x":92,"y":57},
+        {"tipo":"ataque","x":63,"y":35,"numero":"J5"},
+        {"tipo":"ataque","x":90,"y":85,"numero":"J2"},
+        {"tipo":"ataque","x":43,"y":85,"numero":"J2"},
+        {"tipo":"ataque","x":11,"y":85,"numero":"J2"},
+        {"tipo":"ataque","x":94,"y":25,"numero":"J1"},
+        {"tipo":"espera","x":-5,"y":18},{"tipo":"espera","x":-5,"y":30},
+        {"tipo":"espera","x":105,"y":24},{"tipo":"espera","x":105,"y":36},
+        {"tipo":"cono","x":16,"y":43},{"tipo":"cono","x":84,"y":50},
+        {"tipo":"texto","x":14,"y":37.5,"texto":"Cono 2"},
+        {"tipo":"texto","x":90,"y":61,"texto":"Cono 1"},
+        {"tipo":"texto","x":-8,"y":10,"texto":"Fila A"},
+        {"tipo":"texto","x":108,"y":45,"texto":"Fila B"},
+        {"tipo":"texto","x":68,"y":29,"texto":"7 · J5 bota"},
+        {"tipo":"texto","x":65,"y":96,"texto":"8 · J2 esprinta"},
+        {"tipo":"texto","x":60,"y":72,"texto":"9 · Pase adelantado"},
+        {"tipo":"texto","x":12,"y":75,"texto":"9 · Bandeja"},
+        {"tipo":"texto","x":38,"y":17,"texto":"9 · J5 rodea el cono"},
+        {"tipo":"texto","x":94,"y":18,"texto":"6 · J1 a la fila"}
+      ],
+      "reglas": [
+        "Tras su bandeja, J1 va al final de la fila B; J5, primero de esa fila, recoge el rebote y sale botando por el centro hacia la canasta sur.",
+        "J2, tras rodear el Cono 1, esprinta abierto por banda. J5 pasa de pecho tenso y adelantado alrededor de medio campo; J2 recibe sin frenarse y entra a canasta.",
+        "Nada más pasar, J5 esprinta y rodea el Cono 2 para enlazar el siguiente contraataque. Quien tira la bandeja pasa al final de la fila de ese fondo.",
+        "Los círculos repetidos de J2 y J5 representan posiciones sucesivas, no jugadores adicionales. Un balón y dos conos."
+      ]
+    }
+  ]
+}
