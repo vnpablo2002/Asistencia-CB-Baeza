@@ -38,10 +38,10 @@
     {
       "titulo": "4–8. Apertura, pase adelantado y bandeja",
       "elementos": [
-        {"tipo":"linea","estilo":"pase","puntos":[[12,35],[26,9]]},
-        {"tipo":"linea","estilo":"movimiento","puntos":[[25,50],[70,50]]},
-        {"tipo":"linea","estilo":"pase","puntos":[[26,9],[70,50]]},
-        {"tipo":"linea","estilo":"movimiento","puntos":[[70,50],[87,30]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[12,35],[24.9366,10.9748]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[25,50],[68.5,50]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[26,9],[68.6579,48.7494]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[70,50],[85.731,31.4929]]},
         {"tipo":"linea","estilo":"tiro","puntos":[[87,30],[94.4,50]]},
         {"tipo":"ataque","x":12,"y":35,"numero":"R"},
         {"tipo":"balon","x":9.5,"y":35},
