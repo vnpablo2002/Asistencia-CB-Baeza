@@ -1,0 +1,71 @@
+{
+  "slug": "desmarcate-para-el-pase-de-apertura-y-pasa-adelante",
+  "titulo": "Desmárcate para el pase de apertura y pasa adelante",
+  "pista": "completa-horizontal",
+  "margenIzquierdo": true,
+  "panelesVerticales": true,
+  "leyendaMovimiento": "Carrera / giro",
+  "paneles": [
+    {
+      "titulo": "1–3. Tiro, rebote y desmarque",
+      "elementos": [
+        {"tipo":"linea","estilo":"tiro","puntos":[[18,60],[15,66],[8,65],[5.6,50]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[9,50],[12,45],[12,35]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[21,28],[26,29],[26,9]]},
+        {"tipo":"entrenador","x":18,"y":60},
+        {"tipo":"balon","x":18,"y":68},
+        {"tipo":"ataque","x":9,"y":50,"numero":"R"},
+        {"tipo":"ataque","x":21,"y":28,"numero":"A"},
+        {"tipo":"defensa","x":21,"y":16},
+        {"tipo":"ataque","x":25,"y":50,"numero":"C"},
+        {"tipo":"espera","x":-5,"y":50},
+        {"tipo":"espera","x":-5,"y":62},
+        {"tipo":"espera","x":-5,"y":74},
+        {"tipo":"texto","x":-9,"y":42,"texto":"Fila"},
+        {"tipo":"texto","x":19,"y":10,"texto":"D"},
+        {"tipo":"texto","x":26,"y":5,"texto":"3 · ¡Balón!"},
+        {"tipo":"texto","x":28,"y":18,"texto":"3"},
+        {"tipo":"texto","x":9,"y":40,"texto":"2"},
+        {"tipo":"texto","x":9,"y":72,"texto":"1 · Tiro"}
+      ],
+      "reglas": [
+        "E tira desde dentro de la zona. R coge el rebote con las dos manos, cae sobre los dos pies y se gira hacia la banda de A.",
+        "A se quita a D con una finta y sale a la banda: de espaldas a la línea lateral, pide «¡balón!». C espera en la cabeza de la zona.",
+        "D solo defiende a A: a medio ritmo las primeras veces y después a tope. Juega el pase con las manos, sin empujar ni agarrar.",
+        "El siguiente grupo espera detrás del fondo hasta que el aro quede libre. Un balón; sin conos."
+      ]
+    },
+    {
+      "titulo": "4–8. Apertura, pase adelantado y bandeja",
+      "elementos": [
+        {"tipo":"linea","estilo":"pase","puntos":[[12,35],[26,9]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[25,50],[70,50]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[26,9],[70,50]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[70,50],[87,30]]},
+        {"tipo":"linea","estilo":"tiro","puntos":[[87,30],[94.4,50]]},
+        {"tipo":"ataque","x":12,"y":35,"numero":"R"},
+        {"tipo":"balon","x":9.5,"y":35},
+        {"tipo":"ataque","x":26,"y":9,"numero":"A"},
+        {"tipo":"defensa","x":21,"y":23},
+        {"tipo":"ataque","x":25,"y":50,"numero":"C"},
+        {"tipo":"ataque","x":70,"y":50,"numero":"C"},
+        {"tipo":"ataque","x":87,"y":30,"numero":"C"},
+        {"tipo":"espera","x":-5,"y":50},
+        {"tipo":"espera","x":-5,"y":62},
+        {"tipo":"espera","x":-5,"y":74},
+        {"tipo":"texto","x":-9,"y":42,"texto":"Fila · 8"},
+        {"tipo":"texto","x":23,"y":23,"texto":"D"},
+        {"tipo":"texto","x":15,"y":23,"texto":"4"},
+        {"tipo":"texto","x":37,"y":47,"texto":"5"},
+        {"tipo":"texto","x":38,"y":17,"texto":"6"},
+        {"tipo":"texto","x":95,"y":40,"texto":"7"}
+      ],
+      "reglas": [
+        "4 · R pasa de pecho, tenso, a A. 5 · En cuanto hay rebote, C esprinta hacia la canasta contraria.",
+        "6 · A recibe de cara a la pista y pasa tenso por delante de C. 7 · C recibe en carrera y termina con bandeja.",
+        "8 · Rotación: R pasa a A; A a D; D a C; C al final de la fila. Repetir por el otro lado.",
+        "Los círculos repetidos de C representan posiciones sucesivas, no jugadores adicionales. El siguiente grupo espera detrás del fondo hasta que el aro quede libre."
+      ]
+    }
+  ]
+}
