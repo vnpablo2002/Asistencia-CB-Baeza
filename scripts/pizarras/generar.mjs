@@ -46,14 +46,18 @@ export function validarSpec(spec, nombreArchivo) {
   if (nombreArchivo && spec.slug !== nombreArchivo) throw new Error(`slug: ${spec.slug} no coincide con el nombre del archivo ${nombreArchivo}.json.`);
   texto(spec.titulo, 'titulo');
   if (!['media', 'completa', 'completa-horizontal', 'sin-canasta'].includes(spec.pista)) throw new Error('pista: debe ser media, completa, completa-horizontal o sin-canasta.');
-  if (spec.margenIzquierdo !== undefined && (typeof spec.margenIzquierdo !== 'boolean' || (spec.margenIzquierdo && spec.pista !== 'completa-horizontal'))) throw new Error('margenIzquierdo: solo se admite como booleano en pista completa horizontal.');
-  if (spec.margenDerecho !== undefined && (typeof spec.margenDerecho !== 'boolean' || (spec.margenDerecho && spec.pista !== 'completa-horizontal'))) throw new Error('margenDerecho: solo se admite como booleano en pista completa horizontal.');
+  if (spec.margenIzquierdo !== undefined && (typeof spec.margenIzquierdo !== 'boolean' || (spec.margenIzquierdo && !['completa-horizontal', 'sin-canasta'].includes(spec.pista)))) throw new Error('margenIzquierdo: solo se admite como booleano en pista completa horizontal o sin canasta.');
+  if (spec.margenDerecho !== undefined && (typeof spec.margenDerecho !== 'boolean' || (spec.margenDerecho && !['completa-horizontal', 'sin-canasta'].includes(spec.pista)))) throw new Error('margenDerecho: solo se admite como booleano en pista completa horizontal o sin canasta.');
   if (spec.panelesVerticales !== undefined && typeof spec.panelesVerticales !== 'boolean') throw new Error('panelesVerticales: debe ser booleano.');
   if (spec.soloCanastaAtaque !== undefined && (typeof spec.soloCanastaAtaque !== 'boolean' || (spec.soloCanastaAtaque && spec.pista !== 'completa-horizontal'))) throw new Error('soloCanastaAtaque: solo se admite como booleano en pista completa horizontal.');
   if (spec.carreraDiscontinua !== undefined && typeof spec.carreraDiscontinua !== 'boolean') throw new Error('carreraDiscontinua: debe ser booleano.');
   if (spec.leyendaMovimiento !== undefined) {
     texto(spec.leyendaMovimiento, 'leyendaMovimiento');
     if (Array.from(spec.leyendaMovimiento).length > 16 || /[\r\n]/.test(spec.leyendaMovimiento)) throw new Error('leyendaMovimiento: máximo 16 caracteres en una línea.');
+  }
+  if (spec.leyendaExtra !== undefined) {
+    if (!Array.isArray(spec.leyendaExtra)) throw new Error('leyendaExtra: se esperaba una lista.');
+    spec.leyendaExtra.forEach((entrada, i) => texto(entrada, `leyendaExtra[${i}]`));
   }
   if (!Array.isArray(spec.paneles) || spec.paneles.length < 1 || spec.paneles.length > 3) throw new Error('paneles: se requieren de uno a tres paneles.');
   spec.paneles.forEach((panel, i) => {
@@ -278,8 +282,9 @@ export function renderizarSvg(spec) {
   const inicioPaneles = 60 + titulo.length * 44;
   const filas = Math.ceil(spec.paneles.length / columnas);
   const inicioLeyenda = inicioPaneles + filas * altoPanel + (filas - 1) * separacion + 60;
-  const alto = Math.ceil(inicioLeyenda + 133 + (hayEspera ? 45 : 0));
-  const descripcion = `Pizarra de ${spec.pista === 'sin-canasta' ? 'pista sin canasta' : spec.pista === 'media' ? 'media pista' : horizontal ? 'pista completa horizontal' : 'pista completa'}${spec.soloCanastaAtaque ? ', con una sola canasta de ataque a la derecha' : ''}. Coordenadas de 0 a 100 desde la esquina superior izquierda de cada pista${margenIzquierdo ? ', con margen izquierdo hasta -10' : ''}${margenDerecho ? ', con margen derecho hasta 110' : ''}. ${spec.paneles.map(p => `${p.titulo}: ${p.elementos.map(describirElemento).join('; ')}. ${(p.reglas || []).join(' ')}`).join(' ')}`;
+  const leyendaExtra = (spec.leyendaExtra || []).flatMap(entrada => partir(entrada, 85));
+  const alto = Math.ceil(inicioLeyenda + 133 + (hayEspera ? 45 : 0) + leyendaExtra.length * 30);
+  const descripcion = `Pizarra de ${spec.pista === 'sin-canasta' ? 'pista sin canasta' : spec.pista === 'media' ? 'media pista' : horizontal ? 'pista completa horizontal' : 'pista completa'}${spec.soloCanastaAtaque ? ', con una sola canasta de ataque a la derecha' : ''}. Coordenadas de 0 a 100 desde la esquina superior izquierda de cada pista${margenIzquierdo ? ', con margen izquierdo hasta -10' : ''}${margenDerecho ? ', con margen derecho hasta 110' : ''}. ${spec.paneles.map(p => `${p.titulo}: ${p.elementos.map(describirElemento).join('; ')}. ${(p.reglas || []).join(' ')}`).join(' ')}${leyendaExtra.length ? ' Leyenda: ' + leyendaExtra.join(' ') : ''}`;
   const paneles = spec.paneles.map((panel, i) => {
     const fila = Math.floor(i / columnas);
     // Si sobra un único panel en la última fila, se centra.
@@ -312,7 +317,7 @@ export function renderizarSvg(spec) {
   ${textoLineas(titulo, margen, 54, 'titulo', 44)}
   ${paneles}
   <text x="${margen}" y="${inicioLeyenda}" class="leyenda-titulo">Leyenda</text>
-  ${leyenda(margen, inicioLeyenda + 34, spec.carreraDiscontinua, hayEspera, spec.leyendaMovimiento)}
+  ${leyenda(margen, inicioLeyenda + 34, spec.carreraDiscontinua, hayEspera, spec.leyendaMovimiento)}${leyendaExtra.length ? '\n  ' + textoLineas(leyendaExtra, margen, inicioLeyenda + 133 + (hayEspera ? 45 : 0), 'regla', 30) : ''}
 </svg>\n` };
 }
 

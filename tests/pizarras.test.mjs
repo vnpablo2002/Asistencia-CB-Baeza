@@ -191,6 +191,31 @@ test('filas de espera caben detrás de ambos fondos y aparecen en la leyenda', (
   spec.pista = 'media';
   assert.throws(() => validarSpec(spec), /margenIzquierdo/);
 });
+test('pista sin canasta admite personas fuera de ambas bandas y amplía la leyenda', () => {
+  const spec = ficha();
+  spec.pista = 'sin-canasta';
+  spec.margenIzquierdo = true;
+  spec.margenDerecho = true;
+  spec.paneles[0].elementos = [
+    { tipo: 'entrenador', x: -7, y: 50 },
+    { tipo: 'ataque', x: 107, y: 50, numero: 'B', color: 'rojo' }
+  ];
+  const normal = renderizarSvg(spec);
+  spec.leyendaExtra = ['El equipo B lleva peto rojo.'];
+  const ampliado = renderizarSvg(spec);
+  const imagen = new Resvg(ampliado.svg).render();
+  const pixel = (x, y) => [...imagen.pixels.subarray((y * imagen.width + x) * 4, (y * imagen.width + x) * 4 + 3)];
+  assert.deepEqual(pixel(165, 522), [23, 101, 83]);
+  assert.deepEqual(pixel(1034, 522), [165, 32, 50]);
+  assert.equal(ampliado.alto, normal.alto + 30);
+  assert.match(ampliado.svg, /El equipo B lleva peto rojo\./);
+  spec.leyendaExtra = [''];
+  assert.throws(() => validarSpec(spec), /leyendaExtra/);
+  spec.leyendaExtra = [];
+  spec.margenDerecho = false;
+  assert.throws(() => validarSpec(spec), /entre -10 y 100/);
+});
+
 
 test('margen exterior y carril tenue se representan sin invadir la pista', () => {
   const spec = ficha();

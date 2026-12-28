@@ -1,0 +1,107 @@
+{
+  "slug": "juego-del-pase-de-salida-a-la-banda",
+  "titulo": "Juego del pase de salida: recupera y abre a la banda",
+  "pista": "sin-canasta",
+  "margenIzquierdo": true,
+  "margenDerecho": true,
+  "panelesVerticales": true,
+  "leyendaMovimiento": "Carrera",
+  "leyendaExtra": [
+    "Círculo azul: equipo A; círculo rojo: equipo B. Ambos atacan y defienden.",
+    "Corona de chinos: un paso grande alrededor del cono objetivo. Punto negro: puesto de apoyo.",
+    "E: entrenador; balón junto a E: repuesto. Las cifras identifican a cada jugador."
+  ],
+  "paneles": [
+    {
+      "titulo": "1–2. Inicio y ataque de A",
+      "elementos": [
+        {"tipo":"circulo-chinos","x":25,"y":14.3},{"tipo":"circulo-chinos","x":75,"y":14.3},
+        {"tipo":"circulo-chinos","x":25,"y":85.7},{"tipo":"circulo-chinos","x":75,"y":85.7},
+        {"tipo":"linea","estilo":"pase","puntos":[[6,70],[27.326,62.891]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[30,62],[43.953,48.047]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[46,46],[70.489,20.587]]},
+        {"tipo":"cono","x":25,"y":14.3},{"tipo":"cono","x":75,"y":14.3},
+        {"tipo":"cono","x":25,"y":85.7},{"tipo":"cono","x":75,"y":85.7},
+        {"tipo":"ataque","x":30,"y":62,"numero":"A1"},{"tipo":"ataque","x":72.5,"y":18.5,"numero":"A2"},
+        {"tipo":"ataque","x":46,"y":46,"numero":"A3"},{"tipo":"ataque","x":75,"y":72,"numero":"A4"},
+        {"tipo":"ataque","x":6,"y":70,"numero":"A5"},{"tipo":"ataque","x":6,"y":25,"numero":"A6"},
+        {"tipo":"ataque","x":25,"y":24,"numero":"B1","color":"rojo"},{"tipo":"ataque","x":58,"y":62,"numero":"B2","color":"rojo"},
+        {"tipo":"ataque","x":50,"y":32,"numero":"B3","color":"rojo"},{"tipo":"ataque","x":83,"y":16,"numero":"B4","color":"rojo"},
+        {"tipo":"ataque","x":94,"y":70,"numero":"B5","color":"rojo"},{"tipo":"ataque","x":94,"y":25,"numero":"B6","color":"rojo"},
+        {"tipo":"entrenador","x":-7,"y":48},{"tipo":"balon","x":-7,"y":55},{"tipo":"balon","x":10,"y":76},
+        {"tipo":"texto","x":0,"y":28,"texto":"•"},{"tipo":"texto","x":0,"y":73,"texto":"•"},
+        {"tipo":"texto","x":100,"y":28,"texto":"•"},{"tipo":"texto","x":100,"y":73,"texto":"•"},
+        {"tipo":"texto","x":25,"y":5,"texto":"Cono B"},{"tipo":"texto","x":75,"y":5,"texto":"Cono B"},
+        {"tipo":"texto","x":25,"y":97,"texto":"Cono A"},{"tipo":"texto","x":75,"y":97,"texto":"Cono A"},
+        {"tipo":"texto","x":17,"y":62,"texto":"1"},{"tipo":"texto","x":33,"y":51,"texto":"2"},
+        {"tipo":"texto","x":59,"y":33,"texto":"2"},{"tipo":"texto","x":62,"y":16,"texto":"Punto"}
+      ],
+      "reglas": [
+        "1 · A5 pasa dentro a A1. A ataca los conos de B, situados a 2 m de la línea de medio campo.",
+        "2 · A1 pasa a A3 y A3 a A2; A2 toca con el balón un cono de B: punto. Bote limitado.",
+        "Los conos de A están a 2 m de la línea de fondo. Hay cuatro dentro y dos apoyos por equipo."
+      ]
+    },
+    {
+      "titulo": "3. Recuperación y primer pase a la banda",
+      "elementos": [
+        {"tipo":"circulo-chinos","x":25,"y":14.3},{"tipo":"circulo-chinos","x":75,"y":14.3},
+        {"tipo":"circulo-chinos","x":25,"y":85.7},{"tipo":"circulo-chinos","x":75,"y":85.7},
+        {"tipo":"linea","estilo":"pase","puntos":[[30,62],[55.2,62]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[58,62],[91.258,69.391]]},
+        {"tipo":"cono","x":25,"y":14.3},{"tipo":"cono","x":75,"y":14.3},
+        {"tipo":"cono","x":25,"y":85.7},{"tipo":"cono","x":75,"y":85.7},
+        {"tipo":"ataque","x":30,"y":62,"numero":"A1"},{"tipo":"ataque","x":69,"y":24,"numero":"A2"},
+        {"tipo":"ataque","x":46,"y":46,"numero":"A3"},{"tipo":"ataque","x":75,"y":76,"numero":"A4"},
+        {"tipo":"ataque","x":6,"y":70,"numero":"A5"},{"tipo":"ataque","x":6,"y":25,"numero":"A6"},
+        {"tipo":"ataque","x":25,"y":24,"numero":"B1","color":"rojo"},{"tipo":"ataque","x":58,"y":62,"numero":"B2","color":"rojo"},
+        {"tipo":"ataque","x":50,"y":32,"numero":"B3","color":"rojo"},{"tipo":"ataque","x":83,"y":16,"numero":"B4","color":"rojo"},
+        {"tipo":"ataque","x":94,"y":70,"numero":"B5","color":"rojo"},{"tipo":"ataque","x":94,"y":25,"numero":"B6","color":"rojo"},
+        {"tipo":"entrenador","x":-7,"y":48},{"tipo":"balon","x":-7,"y":55},{"tipo":"balon","x":58,"y":56},
+        {"tipo":"texto","x":0,"y":28,"texto":"•"},{"tipo":"texto","x":0,"y":73,"texto":"•"},
+        {"tipo":"texto","x":100,"y":28,"texto":"•"},{"tipo":"texto","x":100,"y":73,"texto":"•"},
+        {"tipo":"texto","x":25,"y":5,"texto":"Cono B"},{"tipo":"texto","x":75,"y":5,"texto":"Cono B"},
+        {"tipo":"texto","x":25,"y":97,"texto":"Cono A"},{"tipo":"texto","x":75,"y":97,"texto":"Cono A"},
+        {"tipo":"texto","x":42,"y":58,"texto":"3 · Intercepta"},{"tipo":"texto","x":78,"y":63,"texto":"3 · Pase"}
+      ],
+      "reglas": [
+        "3 · B2 intercepta un pase de A. Al recuperar, el primer pase va siempre, tenso, a un apoyo de banda: B5.",
+        "Los defensores no tocan al jugador con balón y se mantienen a un paso grande de los conos que defienden."
+      ]
+    },
+    {
+      "titulo": "4–6. Devolución, cambio de apoyo y ataque de B",
+      "elementos": [
+        {"tipo":"circulo-chinos","x":25,"y":14.3},{"tipo":"circulo-chinos","x":75,"y":14.3},
+        {"tipo":"circulo-chinos","x":25,"y":85.7},{"tipo":"circulo-chinos","x":75,"y":85.7},
+        {"tipo":"linea","estilo":"pase","puntos":[[94,70],[62.161,41.907]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[94,70],[84.422,52.585]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[37,62],[45,72],[89,72],[98,80],[98,73],[99,70.8]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[60,40],[64.276,57.102]]},
+        {"tipo":"cono","x":25,"y":14.3},{"tipo":"cono","x":75,"y":14.3},
+        {"tipo":"cono","x":25,"y":85.7},{"tipo":"cono","x":75,"y":85.7},
+        {"tipo":"ataque","x":24,"y":56,"numero":"A1"},{"tipo":"ataque","x":69,"y":24,"numero":"A2"},
+        {"tipo":"ataque","x":38,"y":42,"numero":"A3"},{"tipo":"ataque","x":83,"y":85,"numero":"A4"},
+        {"tipo":"ataque","x":6,"y":70,"numero":"A5"},{"tipo":"ataque","x":6,"y":25,"numero":"A6"},
+        {"tipo":"ataque","x":25,"y":24,"numero":"B1","color":"rojo"},{"tipo":"ataque","x":37,"y":62,"numero":"B2","color":"rojo"},
+        {"tipo":"ataque","x":60,"y":40,"numero":"B3","color":"rojo"},{"tipo":"ataque","x":65,"y":60,"numero":"B4","color":"rojo"},
+        {"tipo":"ataque","x":94,"y":70,"numero":"B5","color":"rojo"},{"tipo":"ataque","x":83,"y":50,"numero":"B5","color":"rojo"},
+        {"tipo":"ataque","x":94,"y":25,"numero":"B6","color":"rojo"},
+        {"tipo":"entrenador","x":-7,"y":48},{"tipo":"balon","x":-7,"y":55},{"tipo":"balon","x":97,"y":65},
+        {"tipo":"texto","x":0,"y":28,"texto":"•"},{"tipo":"texto","x":0,"y":73,"texto":"•"},
+        {"tipo":"texto","x":100,"y":28,"texto":"•"},{"tipo":"texto","x":100,"y":71,"texto":"•"},
+        {"tipo":"texto","x":25,"y":5,"texto":"Cono B"},{"tipo":"texto","x":75,"y":5,"texto":"Cono B"},
+        {"tipo":"texto","x":25,"y":97,"texto":"Cono A"},{"tipo":"texto","x":75,"y":97,"texto":"Cono A"},
+        {"tipo":"texto","x":75,"y":51,"texto":"4"},{"tipo":"texto","x":89,"y":58,"texto":"4"},
+        {"tipo":"texto","x":62,"y":78,"texto":"4 · B2 al apoyo"},{"tipo":"texto","x":56,"y":51,"texto":"5"}
+      ],
+      "reglas": [
+        "4 · B5 devuelve el balón dentro a B3 y entra en pista; B2 sale al puesto de apoyo que dejó B5.",
+        "5 · B ataca los conos de A. 6 · Tras punto, se reanuda desde la línea de fondo del equipo que encajó.",
+        "Al dejar de botar: pivote y pase; nadie corre con el balón. Rondas de 3–4 minutos; cambia la pareja que empieza de apoyo.",
+        "Con 8–10 jugadores: 3 dentro por equipo. Un balón de juego y otro de repuesto junto al entrenador.",
+        "Los dos círculos B5 muestran posiciones sucesivas, no jugadores adicionales."
+      ]
+    }
+  ]
+}
