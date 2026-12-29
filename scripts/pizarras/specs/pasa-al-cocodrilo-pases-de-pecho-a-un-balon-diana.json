@@ -1,0 +1,83 @@
+{
+  "slug": "pasa-al-cocodrilo-pases-de-pecho-a-un-balon-diana",
+  "titulo": "Pasa al cocodrilo: empuja el balón diana con pases de pecho",
+  "pista": "sin-canasta",
+  "panelesVerticales": true,
+  "leyendaMovimiento": "Carrera",
+  "leyendaExtra": [
+    "Azul: equipo A; rojo: equipo B. D morada: balón blando de otro color, el cocodrilo.",
+    "Flecha azul desde D: desplazamiento o reposición del cocodrilo. Los círculos repetidos son posiciones sucesivas."
+  ],
+  "paneles": [
+    {
+      "titulo": "1. A la señal: pases de pecho a la diana",
+      "elementos": [
+        {"tipo":"linea","estilo":"limite","puntos":[[25,6],[25,94]]},
+        {"tipo":"linea","estilo":"limite","puntos":[[75,6],[75,94]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[17.4,38.8],[47.6,49.2]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[82.6,61.2],[52.4,50.8]]},
+        {"tipo":"cono","x":25,"y":8},{"tipo":"cono","x":25,"y":92},
+        {"tipo":"cono","x":75,"y":8},{"tipo":"cono","x":75,"y":92},
+        {"tipo":"ataque","x":15,"y":15,"numero":"A1"},{"tipo":"ataque","x":15,"y":38,"numero":"A2"},
+        {"tipo":"ataque","x":15,"y":62,"numero":"A3"},{"tipo":"ataque","x":15,"y":85,"numero":"A4"},
+        {"tipo":"ataque","x":85,"y":15,"numero":"B1","color":"rojo"},{"tipo":"ataque","x":85,"y":38,"numero":"B2","color":"rojo"},
+        {"tipo":"ataque","x":85,"y":62,"numero":"B3","color":"rojo"},{"tipo":"ataque","x":85,"y":85,"numero":"B4","color":"rojo"},
+        {"tipo":"balon","x":11,"y":15},{"tipo":"balon","x":11,"y":38},{"tipo":"balon","x":11,"y":62},{"tipo":"balon","x":11,"y":85},
+        {"tipo":"balon","x":89,"y":15},{"tipo":"balon","x":89,"y":38},{"tipo":"balon","x":89,"y":62},{"tipo":"balon","x":89,"y":85},
+        {"tipo":"ataque","x":50,"y":50,"numero":"D","color":"secundario"},
+        {"tipo":"entrenador","x":50,"y":5},
+        {"tipo":"texto","x":50,"y":15,"texto":"≥ 8 m entre líneas"},
+        {"tipo":"texto","x":29,"y":23,"texto":"A"},{"tipo":"texto","x":71,"y":23,"texto":"B"},
+        {"tipo":"texto","x":33,"y":36,"texto":"1 · Pase"},{"tipo":"texto","x":67,"y":68,"texto":"1 · Pase"},
+        {"tipo":"texto","x":50,"y":60,"texto":"Cocodrilo"}
+      ],
+      "reglas": [
+        "Media pista o fondo, sin canasta: dos líneas de conos paralelas separadas al menos 8 m.",
+        "Dos equipos de 4–8, cada jugador con un balón; D es un balón ligero y blando de otro color, en el centro. E dirige desde la banda.",
+        "1 · Ambos equipos lanzan desde detrás de su línea: pase de pecho o picado, siempre a D y nunca a una persona."
+      ]
+    },
+    {
+      "titulo": "2–3. Desplazamiento, recogida y vuelta",
+      "elementos": [
+        {"tipo":"linea","estilo":"limite","puntos":[[25,6],[25,94]]},
+        {"tipo":"linea","estilo":"limite","puntos":[[75,6],[75,94]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[52.6,50],[68,50]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[17.5,26],[31,26]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[30.5,35],[17.5,35]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[82.5,74],[69,74]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[69.5,83],[82.5,83]]},
+        {"tipo":"cono","x":25,"y":8},{"tipo":"cono","x":25,"y":92},{"tipo":"cono","x":75,"y":8},{"tipo":"cono","x":75,"y":92},
+        {"tipo":"ataque","x":15,"y":26,"numero":"A1"},{"tipo":"ataque","x":33,"y":35,"numero":"A1"},
+        {"tipo":"ataque","x":85,"y":74,"numero":"B1","color":"rojo"},{"tipo":"ataque","x":67,"y":83,"numero":"B1","color":"rojo"},
+        {"tipo":"balon","x":33,"y":26},{"tipo":"balon","x":67,"y":74},
+        {"tipo":"ataque","x":50,"y":50,"numero":"D","color":"secundario"},{"tipo":"entrenador","x":50,"y":5},
+        {"tipo":"texto","x":50,"y":17,"texto":"3 · Recoge y vuelve"},
+        {"tipo":"texto","x":50,"y":43,"texto":"2 · Hacia B"},
+        {"tipo":"texto","x":50,"y":92,"texto":"3 · Recoge y vuelve"}
+      ],
+      "reglas": [
+        "2 · Los impactos desplazan D hacia el equipo que recibe menos; aquí se mueve hacia B.",
+        "3 · Tras lanzar, cada jugador recoge el balón suelto más cercano en su lado de D y vuelve detrás de su línea. Se muestra un ejemplo por equipo."
+      ]
+    },
+    {
+      "titulo": "4. Punto y reposición",
+      "elementos": [
+        {"tipo":"linea","estilo":"limite","puntos":[[25,6],[25,94]]},
+        {"tipo":"linea","estilo":"limite","puntos":[[75,6],[75,94]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[77.5,50],[52.5,50]]},
+        {"tipo":"cono","x":25,"y":8},{"tipo":"cono","x":25,"y":92},{"tipo":"cono","x":75,"y":8},{"tipo":"cono","x":75,"y":92},
+        {"tipo":"ataque","x":15,"y":25,"numero":"A1"},{"tipo":"ataque","x":15,"y":45,"numero":"A2"},{"tipo":"ataque","x":15,"y":65,"numero":"A3"},{"tipo":"ataque","x":15,"y":85,"numero":"A4"},
+        {"tipo":"ataque","x":92,"y":25,"numero":"B1","color":"rojo"},{"tipo":"ataque","x":92,"y":45,"numero":"B2","color":"rojo"},{"tipo":"ataque","x":92,"y":65,"numero":"B3","color":"rojo"},{"tipo":"ataque","x":92,"y":85,"numero":"B4","color":"rojo"},
+        {"tipo":"ataque","x":80,"y":50,"numero":"D","color":"secundario"},{"tipo":"ataque","x":50,"y":50,"numero":"D","color":"secundario"},
+        {"tipo":"entrenador","x":50,"y":5},
+        {"tipo":"texto","x":52,"y":38,"texto":"4 · Reposición"},{"tipo":"texto","x":80,"y":62,"texto":"4 · Punto A"}
+      ],
+      "reglas": [
+        "4 · Cuando D cruza la línea B, punto para A; se coloca de nuevo en el centro.",
+        "Partidas de unos 2 minutos o a 3 puntos. No se lanza a personas."
+      ]
+    }
+  ]
+}

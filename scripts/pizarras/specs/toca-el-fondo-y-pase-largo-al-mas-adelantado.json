@@ -1,0 +1,75 @@
+{
+  "slug": "toca-el-fondo-y-pase-largo-al-mas-adelantado",
+  "titulo": "Toca el fondo, gira y pase largo al más adelantado",
+  "pista": "completa-horizontal",
+  "panelesVerticales": true,
+  "leyendaMovimiento": "Carrera",
+  "leyendaExtra": [
+    "P: pasador; C1, C2 y C3: corredores. Círculos repetidos: posiciones sucesivas, no jugadores adicionales.",
+    "Morado en zigzag: bote. Arco azul junto a P: pivote; flecha roja doble: entrada."
+  ],
+  "paneles": [
+    {
+      "titulo": "1–2. Bote al fondo y carreras simultáneas",
+      "elementos": [
+        {"tipo":"linea","estilo":"bote","zigzag":true,"puntos":[[19.4,60],[16.5,56],[13.5,64],[10.5,56],[7.5,64],[4.5,60],[0.2,60]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[3.4,17],[43.6,17]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[3.4,45],[68.6,45]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[3.4,83],[48.6,83]]},
+        {"tipo":"ataque","x":20.7,"y":60,"numero":"P"},{"tipo":"balon","x":20.7,"y":68},
+        {"tipo":"ataque","x":2,"y":17,"numero":"C1"},{"tipo":"ataque","x":2,"y":45,"numero":"C2"},{"tipo":"ataque","x":2,"y":83,"numero":"C3"},
+        {"tipo":"ataque","x":45,"y":17,"numero":"C1"},{"tipo":"ataque","x":70,"y":45,"numero":"C2"},{"tipo":"ataque","x":50,"y":83,"numero":"C3"},
+        {"tipo":"texto","x":28,"y":8,"texto":"2 · C1 esprinta"},
+        {"tipo":"texto","x":35,"y":37,"texto":"2 · C2 esprinta"},
+        {"tipo":"texto","x":30,"y":94,"texto":"2 · C3 esprinta"},
+        {"tipo":"texto","x":11,"y":75,"texto":"1 · P bota al fondo"}
+      ],
+      "reglas": [
+        "P empieza con balón en la línea de tiros libres propia, de cara al fondo cercano; C1, C2 y C3 esperan repartidos en ese fondo.",
+        "1 · P bota hacia ese fondo y toca la línea. 2 · Al mismo tiempo, los tres corredores giran y esprintan hacia el aro contrario por sus carriles.",
+        "Pista completa, dos canastas; un balón por grupo y ningún cono. C2 es el más adelantado en este ejemplo."
+      ]
+    },
+    {
+      "titulo": "3–5. Pivote, pase adelantado y entrada",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","fino":true,"puntos":[[3.2,56.5],[5,56],[6.5,58],[6.5,62],[5,64],[3.5,64]]},
+        {"tipo":"linea","estilo":"pase","puntos":[[3.3,59.5],[78.7,30.5]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[65.4,30],[78.6,30]]},
+        {"tipo":"linea","estilo":"tiro","puntos":[[81.2,31.4],[94.4,50]]},
+        {"tipo":"ataque","x":2,"y":60,"numero":"P"},{"tipo":"balon","x":2,"y":68},
+        {"tipo":"ataque","x":42,"y":14,"numero":"C1"},{"tipo":"ataque","x":64,"y":30,"numero":"C2"},
+        {"tipo":"ataque","x":80,"y":30,"numero":"C2"},{"tipo":"ataque","x":45,"y":82,"numero":"C3"},
+        {"tipo":"texto","x":12,"y":73,"texto":"3 · Pivota"},
+        {"tipo":"texto","x":38,"y":53,"texto":"4 · Pase largo"},
+        {"tipo":"texto","x":69,"y":20,"texto":"5 · Recibe en carrera"},
+        {"tipo":"texto","x":96,"y":62,"texto":"5 · Entrada"}
+      ],
+      "reglas": [
+        "3 · Tras tocar el fondo, P se para y pivota para mirar a la otra canasta. Después del giro pasa, no bota hacia arriba.",
+        "4 · P pasa largo y tenso por delante de C2, el corredor más próximo al aro contrario. 5 · C2 recibe en carrera y termina con una entrada."
+      ]
+    },
+    {
+      "titulo": "6. Rotación y viaje de vuelta",
+      "elementos": [
+        {"tipo":"linea","estilo":"movimiento","puntos":[[5.4,58],[77.9,58]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[61.4,15],[96.6,15]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[71.4,42],[96.6,42]]},
+        {"tipo":"linea","estilo":"movimiento","puntos":[[61.4,83],[96.6,83]]},
+        {"tipo":"ataque","x":4,"y":58,"numero":"P"},{"tipo":"ataque","x":79.3,"y":58,"numero":"P"},
+        {"tipo":"ataque","x":60,"y":15,"numero":"C1"},{"tipo":"ataque","x":98,"y":15,"numero":"C1"},
+        {"tipo":"ataque","x":70,"y":42,"numero":"C2"},{"tipo":"ataque","x":98,"y":42,"numero":"C2"},
+        {"tipo":"ataque","x":60,"y":83,"numero":"C3"},{"tipo":"ataque","x":98,"y":83,"numero":"C3"},
+        {"tipo":"balon","x":79.3,"y":66},
+        {"tipo":"texto","x":35,"y":69,"texto":"6 · P al tiro libre contrario"},
+        {"tipo":"texto","x":78,"y":9,"texto":"6 · Al fondo"},
+        {"tipo":"texto","x":64,"y":94,"texto":"Repetir hacia la izquierda"}
+      ],
+      "reglas": [
+        "6 · P va a la línea de tiros libres del otro campo; los corredores van a ese fondo y el balón vuelve a P.",
+        "Repetir en sentido contrario. Cambiar de pasador cada dos viajes."
+      ]
+    }
+  ]
+}
