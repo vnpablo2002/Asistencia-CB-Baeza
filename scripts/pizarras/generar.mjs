@@ -17,6 +17,7 @@ const ESTILOS = {
   limite: { color: '#303c42', dash: '4 12', etiqueta: 'Límite' }
 };
 const COLOR_SECUNDARIO = '#6b298c';
+const COLOR_DIANA = '#21834f';
 
 
 function objeto(valor, contexto) {
@@ -75,7 +76,7 @@ export function validarSpec(spec, nombreArchivo) {
       if (elemento.tipo === 'linea') {
         if (!Object.hasOwn(ESTILOS, elemento.estilo)) throw new Error(`${lugar}.estilo: tipo de línea desconocido.`);
         if (elemento.trazo !== undefined && !['continuo', 'discontinuo'].includes(elemento.trazo)) throw new Error(`${lugar}.trazo: debe ser continuo o discontinuo.`);
-        if (elemento.color !== undefined && !['principal', 'secundario'].includes(elemento.color)) throw new Error(`${lugar}.color: debe ser principal o secundario.`);
+        if (elemento.color !== undefined && !['principal', 'secundario'].includes(elemento.color) && !(['diana', 'rojo'].includes(elemento.color) && elemento.estilo === 'movimiento')) throw new Error(`${lugar}.color: debe ser principal, secundario, diana o rojo (estos dos últimos solo en movimiento).`);
         if (elemento.fino !== undefined && typeof elemento.fino !== 'boolean') throw new Error(`${lugar}.fino: debe ser booleano.`);
         if (elemento.tenue !== undefined && (!['limite', 'movimiento'].includes(elemento.estilo) || typeof elemento.tenue !== 'boolean')) throw new Error(`${lugar}.tenue: debe ser booleano y solo se admite en límite o movimiento.`);
         if (elemento.zigzag !== undefined && (elemento.estilo !== 'bote' || typeof elemento.zigzag !== 'boolean')) throw new Error(`${lugar}.zigzag: debe ser booleano y solo se admite en bote.`);
@@ -89,7 +90,7 @@ export function validarSpec(spec, nombreArchivo) {
           throw new Error(`${lugar}.puntos: la línea necesita al menos dos posiciones distintas.`);
         }
       } else {
-        if (!['ataque', 'defensa', 'espera', 'entrenador', 'cono', 'circulo-chinos', 'balon', 'texto', 'bocadillo'].includes(elemento.tipo)) throw new Error(`${lugar}.tipo: elemento desconocido.`);
+        if (!['ataque', 'defensa', 'espera', 'entrenador', 'cono', 'circulo-chinos', 'balon', 'balon-diana', 'texto', 'bocadillo'].includes(elemento.tipo)) throw new Error(`${lugar}.tipo: elemento desconocido.`);
         coordenada(elemento.x, `${lugar}.x`, spec.margenIzquierdo ? -10 : 0, spec.margenDerecho ? 110 : 100);
         coordenada(elemento.y, `${lugar}.y`);
         if (elemento.tipo === 'ataque') texto(elemento.numero, `${lugar}.numero`);
@@ -173,6 +174,8 @@ function simbolo(tipo, x, y, numero = '', color) {
       const angulo = i * Math.PI / 6;
       return `<circle cx="${(100 * Math.cos(angulo)).toFixed(2)}" cy="${(100 * Math.sin(angulo)).toFixed(2)}" r="13" fill="#dc6916" stroke="#fff" stroke-width="4"/>`;
     }).join('');
+  } else if (tipo === 'balon-diana') {
+    figura = `<circle r="45" fill="${COLOR_DIANA}" stroke="#fff" stroke-width="7"/><circle r="38" fill="none" stroke="#104b2b" stroke-width="4"/><path d="M-38 0H38M0 -38V38M-27 -27C4 -14 14 -4 27 27M27 -27C-4 -14 -14 -4 -27 27" fill="none" stroke="#104b2b" stroke-width="3"/>`;
   } else {
     figura = '<circle r="27" fill="#ef9a3b" stroke="#64300d" stroke-width="5"/><path d="M-27 0H27M0 -27V27M-19 -19C3 -10 10 -3 19 19M19 -19C-3 -10 -10 -3 -19 19" fill="none" stroke="#64300d" stroke-width="3"/>';
   }
@@ -207,7 +210,7 @@ function linea(elemento, anchoPista, altoPista, carreraDiscontinua) {
     : `<polyline points="${puntos.map(p => p.join(',')).join(' ')}"`;
   const dashPredeterminado = carreraDiscontinua && elemento.estilo === 'movimiento' ? '8 12' : carreraDiscontinua && elemento.estilo === 'pase' ? '' : estilo.dash;
   const dash = elemento.trazo === 'continuo' ? '' : elemento.trazo === 'discontinuo' ? '8 12' : dashPredeterminado;
-  const color = elemento.color === 'secundario' ? COLOR_SECUNDARIO : elemento.color === 'principal' ? ESTILOS.movimiento.color : estilo.color;
+  const color = elemento.color === 'diana' ? COLOR_DIANA : elemento.color === 'rojo' ? ESTILOS.tiro.color : elemento.color === 'secundario' ? COLOR_SECUNDARIO : elemento.color === 'principal' ? ESTILOS.movimiento.color : estilo.color;
   return `${figura} fill="none" stroke="${color}" stroke-width="${elemento.fino ? 5 : 9}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}${elemento.tenue ? ' opacity="0.3"' : ''}${flecha}/>`;
 }
 
@@ -226,7 +229,7 @@ function elementoSvg(elemento, anchoPista, altoPista, carreraDiscontinua) {
   return textoLineas(lineas, x, yTexto, 'anotacion', 49, ancla);
 }
 
-function leyenda(x, y, carreraDiscontinua, hayEspera, leyendaMovimiento) {
+function leyenda(x, y, carreraDiscontinua, hayEspera, leyendaMovimiento, hayBalonDiana, hayMovimientoDiana, hayMovimientoRojo) {
   const simbolos = [
     ['ataque', 'Atacante', '1'], ['defensa', 'Defensor', ''], ['entrenador', 'Entrenador', ''],
     ['cono', 'Cono', ''], ['balon', 'Balón', '']
@@ -234,6 +237,9 @@ function leyenda(x, y, carreraDiscontinua, hayEspera, leyendaMovimiento) {
   const entradas = simbolos.map(([tipo, etiqueta, numero]) => ({ tipo, etiqueta, numero }))
     .concat(Object.keys(ESTILOS).map(tipo => ({ tipo, etiqueta: tipo === 'movimiento' && leyendaMovimiento ? leyendaMovimiento : ESTILOS[tipo].etiqueta, esLinea: true })));
   if (hayEspera) entradas.push({ tipo: 'espera', etiqueta: 'En espera' });
+  if (hayBalonDiana) entradas.push({ tipo: 'balon-diana', etiqueta: 'Balón diana' });
+  if (hayMovimientoDiana) entradas.push({ tipo: 'movimiento', etiqueta: 'Movimiento diana', esLinea: true, diana: true });
+  if (hayMovimientoRojo) entradas.push({ tipo: 'movimiento', etiqueta: 'Entrada', esLinea: true, rojo: true });
   return entradas.map((entrada, i) => {
     const px = x + (i % 5) * 215;
     const py = y + Math.floor(i / 5) * 45;
@@ -242,7 +248,7 @@ function leyenda(x, y, carreraDiscontinua, hayEspera, leyendaMovimiento) {
       const e = ESTILOS[entrada.tipo];
       const forma = entrada.tipo === 'bote' ? `<path d="${onda([[0, 0], [42, 0]], 4, 8)}" fill="none"` : '<line x1="0" y1="0" x2="42" y2="0"';
       const dash = carreraDiscontinua && entrada.tipo === 'movimiento' ? '8 12' : carreraDiscontinua && entrada.tipo === 'pase' ? '' : e.dash;
-      figura = `${forma} stroke="${e.color}" stroke-width="3"${dash ? ` stroke-dasharray="${dash.split(' ').map(n => Number(n) / 3).join(' ')}"` : ''}${entrada.tipo === 'limite' ? '' : ` marker-end="url(#flecha-${entrada.tipo}-leyenda)"`}/>`;
+      figura = `${forma} stroke="${entrada.diana ? COLOR_DIANA : entrada.rojo ? ESTILOS.tiro.color : e.color}" stroke-width="3"${dash ? ` stroke-dasharray="${dash.split(' ').map(n => Number(n) / 3).join(' ')}"` : ''}${entrada.tipo === 'limite' ? '' : ` marker-end="url(#flecha-${entrada.tipo}${entrada.diana ? '-diana' : entrada.rojo ? '-rojo' : ''}-leyenda)"`}/>`;
     } else figura = `<g transform="translate(19 0) scale(.31)">${simbolo(entrada.tipo, 0, 0, entrada.numero)}</g>`;
     return `<g transform="translate(${px} ${py})">${figura}<text x="52" y="6" class="leyenda">${escapar(entrada.etiqueta)}</text></g>`;
   }).join('');
@@ -251,9 +257,9 @@ function leyenda(x, y, carreraDiscontinua, hayEspera, leyendaMovimiento) {
 function describirElemento(elemento) {
   if (elemento.tipo === 'linea') {
     const puntos = elemento.puntos.map(([x, y]) => `${x}, ${y}`).join(' a ');
-    return `${ESTILOS[elemento.estilo].etiqueta} por ${puntos}`;
+    return `${elemento.color === 'diana' ? 'Movimiento del balón diana' : elemento.color === 'rojo' ? 'Entrada' : ESTILOS[elemento.estilo].etiqueta} por ${puntos}`;
   }
-  const nombres = { ataque: 'Atacante', defensa: 'Defensor', espera: 'Jugador en espera', entrenador: 'Entrenador', cono: 'Cono', 'circulo-chinos': 'Círculo de chinos de 2 m', balon: 'Balón', texto: 'Texto', bocadillo: 'Bocadillo' };
+  const nombres = { ataque: 'Atacante', defensa: 'Defensor', espera: 'Jugador en espera', entrenador: 'Entrenador', cono: 'Cono', 'circulo-chinos': 'Círculo de chinos de 2 m', balon: 'Balón', 'balon-diana': 'Balón diana verde de doble contorno', texto: 'Texto', bocadillo: 'Bocadillo' };
   const contenido = elemento.tipo === 'ataque' ? ` ${elemento.numero}` : (elemento.tipo === 'texto' || elemento.tipo === 'bocadillo') ? ` «${elemento.texto}»` : '';
   return `${nombres[elemento.tipo]}${contenido} en ${elemento.x}, ${elemento.y}`;
 }
@@ -267,6 +273,10 @@ export function renderizarSvg(spec) {
   const margenIzquierdo = spec.margenIzquierdo ? 280 : 0;
   const margenDerecho = spec.margenDerecho ? 280 : 0;
   const hayEspera = spec.paneles.some(panel => panel.elementos.some(elemento => elemento.tipo === 'espera'));
+  const hayBalonDiana = spec.paneles.some(panel => panel.elementos.some(elemento => elemento.tipo === 'balon-diana'));
+  const hayMovimientoDiana = spec.paneles.some(panel => panel.elementos.some(elemento => elemento.tipo === 'linea' && elemento.color === 'diana'));
+  const hayMovimientoRojo = spec.paneles.some(panel => panel.elementos.some(elemento => elemento.tipo === 'linea' && elemento.color === 'rojo'));
+  const hayTerceraFilaLeyenda = hayEspera || hayBalonDiana || hayMovimientoDiana || hayMovimientoRojo;
   const columnas = spec.paneles.length === 1 || spec.panelesVerticales ? 1 : 2;
   const margen = 52;
   const separacion = 20;
@@ -283,7 +293,7 @@ export function renderizarSvg(spec) {
   const filas = Math.ceil(spec.paneles.length / columnas);
   const inicioLeyenda = inicioPaneles + filas * altoPanel + (filas - 1) * separacion + 60;
   const leyendaExtra = (spec.leyendaExtra || []).flatMap(entrada => partir(entrada, 85));
-  const alto = Math.ceil(inicioLeyenda + 133 + (hayEspera ? 45 : 0) + leyendaExtra.length * 30);
+  const alto = Math.ceil(inicioLeyenda + 133 + (hayTerceraFilaLeyenda ? 45 : 0) + leyendaExtra.length * 30);
   const descripcion = `Pizarra de ${spec.pista === 'sin-canasta' ? 'pista sin canasta' : spec.pista === 'media' ? 'media pista' : horizontal ? 'pista completa horizontal' : 'pista completa'}${spec.soloCanastaAtaque ? ', con una sola canasta de ataque a la derecha' : ''}. Coordenadas de 0 a 100 desde la esquina superior izquierda de cada pista${margenIzquierdo ? ', con margen izquierdo hasta -10' : ''}${margenDerecho ? ', con margen derecho hasta 110' : ''}. ${spec.paneles.map(p => `${p.titulo}: ${p.elementos.map(describirElemento).join('; ')}. ${(p.reglas || []).join(' ')}`).join(' ')}${leyendaExtra.length ? ' Leyenda: ' + leyendaExtra.join(' ') : ''}`;
   const paneles = spec.paneles.map((panel, i) => {
     const fila = Math.floor(i / columnas);
@@ -309,7 +319,7 @@ export function renderizarSvg(spec) {
       const ancho = doble ? 50 : 32;
       const ref = doble ? 47 : 29;
       const dibujo = doble ? 'M2 2L21 12L2 22M23 2L47 12L23 22' : 'M2 2L29 12L2 22';
-      return ['', '-leyenda', '-principal', '-secundario'].map(sufijo => `<marker id="flecha-${tipo}${sufijo}" viewBox="0 0 ${ancho} 24" refX="${ref}" refY="12" markerWidth="${sufijo === '-leyenda' ? (doble ? 17 : 11) : ancho}" markerHeight="${sufijo === '-leyenda' ? 8 : 24}" markerUnits="userSpaceOnUse" orient="auto"><path d="${dibujo}" fill="none" stroke="${sufijo === '-secundario' ? COLOR_SECUNDARIO : sufijo === '-principal' ? ESTILOS.movimiento.color : ESTILOS[tipo].color}" stroke-width="5" stroke-linejoin="round"/></marker>`).join('');
+      return ['', '-leyenda', '-principal', '-secundario', ...(tipo === 'movimiento' && hayMovimientoDiana ? ['-diana', '-diana-leyenda'] : []), ...(tipo === 'movimiento' && hayMovimientoRojo ? ['-rojo', '-rojo-leyenda'] : [])].map(sufijo => `<marker id="flecha-${tipo}${sufijo}" viewBox="0 0 ${ancho} 24" refX="${ref}" refY="12" markerWidth="${sufijo.endsWith('-leyenda') ? (doble ? 17 : 11) : ancho}" markerHeight="${sufijo.endsWith('-leyenda') ? 8 : 24}" markerUnits="userSpaceOnUse" orient="auto"><path d="${dibujo}" fill="none" stroke="${sufijo.startsWith('-diana') ? COLOR_DIANA : sufijo.startsWith('-rojo') ? ESTILOS.tiro.color : sufijo === '-secundario' ? COLOR_SECUNDARIO : sufijo === '-principal' ? ESTILOS.movimiento.color : ESTILOS[tipo].color}" stroke-width="5" stroke-linejoin="round"/></marker>`).join('');
     }).join('')}
   </defs>
   <style>text { font-family: Arial, Helvetica, sans-serif; } .titulo { fill:#17232c; font-size:36px; font-weight:700; } .panel-titulo { fill:#17232c; font-size:25px; font-weight:700; } .anotacion { fill:#17232c; stroke:#fff; stroke-width:10px; stroke-linejoin:round; paint-order:stroke; font-size:42px; font-weight:700; } .regla { fill:#17232c; font-size:21px; } .leyenda { fill:#17232c; font-size:18px; } .leyenda-titulo { fill:#17232c; font-size:23px; font-weight:700; }</style>
@@ -317,7 +327,7 @@ export function renderizarSvg(spec) {
   ${textoLineas(titulo, margen, 54, 'titulo', 44)}
   ${paneles}
   <text x="${margen}" y="${inicioLeyenda}" class="leyenda-titulo">Leyenda</text>
-  ${leyenda(margen, inicioLeyenda + 34, spec.carreraDiscontinua, hayEspera, spec.leyendaMovimiento)}${leyendaExtra.length ? '\n  ' + textoLineas(leyendaExtra, margen, inicioLeyenda + 133 + (hayEspera ? 45 : 0), 'regla', 30) : ''}
+  ${leyenda(margen, inicioLeyenda + 34, spec.carreraDiscontinua, hayEspera, spec.leyendaMovimiento, hayBalonDiana, hayMovimientoDiana, hayMovimientoRojo)}${leyendaExtra.length ? '\n  ' + textoLineas(leyendaExtra, margen, inicioLeyenda + 133 + (hayTerceraFilaLeyenda ? 45 : 0), 'regla', 30) : ''}
 </svg>\n` };
 }
 

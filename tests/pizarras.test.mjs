@@ -64,6 +64,23 @@ test('dibuja pista sin canasta, bocadillo y trayectorias con trazo y color elegi
   assert.throws(() => validarSpec(spec), /color/);
 });
 
+test('distingue la diana y sus desplazamientos de la entrada roja', () => {
+  const spec = ficha();
+  spec.paneles[0].elementos = [
+    { tipo: 'balon-diana', x: 50, y: 50 },
+    { tipo: 'linea', estilo: 'movimiento', color: 'diana', puntos: [[55, 50], [70, 50]] },
+    { tipo: 'linea', estilo: 'movimiento', color: 'rojo', puntos: [[70, 60], [80, 60]] }
+  ];
+  const { svg } = renderizarSvg(spec);
+  assert.match(svg, /Balón diana verde de doble contorno/);
+  assert.match(svg, /Movimiento diana<\/text>/);
+  assert.match(svg, /stroke="#21834f"[^>]+marker-end="url\(#flecha-movimiento-diana\)"/);
+  assert.match(svg, /stroke="#aa2626"[^>]+marker-end="url\(#flecha-movimiento-rojo\)"/);
+  assert.match(svg, /id="flecha-movimiento-rojo"[^>]*><path d="M2 2L29 12L2 22"[^>]*stroke="#aa2626"/);
+  spec.paneles[0].elementos[1].estilo = 'pase';
+  assert.throws(() => validarSpec(spec), /color/);
+});
+
 test('pista horizontal sitúa canastas y jugadores a ambos extremos y reserva espacio para las reglas', () => {
   const spec = ficha();
   spec.pista = 'completa-horizontal';
